@@ -5,8 +5,8 @@
       <stop offset="52%" stop-color="#0A1222" />
       <stop offset="100%" stop-color="#060A12" />
     </linearGradient>
-    <radialGradient id="cyanGlow" cx="14%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20" />
+    <radialGradient id="cyanGlow" cx="15%" cy="52%" r="34%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="amberGlow" cx="88%" cy="56%" r="32%">
@@ -18,6 +18,15 @@
       <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.95" />
       <stop offset="70%" stop-color="#F97316" stop-opacity="0.95" />
       <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="videoScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1F3D" />
+      <stop offset="55%" stop-color="#0B1324" />
+      <stop offset="100%" stop-color="#1E1310" />
     </linearGradient>
     <linearGradient id="trackCyan" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75" />
@@ -50,47 +59,94 @@
       <line x1="1000" y1="0" x2="1000" y2="280" />
     </g>
 
-    <!-- Left Engine Motif: Minimalist JSON Storyboard & Dual-Format Viewport Frames -->
-    <g transform="translate(36, 48)" opacity="0.92">
-      <!-- Glass Code Card (episode.json) -->
-      <rect x="0" y="0" width="182" height="148" rx="12" fill="#0B1324" fill-opacity="0.86" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2" />
-      <!-- Window header bar -->
-      <circle cx="16" cy="16" r="3.2" fill="#475569" />
-      <circle cx="28" cy="16" r="3.2" fill="#475569" />
-      <circle cx="40" cy="16" r="3.2" fill="#475569" />
-      <text x="58" y="19.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">
-        episode.json
-      </text>
-      <line x1="0" y1="30" x2="182" y2="30" stroke="#1E293B" stroke-width="1" />
-
-      <!-- Stylized JSON Syntax Bars -->
-      <rect x="16" y="44" width="38" height="7" rx="3.5" fill="#38BDF8" opacity="0.85" />
-      <rect x="60" y="44" width="68" height="7" rx="3.5" fill="#E2E8F0" opacity="0.45" />
-
-      <rect x="16" y="62" width="48" height="7" rx="3.5" fill="#F97316" opacity="0.85" />
-      <rect x="70" y="62" width="52" height="7" rx="3.5" fill="#CBD5E1" opacity="0.38" />
-
-      <rect x="28" y="80" width="32" height="7" rx="3.5" fill="#38BDF8" opacity="0.65" />
-      <rect x="66" y="80" width="82" height="7" rx="3.5" fill="#94A3B8" opacity="0.32" />
-
-      <rect x="28" y="98" width="44" height="7" rx="3.5" fill="#10B981" opacity="0.75" />
-      <rect x="78" y="98" width="62" height="7" rx="3.5" fill="#94A3B8" opacity="0.32" />
-
-      <rect x="16" y="116" width="54" height="7" rx="3.5" fill="#F97316" opacity="0.65" />
-      <rect x="76" y="116" width="42" height="7" rx="3.5" fill="#E2E8F0" opacity="0.38" />
-
-      <!-- Compact Dual-Aspect Output Badges below code card -->
-      <g transform="translate(0, 160)">
-        <rect x="0" y="0" width="22" height="32" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2" />
-        <rect x="30" y="8" width="40" height="24" rx="4" fill="#0F172A" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.2" />
-        <text x="82" y="23" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">
-          CODE → MP4
+    <!-- Left Engine Visual: Code (episode.json) + Voice -> Live Rendered Video Frame -->
+    <g transform="translate(28, 36)">
+      <!-- Compact Input #1: Mini episode.json Code Chip (Top-Left) -->
+      <g transform="translate(0, 6)">
+        <rect x="0" y="0" width="114" height="84" rx="9" fill="#0A1222" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.2" />
+        <circle cx="11" cy="11" r="2.2" fill="#475569" />
+        <circle cx="19" cy="11" r="2.2" fill="#475569" />
+        <text x="29" y="13.5" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700">
+          episode.json
         </text>
+        <line x1="0" y1="20" x2="114" y2="20" stroke="#1E293B" stroke-width="1" />
+        <text x="10" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">{</text>
+        <text x="16" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2">
+          <tspan fill="#38BDF8">"scene"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#FDBA74">"2d"</tspan><tspan fill="#64748B">,</tspan>
+        </text>
+        <text x="16" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2">
+          <tspan fill="#38BDF8">"voice"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#6EE7B7">"ai"</tspan>
+        </text>
+        <text x="10" y="73" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">}</text>
       </g>
 
-      <!-- Subtle pipeline connector line toward center -->
-      <line x1="184" y1="74" x2="224" y2="74" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="3 4" />
-      <circle cx="226" cy="74" r="3" fill="#38BDF8" opacity="0.7" />
+      <!-- Compact Input #2: Neural Voice / Audio Sync Chip (Bottom-Left) -->
+      <g transform="translate(0, 114)">
+        <rect x="0" y="0" width="114" height="48" rx="9" fill="#0A1222" fill-opacity="0.92" stroke="#10B981" stroke-opacity="0.38" stroke-width="1.2" />
+        <text x="11" y="16" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="700" letter-spacing="0.8">
+          TTS + SYNC
+        </text>
+        <!-- Crisp mini voice waveform -->
+        <g transform="translate(12, 24)" fill="#34D399" opacity="0.88">
+          <rect x="0" y="6" width="2.5" height="6" rx="1.2" />
+          <rect x="6" y="3" width="2.5" height="12" rx="1.2" />
+          <rect x="12" y="0" width="2.5" height="18" rx="1.2" />
+          <rect x="18" y="4" width="2.5" height="10" rx="1.2" />
+          <rect x="24" y="2" width="2.5" height="14" rx="1.2" />
+          <rect x="30" y="6" width="2.5" height="6" rx="1.2" />
+          <rect x="36" y="1" width="2.5" height="16" rx="1.2" />
+          <rect x="42" y="4" width="2.5" height="10" rx="1.2" />
+          <rect x="48" y="0" width="2.5" height="18" rx="1.2" />
+          <rect x="54" y="5" width="2.5" height="8" rx="1.2" />
+          <rect x="60" y="2" width="2.5" height="14" rx="1.2" />
+          <rect x="66" y="6" width="2.5" height="6" rx="1.2" />
+          <rect x="72" y="3" width="2.5" height="12" rx="1.2" />
+          <rect x="78" y="5" width="2.5" height="8" rx="1.2" />
+          <rect x="84" y="7" width="2.5" height="4" rx="1.2" />
+        </g>
+      </g>
+
+      <!-- Glowing Bezier Data-Flow Connectors Merging into Video Frame -->
+      <path d="M 114 48 C 134 48, 134 86, 152 86" fill="none" stroke="url(#flowLine)" stroke-width="1.8" />
+      <path d="M 114 138 C 134 138, 134 102, 152 102" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.6" />
+      <circle cx="114" cy="48" r="2.8" fill="#38BDF8" />
+      <circle cx="114" cy="138" r="2.8" fill="#34D399" />
+
+      <!-- Rendered Video Frame Card (Code Becoming Motion Video!) -->
+      <g transform="translate(152, 16)">
+        <!-- Subtle 16:9 Ghost Frame behind 9:16 card -->
+        <rect x="18" y="40" width="92" height="60" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3" />
+
+        <!-- Primary 9:16 Vertical Video Preview Frame -->
+        <rect x="0" y="0" width="96" height="154" rx="12" fill="url(#videoScreen)" stroke="#F97316" stroke-opacity="0.65" stroke-width="1.4" />
+
+        <!-- Mini Top HUD inside Video Frame -->
+        <rect x="10" y="10" width="32" height="7" rx="3.5" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="0.8" />
+        <rect x="64" y="10" width="22" height="7" rx="3.5" fill="#F97316" fill-opacity="0.22" stroke="#F97316" stroke-opacity="0.6" stroke-width="0.8" />
+        <text x="75" y="15.5" text-anchor="middle" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.5" font-weight="800">MP4</text>
+
+        <!-- Animated Motion Bezier Curve + Keyframe Diamonds inside Frame -->
+        <path d="M 14 104 C 34 62, 62 88, 82 44" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.75" />
+        <polygon points="14,100 18,104 14,108 10,104" fill="#38BDF8" />
+        <polygon points="82,40 86,44 82,48 78,44" fill="#F97316" />
+
+        <!-- Crisp Center Play Emblem -->
+        <circle cx="48" cy="74" r="19" fill="#060A12" fill-opacity="0.78" stroke="#F8FAFC" stroke-opacity="0.85" stroke-width="1.5" />
+        <polygon points="43,66 57,74 43,82" fill="#F97316" />
+
+        <!-- Mini Kinetic Caption Bars inside Video Frame -->
+        <rect x="18" y="124" width="26" height="5" rx="2.5" fill="#F8FAFC" opacity="0.85" />
+        <rect x="48" y="124" width="30" height="5" rx="2.5" fill="#F97316" opacity="0.95" />
+
+        <!-- Mini Bottom Scrubber Bar -->
+        <rect x="10" y="140" width="76" height="3" rx="1.5" fill="#1E293B" />
+        <rect x="10" y="140" width="48" height="3" rx="1.5" fill="url(#flowLine)" />
+      </g>
+
+      <!-- Subtle bottom label tying the engine flow together -->
+      <text x="124" y="196" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" letter-spacing="1.8">
+        JSON + VOICE  →  VIDEO
+      </text>
     </g>
 
     <!-- Right Engine Motif: Minimalist Timeline & Audio Waveform -->
@@ -135,33 +191,27 @@
 
     <!-- Center Brand Typography -->
     <g text-anchor="middle">
-      <!-- Status pill (generous padding around dot & text) -->
       <rect x="498" y="44" width="204" height="26" rx="13" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1" />
       <circle cx="518" cy="57" r="3.5" fill="#38BDF8" />
       <text x="610" y="61" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="2.2">
         9:16 • 16:9 • 2D
       </text>
 
-      <!-- Main Title -->
       <text x="600" y="140" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="900" letter-spacing="3.5">
         STORYTOLD STUDIO
       </text>
 
-      <!-- Glowing Divider -->
       <rect x="370" y="162" width="460" height="2.5" rx="1.25" fill="url(#accentRule)" />
 
-      <!-- Subtitle -->
       <text x="600" y="196" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" letter-spacing="4.8">
         REUSABLE DOCUMENTARY VIDEO ENGINE
       </text>
 
-      <!-- Subtle Tech Stack Line -->
       <text x="600" y="236" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="1.6">
         REMOTION  ·  CUSTOM 2D SVG ANIMATIONS  ·  ELEVENLABS &amp; GEMINI TTS  ·  LOCAL RENDERING
       </text>
     </g>
   </g>
 
-  <!-- Crisp Outer Border -->
   <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
 </svg>
