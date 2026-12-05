@@ -1,7 +1,9 @@
 node_modules/
 .venv/
+.cache/
 out/
 .DS_Store
 public/audio/*.wav
+public/audio/*.mp3
 __pycache__/
 *.pyc

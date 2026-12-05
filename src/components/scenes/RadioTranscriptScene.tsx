@@ -1,9 +1,61 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { useAudioData, visualizeAudio } from '@remotion/media-utils';
 import { RadioTranscriptScene as RadioTranscriptSceneData } from '../../types/episode';
 import { getSafeLayout, STORYTOLD_THEME } from '../../theme';
 
 const WAVE_BARS = 44;
+
+const RealClipWaveform: React.FC<{
+  src: string;
+  clipOffsetFrame: number;
+  isSignalLost: boolean;
+}> = ({ src, clipOffsetFrame, isSignalLost }) => {
+  const { fps } = useVideoConfig();
+  const audioData = useAudioData(staticFile(src));
+
+  const samples =
+    audioData && clipOffsetFrame >= 0 && !isSignalLost
+      ? visualizeAudio({
+          fps,
+          frame: clipOffsetFrame,
+          audioData,
+          numberOfSamples: 64,
+        })
+      : null;
+
+  return (
+    <>
+      {Array.from({ length: WAVE_BARS }, (_, i) => {
+        const val = samples ? samples[i % samples.length] ?? 0 : 0;
+        const barHeight = isSignalLost
+          ? 4
+          : Math.max(6, Math.min(72, Math.round(Math.pow(val, 0.65) * 95)));
+        return (
+          <div
+            key={i}
+            style={{
+              flex: 1,
+              height: barHeight,
+              borderRadius: 999,
+              background: isSignalLost
+                ? 'rgba(239, 68, 68, 0.65)'
+                : 'linear-gradient(180deg, #F59E0B, #38BDF8)',
+              opacity: isSignalLost ? 0.6 : 0.94,
+            }}
+          />
+        );
+      })}
+    </>
+  );
+};
 
 export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
@@ -13,6 +65,10 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
 
   const isSignalLost =
     typeof scene.signalLostAtSec === 'number' && currentSec >= scene.signalLostAtSec;
+
+  const hasArchivalClip = Boolean(scene.audioClip?.src);
+  const clipStartFrame = Math.round((scene.audioClip?.playAtSceneSec ?? 0) * fps);
+  const clipTrimFrames = Math.round((scene.audioClip?.trimStartSec ?? 0) * fps);
 
   return (
     <AbsoluteFill
@@ -52,8 +108,12 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
                 width: 12,
                 height: 12,
                 borderRadius: '50%',
-                background: isSignalLost ? '#EF4444' : '#22C55E',
-                boxShadow: isSignalLost ? '0 0 12px #EF4444' : '0 0 12px #22C55E',
+                background: isSignalLost ? '#EF4444' : hasArchivalClip ? '#F59E0B' : '#22C55E',
+                boxShadow: isSignalLost
+                  ? '0 0 12px #EF4444'
+                  : hasArchivalClip
+                    ? '0 0 12px #F59E0B'
+                    : '0 0 12px #22C55E',
               }}
             />
             <span
@@ -66,7 +126,7 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
                 textTransform: 'uppercase',
               }}
             >
-              {scene.channelLabel}
+              {scene.audioClip?.label || scene.channelLabel}
             </span>
           </div>
           <span
@@ -81,7 +141,7 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
           </span>
         </div>
 
-        {/* Animated Live Audio Waveform -> Drops to Flatline on Signal Loss */}
+        {/* Live Real Audio Spectrum (if archival clip attached) OR Synthetic Carrier Wave */}
         <div
           style={{
             height: 86,
@@ -95,32 +155,40 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
             border: '1px solid rgba(148,163,184,0.12)',
           }}
         >
-          {Array.from({ length: WAVE_BARS }, (_, i) => {
-            const centerWeight = 1 - Math.abs(i - WAVE_BARS / 2) / (WAVE_BARS / 2);
-            const rawAmp =
-              0.22 +
-              0.78 *
-                Math.abs(
-                  Math.sin(frame * 0.24 + i * 0.65) * Math.cos(frame * 0.13 + i * 0.31)
-                ) *
-                (0.45 + 0.55 * centerWeight);
+          {hasArchivalClip && scene.audioClip?.src ? (
+            <RealClipWaveform
+              src={scene.audioClip.src}
+              clipOffsetFrame={Math.max(0, frame - clipStartFrame + clipTrimFrames)}
+              isSignalLost={isSignalLost}
+            />
+          ) : (
+            Array.from({ length: WAVE_BARS }, (_, i) => {
+              const centerWeight = 1 - Math.abs(i - WAVE_BARS / 2) / (WAVE_BARS / 2);
+              const rawAmp =
+                0.22 +
+                0.78 *
+                  Math.abs(
+                    Math.sin(frame * 0.24 + i * 0.65) * Math.cos(frame * 0.13 + i * 0.31)
+                  ) *
+                  (0.45 + 0.55 * centerWeight);
 
-            const barHeight = isSignalLost ? 4 : Math.max(6, Math.round(rawAmp * 68));
-            return (
-              <div
-                key={i}
-                style={{
-                  flex: 1,
-                  height: barHeight,
-                  borderRadius: 999,
-                  background: isSignalLost
-                    ? 'rgba(239, 68, 68, 0.65)'
-                    : `linear-gradient(180deg, #38BDF8, #0284C7)`,
-                  opacity: isSignalLost ? 0.6 : 0.88,
-                }}
-              />
-            );
-          })}
+              const barHeight = isSignalLost ? 4 : Math.max(6, Math.round(rawAmp * 68));
+              return (
+                <div
+                  key={i}
+                  style={{
+                    flex: 1,
+                    height: barHeight,
+                    borderRadius: 999,
+                    background: isSignalLost
+                      ? 'rgba(239, 68, 68, 0.65)'
+                      : 'linear-gradient(180deg, #38BDF8, #0284C7)',
+                    opacity: isSignalLost ? 0.6 : 0.88,
+                  }}
+                />
+              );
+            })
+          )}
         </div>
       </div>
 

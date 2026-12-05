@@ -1,0 +1,205 @@
+{
+  "id": "flight-19-full",
+  "channelName": "STORYTOLD",
+  "title": "Flight 19 — Five Bombers. Zero Trace.",
+  "fps": 30,
+  "voiceProvider": "auto",
+  "voice": "bm_george",
+  "kokoroSpeed": 0.91,
+  "voiceStylePrompt": "Narrate in a deep, calm, suspenseful documentary narrator voice with subtle cinematic gravity and natural pauses.",
+  "musicStyle": "snowfall",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.36,
+    "duckedVolume": 0.16
+  },
+  "accentColor": "#38BDF8",
+  "scenes": [
+    {
+      "id": "hook-title",
+      "type": "title-card",
+      "badge": "DECEMBER 5, 1945 • 14:10 EST",
+      "eyebrow": "NAVAL AVIATION CASE FILE • 019",
+      "title": "FLIGHT 19",
+      "subtitle": "FIVE BOMBERS. ZERO TRACE.",
+      "accent": "cyan",
+      "narration": "December fifth, nineteen forty-five. Five United States Navy bombers lifted off into clear Florida skies—and vanished off the face of the Earth."
+    },
+    {
+      "id": "squadron-takeoff",
+      "type": "illustrated-scene",
+      "badge": "FORT LAUDERDALE NAS • 14:10 EST",
+      "imageSrc": "assets/flight19-formation.jpg",
+      "motion": "zoom-in",
+      "sublabel": "THE SQUADRON — 14 NAVAL AIRMEN",
+      "headline": "A routine afternoon training run.",
+      "narration": "Fourteen airmen climbed aboard five TBM Avenger torpedo bombers. Leading them was Lieutenant Charles Taylor—a combat veteran with over twenty-five hundred flight hours."
+    },
+    {
+      "id": "chapter-mission",
+      "type": "chapter-beat",
+      "badge": "NAVIGATION PROBLEM NO. 1",
+      "chapterNumber": "01",
+      "title": "THE TRIANGLE ROUTE",
+      "statement": "East to Hens and Chickens Shoals. North over Grand Bahama. Then straight home to Florida.",
+      "accent": "cyan",
+      "narration": "Their assignment was called Navigation Problem Number One: a simple three-hour triangular course over the Atlantic, with a practice bombing run fifty-six miles offshore."
+    },
+    {
+      "id": "radar-deviation",
+      "type": "radar-map",
+      "badge": "ATLANTIC TRACK • 14:10–16:45 EST",
+      "title": "When Both Compasses Died",
+      "subtitle": "After turning north past the shoals, Taylor reported total navigational disorientation.",
+      "anomalyIndex": 2,
+      "statusBanner": "COMPASSES OUT • DRIFTING INTO OPEN ATLANTIC",
+      "waypoints": [
+        { "id": "ftl", "label": "FT. LAUDERDALE", "x": 20, "y": 64, "timeLabel": "14:10" },
+        { "id": "shoals", "label": "SHOALS", "x": 54, "y": 64, "timeLabel": "14:30" },
+        { "id": "bahama", "label": "GRAND BAHAMA", "x": 58, "y": 32, "timeLabel": "15:40", "alert": true },
+        { "id": "atlantic", "label": "OPEN ATLANTIC", "x": 86, "y": 20, "timeLabel": "17:15", "alert": true }
+      ],
+      "telemetry": [
+        { "label": "SQUADRON", "value": "5x TBM-3" },
+        { "label": "CREW", "value": "14 MEN" },
+        { "label": "COMPASSES", "value": "FAILED", "alert": true },
+        { "label": "POSITION", "value": "UNKNOWN", "alert": true }
+      ],
+      "narration": "For the first ninety minutes, everything went smoothly. Then, at three-forty in the afternoon, an instructor on another frequency intercepted a chilling call from Taylor's cockpit."
+    },
+    {
+      "id": "radio-logs",
+      "type": "radio-transcript",
+      "badge": "NAVAL RADIO LOG • 15:40–16:25 EST",
+      "channelLabel": "FORT LAUDERDALE TOWER • 4805 KHZ",
+      "frequency": "4805 kHz",
+      "signalLostAtSec": 9.8,
+      "signalLostLabel": "HEAVY STATIC • SIGNAL FADING OVER ATLANTIC",
+      "lines": [
+        {
+          "timestamp": "15:40 EST",
+          "speaker": "LT. CHARLES TAYLOR",
+          "role": "cockpit",
+          "text": "Both my compasses are out, and I am trying to find Fort Lauderdale. I am over land, but it is broken.",
+          "atSec": 0.4
+        },
+        {
+          "timestamp": "16:25 EST",
+          "speaker": "FLIGHT 19",
+          "role": "cockpit",
+          "text": "We don't know which way is west. Everything is wrong—strange. Even the ocean doesn't look as it should.",
+          "atSec": 4.4
+        }
+      ],
+      "narration": "Both of his compasses had failed. Looking down at scattered islands, Taylor became convinced he had drifted south into the Florida Keys. In reality, he was northeast over the Bahamas."
+    },
+    {
+      "id": "compass-evidence",
+      "type": "evidence-card",
+      "badge": "NAVAL BOARD OF INQUIRY • EXHIBIT B",
+      "caseCode": "EVIDENCE • COMPASS ERROR",
+      "headline": "The Fatal Misjudgment",
+      "imageSrc": "assets/flight19-compass.jpg",
+      "sourceNote": "U.S. Navy Board of Investigation Transcripts (Dec 1945)",
+      "facts": [
+        {
+          "label": "TAYLOR'S BELIEF",
+          "value": "Thought the squadron was over the Florida Keys, needing a northeast heading to reach the mainland."
+        },
+        {
+          "label": "ACTUAL LOCATION",
+          "value": "Over the northern Bahamas—meaning flying northeast carried them deeper into the open Atlantic.",
+          "highlight": true
+        },
+        {
+          "label": "TRAINEES' PLEA",
+          "value": "Multiple pilots urged him on radio: 'Dammit, if we would just fly west we would get home!'"
+        }
+      ],
+      "narration": "Believing he was in the Gulf of Mexico, Taylor ordered the five planes northeast. Several trainees begged him to fly west toward the setting sun—but naval discipline held the formation together."
+    },
+    {
+      "id": "split-route",
+      "type": "split-reveal",
+      "badge": "THE CRITICAL TURNING POINT",
+      "headline": "Two Decisions. One Unforgiving Sea.",
+      "leftTag": "WHAT WOULD HAVE SAVED THEM",
+      "leftTitle": "Heading 270° Due West",
+      "leftAccent": "cyan",
+      "leftPoints": [
+        "Every trainee's compass still pointed toward the Florida coastline",
+        "Less than 45 minutes of flight from dry land and lighted runways",
+        "Fuel reserves were still enough to reach mainland airfields safely"
+      ],
+      "rightTag": "WHAT ACTUALLY HAPPENED",
+      "rightTitle": "Northeast Into Darkness",
+      "rightAccent": "crimson",
+      "rightPoints": [
+        "Taylor briefly turned west, then reversed back east at 17:50 EST",
+        "Night fell rapidly as 50-knot Atlantic winter squalls closed in",
+        "Fuel gauges dropped below 10 gallons over freezing 15-meter swells"
+      ],
+      "narration": "Briefly, Taylor turned west—then second-guessed himself and turned back out to sea. As night swallowed the horizon, fifty-knot squalls struck, and fuel gauges fell toward zero."
+    },
+    {
+      "id": "stormy-ditch",
+      "type": "illustrated-scene",
+      "badge": "OPEN ATLANTIC • 18:20 EST",
+      "imageSrc": "assets/flight19-storm.jpg",
+      "motion": "pan-right",
+      "sublabel": "FINAL ORDER — 18:20 EST",
+      "headline": "When the first plane hits ten gallons, we all go down together.",
+      "narration": "At six-twenty, Taylor gave his final order: stay in tight formation, and when the first plane drops below ten gallons, everyone ditches into the dark ocean together. Minutes later, the radio went dead."
+    },
+    {
+      "id": "chapter-rescue",
+      "type": "chapter-beat",
+      "badge": "19:27 EST • BANANA RIVER NAS",
+      "chapterNumber": "02",
+      "title": "THE RESCUE THAT NEVER RETURNED",
+      "statement": "Minutes after Flight 19 went silent, a giant rescue flying boat took off into the storm.",
+      "accent": "crimson",
+      "narration": "The tragedy wasn't over. Minutes later, the Navy scrambled two massive PBM Mariner flying boats to comb the storm for survivors. One of them—Training Forty-Nine—carried thirteen crewmen."
+    },
+    {
+      "id": "tanker-fireball",
+      "type": "illustrated-scene",
+      "badge": "SS GAINES MILLS LOG • 19:50 EST",
+      "imageSrc": "assets/flight19-rescue-flash.jpg",
+      "motion": "zoom-out",
+      "sublabel": "TWENTY-THREE MINUTES AFTER TAKEOFF",
+      "headline": "A blinding fireball split the dark sky.",
+      "narration": "Twenty-three minutes after takeoff, the tanker SS Gaines Mills watched a blinding orange fireball erupt above the waves, leaving only a wide slick of burning aviation fuel. Training Forty-Nine had exploded mid-air."
+    },
+    {
+      "id": "aftermath-stats",
+      "type": "timeline-stat",
+      "badge": "THE LARGEST PEACETIME SEARCH",
+      "headline": "Twenty-Seven Men. Not a Single Piece of Metal.",
+      "subtitle": "Over 300 aircraft and dozens of naval vessels searched for five straight days.",
+      "metrics": [
+        { "label": "NAVAL AIRMEN LOST", "value": 27, "accent": "crimson" },
+        { "label": "AIRCRAFT VANISHED", "value": 6, "accent": "amber" },
+        { "label": "SQ MILES SEARCHED", "value": 300000, "suffix": "+", "accent": "cyan" }
+      ],
+      "milestones": [
+        { "time": "14:10 EST", "label": "Five TBM Avengers depart Fort Lauderdale under clear skies" },
+        { "time": "15:40 EST", "label": "Both of Lt. Taylor's compasses fail over the Bahamas", "highlight": true },
+        { "time": "18:20 EST", "label": "Final ditching order transmitted as fuel runs dry", "highlight": true },
+        { "time": "19:50 EST", "label": "Rescue flying boat Training 49 explodes over the Atlantic", "highlight": true }
+      ],
+      "narration": "Over three hundred aircraft and dozens of ships scoured three hundred thousand square miles of ocean. Not a single life raft, wingtip, or body from any of the six aircraft was ever recovered."
+    },
+    {
+      "id": "outro-bermuda",
+      "type": "illustrated-scene",
+      "badge": "OFFICIAL NAVY VERDICT • UNKNOWN",
+      "imageSrc": "assets/mh370-indian-ocean.jpg",
+      "motion": "zoom-in",
+      "sublabel": "THE BIRTH OF A LEGEND",
+      "headline": "Officially listed as: causes or reasons unknown.",
+      "outroTagline": "FOLLOW STORYTOLD FOR MORE TRUE MYSTERIES",
+      "narration": "Under family pressure, the Navy amended its final report to read simply: causes or reasons unknown. That single line gave birth to the modern legend of the Bermuda Triangle."
+    }
+  ]
+}

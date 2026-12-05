@@ -1,36 +1,62 @@
 #!/usr/bin/env python3
 """
-StoryTold Episode Builder (100% Free Local Pipeline)
-----------------------------------------------------
-Takes a StoryTold episode JSON spec (e.g., episodes/mh370-teaser.json) and:
-1. Synthesizes narration for each scene using Edge-TTS (free neural voices)
-   with exact WordBoundary timestamps for millisecond-accurate captions.
-2. Stitches scene audio cleanly into a single voiceover WAV (pure Python, no external
-   broken system binaries needed) and generates a dark cinematic ambient bed WAV
-   if no custom music track is provided.
-3. Writes the ready-to-render episode manifest into src/data/active-episode.json
-   so Remotion Studio & CLI immediately pick up exact timings, captions, and audio.
+StoryTold Studio v2 — Multi-Provider Episode Audio & Sync Pipeline
+-------------------------------------------------------------------
+Supports:
+  1. ElevenLabs (ELEVENLABS_API_KEY) — Real documentary male voices + native /with-timestamps
+  2. Gemini 2.5 Flash TTS (GEMINI_API_KEY) — Expressive human-like male voices + style prompt
+  3. Kokoro-82M Neural Local TTS (kokoro-onnx) — Free offline warm deep male narrator (bm_george / am_onyx)
+  4. External Human / Pre-recorded Audio — Drop any MP3/WAV from ElevenLabs Web, AI Studio, or mic
+  5. Edge-TTS — Lightweight fallback
+
+Also provides:
+  - Local faster-whisper word-level timestamp alignment for crisp kinetic captions
+  - Per-scene authentic archival audio clips (auto-pauses narrator + triggers music ducking)
+  - Lush "Snowfall-style" melancholic dark ambient synthesizer (or custom musicSrc with ducking)
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
+import base64
 import json
 import math
 import os
-import random
-import struct
 import subprocess
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 import wave
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = ROOT / "public"
 AUDIO_OUT_DIR = PUBLIC_DIR / "audio"
 DATA_OUT_DIR = ROOT / "src" / "data"
+MODEL_CACHE_DIR = ROOT / ".cache" / "kokoro"
+
+SR = 44100
+
+# Curated ElevenLabs deep documentary male voice presets (name -> voice_id)
+ELEVENLABS_VOICES: Dict[str, str] = {
+    "daniel": "onwK4e9ZLuTAKqWW03F9",   # Deep authoritative British documentary narrator
+    "george": "JBFqnCBsd6RMkjVDRZzb",   # Warm raspy British storytelling voice
+    "brian": "nPczCjzI2devNBz1zQrb",    # Deep resonant American cinematic narrator
+    "adam": "pNInz6obpgDQGcFmaJgB",     # Classic deep viral storytelling voice
+    "callum": "N2lVS1w4EtoT3dr4eOWO",   # Hoarse, suspenseful mystery narrator
+}
+
+KOKORO_MODEL_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+)
+KOKORO_VOICES_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+)
 
 
 def find_ffmpeg() -> Tuple[str | None, Dict[str, str] | None]:
@@ -73,22 +99,22 @@ def find_ffmpeg() -> Tuple[str | None, Dict[str, str] | None]:
     return None, None
 
 
-def mp3_to_pcm_wav(
-    mp3_path: Path,
+def audio_to_pcm_wav(
+    src_path: Path,
     wav_path: Path,
     ffmpeg_bin: str | None,
     ffmpeg_env: Dict[str, str] | None,
 ) -> float:
-    """Convert MP3 to 44.1kHz mono 16-bit PCM WAV using bundled ffmpeg or macOS afconvert."""
+    """Convert any audio file (MP3/WAV/M4A/FLAC) to 44.1kHz mono 16-bit PCM WAV."""
     if ffmpeg_bin:
         subprocess.run(
             [
                 ffmpeg_bin,
                 "-y",
                 "-i",
-                str(mp3_path),
+                str(src_path),
                 "-ar",
-                "44100",
+                str(SR),
                 "-ac",
                 "1",
                 "-c:a",
@@ -107,10 +133,10 @@ def mp3_to_pcm_wav(
                 "-f",
                 "WAVE",
                 "-d",
-                "LEI16@44100",
+                f"LEI16@{SR}",
                 "-c",
                 "1",
-                str(mp3_path),
+                str(src_path),
                 str(wav_path),
             ],
             check=True,
@@ -125,13 +151,258 @@ def mp3_to_pcm_wav(
         return wf.getnframes() / float(wf.getframerate())
 
 
-async def synth_scene_edge_tts(
+def write_float_mono_wav(samples: np.ndarray, sample_rate: int, out_path: Path) -> float:
+    """Resample float32 mono array to 44.1kHz 16-bit PCM WAV with gentle broadcast normalization."""
+    arr = np.asarray(samples, dtype=np.float32).flatten()
+    if sample_rate != SR and len(arr) > 1:
+        new_len = int(round(len(arr) * (SR / float(sample_rate))))
+        x_old = np.linspace(0.0, 1.0, len(arr), endpoint=False)
+        x_new = np.linspace(0.0, 1.0, new_len, endpoint=False)
+        arr = np.interp(x_new, x_old, arr).astype(np.float32)
+
+    peak = float(np.max(np.abs(arr))) if len(arr) else 0.0
+    if peak > 1e-6:
+        arr = arr * (0.90 / peak)
+
+    pcm16 = np.clip(arr * 32767.0, -32768, 32767).astype("<i2")
+    with wave.open(str(out_path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(pcm16.tobytes())
+    return len(pcm16) / float(SR)
+
+
+# ---------------------------------------------------------------------------
+# Word-level alignment via local faster-whisper (0 API cost)
+# ---------------------------------------------------------------------------
+_WHISPER_MODEL = None
+
+
+def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) -> List[Dict[str, Any]]:
+    """Extract millisecond-accurate word timestamps locally using faster-whisper."""
+    global _WHISPER_MODEL
+    try:
+        from faster_whisper import WhisperModel
+
+        if _WHISPER_MODEL is None:
+            print("[StoryTold] Loading local faster-whisper (base.en) for word-level caption sync...")
+            _WHISPER_MODEL = WhisperModel("base.en", device="cpu", compute_type="int8")
+
+        segments, _ = _WHISPER_MODEL.transcribe(
+            str(wav_path),
+            language="en",
+            word_timestamps=True,
+            vad_filter=False,
+        )
+        words: List[Dict[str, Any]] = []
+        for seg in segments:
+            if not seg.words:
+                continue
+            for w in seg.words:
+                token = w.word.strip()
+                if not token:
+                    continue
+                words.append(
+                    {
+                        "word": token,
+                        "startSec": round(max(0.0, float(w.start)), 3),
+                        "endSec": round(max(float(w.start) + 0.08, float(w.end)), 3),
+                    }
+                )
+        if words:
+            return words
+    except Exception as exc:
+        print(f"[StoryTold] Whisper alignment fallback ({exc}); using weighted word pacing.")
+
+    # Graceful character-weighted fallback if whisper unavailable
+    tokens = fallback_text.split()
+    total_chars = sum(max(len(t), 2) for t in tokens) or 1
+    cursor = 0.05
+    usable = max(0.2, audio_dur - 0.1)
+    out: List[Dict[str, Any]] = []
+    for tok in tokens:
+        w_dur = usable * (max(len(tok), 2) / total_chars)
+        out.append(
+            {
+                "word": tok,
+                "startSec": round(cursor, 3),
+                "endSec": round(cursor + max(w_dur, 0.08), 3),
+            }
+        )
+        cursor += w_dur
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Provider 1: ElevenLabs (/with-timestamps for real voice actor aura)
+# ---------------------------------------------------------------------------
+def synth_scene_elevenlabs(
     text: str,
     voice: str,
-    rate: str,
-    pitch: str,
-    mp3_path: Path,
-) -> List[Dict[str, Any]]:
+    wav_path: Path,
+    tmp_dir: Path,
+    ffmpeg_bin: str | None,
+    ffmpeg_env: Dict[str, str] | None,
+) -> Tuple[float, List[Dict[str, Any]]]:
+    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("ELEVENLABS_API_KEY is not set.")
+
+    voice_id = ELEVENLABS_VOICES.get(voice.lower(), voice)
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
+    payload = json.dumps(
+        {
+            "text": text,
+            "model_id": "eleven_multilingual_v2",
+            "voice_settings": {
+                "stability": 0.48,
+                "similarity_boost": 0.78,
+                "style": 0.35,
+                "use_speaker_boost": True,
+            },
+        }
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "xi-api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    audio_bytes = base64.b64decode(data["audio_base64"])
+    mp3_path = tmp_dir / f"{wav_path.stem}.mp3"
+    mp3_path.write_bytes(audio_bytes)
+    dur = audio_to_pcm_wav(mp3_path, wav_path, ffmpeg_bin, ffmpeg_env)
+
+    # Convert character-level alignment into word-level timestamps
+    words: List[Dict[str, Any]] = []
+    alignment = data.get("alignment") or {}
+    chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+
+    buf = ""
+    w_start = None
+    w_end = None
+    for ch, st, en in zip(chars, starts, ends):
+        if ch.isspace():
+            if buf:
+                words.append({"word": buf, "startSec": round(w_start, 3), "endSec": round(w_end, 3)})
+                buf, w_start, w_end = "", None, None
+        else:
+            if w_start is None:
+                w_start = float(st)
+            buf += ch
+            w_end = float(en)
+    if buf and w_start is not None and w_end is not None:
+        words.append({"word": buf, "startSec": round(w_start, 3), "endSec": round(w_end, 3)})
+
+    if not words:
+        words = align_words_whisper(wav_path, text, dur)
+    return dur, words
+
+
+# ---------------------------------------------------------------------------
+# Provider 2: Gemini 2.5 Flash Preview TTS (human cinematic narration + prompt)
+# ---------------------------------------------------------------------------
+def synth_scene_gemini(
+    text: str,
+    voice: str,
+    style_prompt: str,
+    wav_path: Path,
+) -> Tuple[float, List[Dict[str, Any]]]:
+    api_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set.")
+
+    voice_name = voice if voice[0].isupper() else "Charon"
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+    )
+    prompt_text = f"{style_prompt}\n\n{text}" if style_prompt else text
+    payload = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt_text}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {
+                    "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}
+                },
+            },
+        }
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
+    pcm_raw = base64.b64decode(part["data"])
+    # Gemini 2.5 Flash TTS returns 24kHz 16-bit mono signed PCM
+    samples = np.frombuffer(pcm_raw, dtype="<i2").astype(np.float32) / 32768.0
+    dur = write_float_mono_wav(samples, 24000, wav_path)
+    words = align_words_whisper(wav_path, text, dur)
+    return dur, words
+
+
+# ---------------------------------------------------------------------------
+# Provider 3: Kokoro-82M Local Neural TTS (100% Free Offline Deep Male Voice)
+# ---------------------------------------------------------------------------
+_KOKORO_INSTANCE = None
+
+
+def ensure_kokoro_models() -> Tuple[Path, Path]:
+    MODEL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    model_path = MODEL_CACHE_DIR / "kokoro-v1.0.onnx"
+    voices_path = MODEL_CACHE_DIR / "voices-v1.0.bin"
+
+    for url, dest in [(KOKORO_MODEL_URL, model_path), (KOKORO_VOICES_URL, voices_path)]:
+        if not dest.exists() or dest.stat().st_size < 100_000:
+            print(f"[StoryTold] Downloading Kokoro neural voice model -> {dest.name} ...")
+            urllib.request.urlretrieve(url, str(dest))
+    return model_path, voices_path
+
+
+def synth_scene_kokoro(
+    text: str,
+    voice: str,
+    speed: float,
+    wav_path: Path,
+) -> Tuple[float, List[Dict[str, Any]]]:
+    global _KOKORO_INSTANCE
+    from kokoro_onnx import Kokoro
+
+    if _KOKORO_INSTANCE is None:
+        model_path, voices_path = ensure_kokoro_models()
+        _KOKORO_INSTANCE = Kokoro(str(model_path), str(voices_path))
+
+    # Deep cinematic documentary male voices: bm_george (British warm), am_onyx (deep resonant US)
+    voice_id = voice if "_" in voice else "bm_george"
+    lang = "en-gb" if voice_id.startswith("b") else "en-us"
+    samples, sample_rate = _KOKORO_INSTANCE.create(text, voice=voice_id, speed=speed, lang=lang)
+    dur = write_float_mono_wav(samples, sample_rate, wav_path)
+    words = align_words_whisper(wav_path, text, dur)
+    return dur, words
+
+
+# ---------------------------------------------------------------------------
+# Provider 4: Edge-TTS Fallback
+# ---------------------------------------------------------------------------
+async def _synth_edge_async(text: str, voice: str, rate: str, pitch: str, mp3_path: Path) -> List[Dict[str, Any]]:
     import edge_tts
 
     communicate = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
@@ -153,76 +424,156 @@ async def synth_scene_edge_tts(
     return word_events
 
 
-def synthesize_dark_ambient_wav(out_path: Path, duration_sec: float, seed: int = 370) -> None:
+def synth_scene_edge(
+    text: str,
+    voice: str,
+    rate: str,
+    pitch: str,
+    wav_path: Path,
+    tmp_dir: Path,
+    ffmpeg_bin: str | None,
+    ffmpeg_env: Dict[str, str] | None,
+) -> Tuple[float, List[Dict[str, Any]]]:
+    mp3_path = tmp_dir / f"{wav_path.stem}.mp3"
+    events = asyncio.run(_synth_edge_async(text, voice, rate, pitch, mp3_path))
+    dur = audio_to_pcm_wav(mp3_path, wav_path, ffmpeg_bin, ffmpeg_env)
+    if not events:
+        events = align_words_whisper(wav_path, text, dur)
+    return dur, events
+
+
+# ---------------------------------------------------------------------------
+# Lush "Snowfall-Style" Melancholic Dark Ambient Synthesizer (0% Copyright Risk)
+# ---------------------------------------------------------------------------
+def synthesize_snowfall_ambient_wav(out_path: Path, duration_sec: float, seed: int = 1945) -> None:
     """
-    Generate a clean, royalty-free dark documentary ambient bed (sub-bass drone +
-    slow ominous pulse + subtle radar shimmer) in pure Python (44.1kHz stereo 16-bit WAV).
+    Generate a dreamy, melancholic dark-ambient synth pad inspired by the iconic
+    Snowfall (Øneheart × reidenshi) mystery aesthetic:
+      - Slow minor-9th chord cycle: F#m9 -> Dmaj7 -> Bm9 -> C#m7 (4.5s per chord)
+      - Warm detuned felt-pad + soft sub-bass + sparse high crystalline shimmer notes
+      - Multi-tap lush stereo hall reverb + faint atmospheric rain/vinyl floor
+    Computed cleanly with NumPy at 44.1kHz stereo 16-bit WAV.
     """
-    sr = 44100
-    total_samples = int(math.ceil(duration_sec * sr))
-    rng = random.Random(seed)
+    n = int(math.ceil(duration_sec * SR))
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(seed)
 
-    # Low cinematic D-minor / suspended drone frequencies (Hz)
-    f_sub = 36.71       # D1
-    f_root = 73.42      # D2
-    f_fifth = 110.00    # A2
-    f_minor = 87.31     # F2
-    f_high = 293.66     # D4 airy shimmer
+    # Chord frequencies (Hz): dreamy F# minor 9th atmospheric progression
+    chords = [
+        [92.50, 185.00, 220.00, 277.18, 329.63, 415.30],   # F#m9
+        [73.42, 146.83, 220.00, 277.18, 369.99, 440.00],   # Dmaj7
+        [61.74, 123.47, 185.00, 220.00, 277.18, 369.99],   # Bm9
+        [69.30, 138.59, 207.65, 246.94, 329.63, 415.30],   # C#m7
+    ]
+    # Sparse melancholic upper bell-pad motif notes (Hz)
+    motif_notes = [554.37, 493.88, 440.00, 369.99, 329.63, 440.00, 415.30, 329.63]
 
-    buf = bytearray(total_samples * 4)  # stereo 16-bit = 4 bytes/frame
-    noise_lp = 0.0
+    chord_dur = 5.0
+    left = np.zeros(n, dtype=np.float32)
+    right = np.zeros(n, dtype=np.float32)
 
-    for i in range(total_samples):
-        t = i / sr
+    num_chords = int(math.ceil(duration_sec / chord_dur))
+    for c_idx in range(num_chords):
+        start_s = int(c_idx * chord_dur * SR)
+        end_s = min(n, int((c_idx + 1) * chord_dur * SR))
+        if start_s >= n:
+            break
+        seg_len = end_s - start_s
+        ts = np.arange(seg_len, dtype=np.float32) / SR
 
-        # Smooth fade-in (1.2s) and fade-out (2.5s)
-        env = 1.0
-        if t < 1.2:
-            env = t / 1.2
-        elif t > duration_sec - 2.5:
-            env = max(0.0, (duration_sec - t) / 2.5)
+        # Soft dreamy attack & long tail crossfade envelope
+        env = np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)) ** 0.72
+        chord = chords[c_idx % len(chords)]
 
-        # Slow breathing LFOs for documentary tension
-        swell_a = 0.55 + 0.45 * math.sin(2.0 * math.pi * 0.09 * t)
-        swell_b = 0.5 + 0.5 * math.sin(2.0 * math.pi * 0.055 * t + 1.3)
+        pad_l = np.zeros(seg_len, dtype=np.float32)
+        pad_r = np.zeros(seg_len, dtype=np.float32)
 
-        # Heartbeat-like subtle sub-pulse every 2.0 seconds
-        beat_phase = t % 2.0
-        pulse = math.exp(-beat_phase * 5.5) * 0.28 * math.sin(2.0 * math.pi * 52.0 * t)
+        for idx_f, freq in enumerate(chord):
+            weight = 0.26 if idx_f == 0 else (0.14 if idx_f < 3 else 0.075)
+            detune = 0.0028 * (1 if idx_f % 2 == 0 else -1)
+            # Warm fundamental + gentle 2nd harmonic (felt/Rhodes pad character)
+            w_l = (
+                np.sin(2.0 * np.pi * freq * (1.0 + detune) * ts)
+                + 0.22 * np.sin(2.0 * np.pi * freq * 2.0 * ts + 0.4)
+            )
+            w_r = (
+                np.sin(2.0 * np.pi * freq * (1.0 - detune) * ts + 0.35)
+                + 0.22 * np.sin(2.0 * np.pi * freq * 2.0 * ts + 0.9)
+            )
+            pad_l += weight * w_l
+            pad_r += weight * w_r
 
-        # Warm dark pad
-        drone = (
-            0.34 * math.sin(2.0 * math.pi * f_sub * t)
-            + 0.24 * swell_a * math.sin(2.0 * math.pi * f_root * t)
-            + 0.14 * swell_b * math.sin(2.0 * math.pi * f_fifth * t)
-            + 0.09 * (1.0 - swell_a) * math.sin(2.0 * math.pi * f_minor * t)
-            + 0.025 * swell_b * math.sin(2.0 * math.pi * f_high * t)
+        # Delicate slow drifting snow-drop motif note every chord
+        m_freq = motif_notes[c_idx % len(motif_notes)]
+        m_env = np.exp(-ts * 1.15) * np.clip(ts / 0.12, 0.0, 1.0)
+        motif = 0.095 * m_env * (
+            np.sin(2.0 * np.pi * m_freq * ts)
+            + 0.18 * np.sin(2.0 * np.pi * m_freq * 2.0 * ts)
         )
-
-        # Soft filtered ocean/wind texture
-        white = rng.uniform(-1.0, 1.0)
-        noise_lp = 0.992 * noise_lp + 0.008 * white
-        air = noise_lp * 0.18
-
-        # Subtle stereo width via tiny phase/pan shift
-        pan_l = 0.5 + 0.08 * math.sin(2.0 * math.pi * 0.12 * t)
+        pan_l = 0.65 if c_idx % 2 == 0 else 0.35
         pan_r = 1.0 - pan_l
 
-        sample_l = (drone * (0.85 + 0.3 * pan_l) + pulse + air) * env * 0.55
-        sample_r = (drone * (0.85 + 0.3 * pan_r) + pulse - air * 0.8) * env * 0.55
+        left[start_s:end_s] += (pad_l * env) + motif * pan_l
+        right[start_s:end_s] += (pad_r * env) + motif * pan_r
 
-        int_l = max(-32767, min(32767, int(sample_l * 32767)))
-        int_r = max(-32767, min(32767, int(sample_r * 32767)))
-        struct.pack_into("<hh", buf, i * 4, int_l, int_r)
+    # Multi-tap lush stereo hall reverb tail
+    taps = [(0.11, 0.36), (0.23, 0.28), (0.39, 0.22), (0.61, 0.16), (0.89, 0.11)]
+    wet_l = left.copy()
+    wet_r = right.copy()
+    for delay_sec, gain in taps:
+        d = int(delay_sec * SR)
+        if d < n:
+            wet_l[d:] += right[:-d] * gain
+            wet_r[d:] += left[:-d] * gain
+
+    # Subtle dreamy atmospheric air/rain noise floor (gentle moving-average lowpass)
+    noise_l = rng.normal(0.0, 1.0, n).astype(np.float32)
+    noise_r = rng.normal(0.0, 1.0, n).astype(np.float32)
+    kernel = np.ones(48, dtype=np.float32) / 48.0
+    air_l = np.convolve(noise_l, kernel, mode="same") * 0.025
+    air_r = np.convolve(noise_r, kernel, mode="same") * 0.025
+
+    out_l = wet_l + air_l
+    out_r = wet_r + air_r
+
+    # Slow breathing LFO + global fade-in/out
+    breath = 0.86 + 0.14 * np.sin(2.0 * np.pi * 0.06 * t)
+    fade_in = np.clip(t / 1.8, 0.0, 1.0)
+    fade_out = np.clip((duration_sec - t) / 2.8, 0.0, 1.0)
+    master_env = breath * fade_in * fade_out
+
+    out_l *= master_env
+    out_r *= master_env
+
+    peak = float(max(np.max(np.abs(out_l)), np.max(np.abs(out_r)), 1e-6))
+    scale = 0.72 / peak
+    stereo = np.empty((n, 2), dtype="<i2")
+    stereo[:, 0] = np.clip(out_l * scale * 32767.0, -32768, 32767).astype("<i2")
+    stereo[:, 1] = np.clip(out_r * scale * 32767.0, -32768, 32767).astype("<i2")
 
     with wave.open(str(out_path), "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
-        wf.setframerate(sr)
-        wf.writeframes(buf)
+        wf.setframerate(SR)
+        wf.writeframes(stereo.tobytes())
 
 
-def build_episode(episode_path: Path) -> None:
+def resolve_provider(requested: str | None) -> str:
+    """Pick requested voice provider or gracefully select the highest-quality available."""
+    if requested and requested != "auto":
+        return requested
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return "elevenlabs"
+    if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):
+        return "gemini"
+    try:
+        import kokoro_onnx  # noqa: F401
+        return "kokoro"
+    except ImportError:
+        return "edge-tts"
+
+
+def build_episode(episode_path: Path, provider_override: str | None = None) -> None:
     AUDIO_OUT_DIR.mkdir(parents=True, exist_ok=True)
     DATA_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -230,119 +581,182 @@ def build_episode(episode_path: Path) -> None:
         episode: Dict[str, Any] = json.load(f)
 
     ep_id = episode["id"]
-    voice = episode.get("voice", "en-US-ChristopherNeural")
-    rate = episode.get("voiceRate", "-4%")
-    pitch = episode.get("voicePitch", "-2Hz")
     ffmpeg_bin, ffmpeg_env = find_ffmpeg()
-    print(f"[StoryTold] Building episode '{ep_id}' using voice={voice} (ffmpeg={ffmpeg_bin or 'afconvert'})")
 
-    sr = 44100
-    combined_pcm = bytearray()
-    all_words: List[Dict[str, Any]] = []
+    # External pre-recorded voiceover mode (e.g., ElevenLabs Web / AI Studio / real mic MP3)
+    ext_vo = episode.get("externalVoiceoverSrc")
+    if ext_vo or provider_override == "external":
+        if not ext_vo:
+            raise ValueError("Set `externalVoiceoverSrc` (relative to public/) when using external provider.")
+        src_audio = PUBLIC_DIR / ext_vo
+        if not src_audio.exists():
+            raise FileNotFoundError(f"External voiceover not found: {src_audio}")
 
-    # Small cinematic lead-in silence (0.45s) before first word
-    lead_in_sec = 0.45
-    combined_pcm.extend(b"\x00\x00" * int(sr * lead_in_sec))
-    cursor_sec = lead_in_sec
+        vo_rel = f"audio/{ep_id}-voiceover.wav"
+        vo_out = PUBLIC_DIR / vo_rel
+        total_dur = audio_to_pcm_wav(src_audio, vo_out, ffmpeg_bin, ffmpeg_env)
+        full_text = " ".join(s.get("narration", "") for s in episode["scenes"])
+        all_words = align_words_whisper(vo_out, full_text, total_dur)
 
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp = Path(tmpdir)
-        for idx, scene in enumerate(episode["scenes"]):
-            narration = scene.get("narration", "").strip()
-            scene_start = cursor_sec
+        # Proportionally map scenes to word count when using single external track
+        weights = [max(len(s.get("narration", "").split()), 4) for s in episode["scenes"]]
+        w_sum = sum(weights) or 1
+        cur = 0.0
+        for scene, w in zip(episode["scenes"], weights):
+            s_dur = total_dur * (w / w_sum)
+            scene["startSec"] = round(cur, 3)
+            scene["endSec"] = round(cur + s_dur, 3)
+            scene["durationSec"] = round(s_dur, 3)
+            cur += s_dur
 
-            if narration:
-                mp3_path = tmp / f"scene_{idx}.mp3"
-                wav_path = tmp / f"scene_{idx}.wav"
-                word_events = asyncio.run(
-                    synth_scene_edge_tts(narration, voice, rate, pitch, mp3_path)
-                )
-                audio_dur = mp3_to_pcm_wav(mp3_path, wav_path, ffmpeg_bin, ffmpeg_env)
+        episode["voiceoverSrc"] = vo_rel
+        episode["totalDurationSec"] = round(total_dur, 3)
+        episode["words"] = all_words
+        episode["speechIntervals"] = [[0.2, round(max(0.5, total_dur - 0.5), 3)]]
+    else:
+        provider = resolve_provider(provider_override or episode.get("voiceProvider", "auto"))
+        voice = episode.get("voice", "bm_george")
+        rate = episode.get("voiceRate", "-3%")
+        pitch = episode.get("voicePitch", "-2Hz")
+        kokoro_speed = float(episode.get("kokoroSpeed", 0.92))
+        style_prompt = episode.get(
+            "voiceStylePrompt",
+            "Read in a deep, calm, suspenseful documentary narrator voice with natural pacing and subtle dramatic pauses.",
+        )
 
-                # If edge-tts didn't emit WordBoundary events for any reason, fallback to uniform split
-                if not word_events:
-                    tokens = narration.split()
-                    step = audio_dur / max(len(tokens), 1)
-                    word_events = [
-                        {
-                            "word": tok,
-                            "startSec": round(i * step, 3),
-                            "endSec": round((i + 1) * step, 3),
-                        }
-                        for i, tok in enumerate(tokens)
-                    ]
+        print(
+            f"[StoryTold v2] Building '{ep_id}' | provider={provider} | voice={voice} "
+            f"| ffmpeg={ffmpeg_bin or 'afconvert'}"
+        )
 
-                for ev in word_events:
-                    all_words.append(
-                        {
-                            "word": ev["word"],
-                            "startSec": round(scene_start + ev["startSec"], 3),
-                            "endSec": round(scene_start + ev["endSec"], 3),
-                        }
-                    )
+        combined_pcm = bytearray()
+        all_words: List[Dict[str, Any]] = []
+        speech_intervals: List[List[float]] = []
 
-                with wave.open(str(wav_path), "rb") as wf:
-                    pcm_bytes = wf.readframes(wf.getnframes())
-                combined_pcm.extend(pcm_bytes)
+        lead_in_sec = 0.55
+        combined_pcm.extend(b"\x00\x00" * int(SR * lead_in_sec))
+        cursor_sec = lead_in_sec
 
-                # Respect optional minimum durationSec or add breathing pause between scenes
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            for idx, scene in enumerate(episode["scenes"]):
+                narration = scene.get("narration", "").strip()
+                scene_start = cursor_sec
+
+                if narration:
+                    wav_path = tmp / f"scene_{idx}.wav"
+                    if provider == "elevenlabs":
+                        audio_dur, word_events = synth_scene_elevenlabs(
+                            narration, voice, wav_path, tmp, ffmpeg_bin, ffmpeg_env
+                        )
+                    elif provider == "gemini":
+                        audio_dur, word_events = synth_scene_gemini(
+                            narration, voice, style_prompt, wav_path
+                        )
+                    elif provider == "kokoro":
+                        audio_dur, word_events = synth_scene_kokoro(
+                            narration, voice, kokoro_speed, wav_path
+                        )
+                    else:
+                        audio_dur, word_events = synth_scene_edge(
+                            narration, voice, rate, pitch, wav_path, tmp, ffmpeg_bin, ffmpeg_env
+                        )
+
+                    for ev in word_events:
+                        all_words.append(
+                            {
+                                "word": ev["word"],
+                                "startSec": round(scene_start + ev["startSec"], 3),
+                                "endSec": round(scene_start + ev["endSec"], 3),
+                            }
+                        )
+                    speech_intervals.append([round(scene_start, 3), round(scene_start + audio_dur, 3)])
+
+                    with wave.open(str(wav_path), "rb") as wf:
+                        combined_pcm.extend(wf.readframes(wf.getnframes()))
+                    cursor_sec += audio_dur
+
+                # Optional authentic archival audio clip played right after scene intro narration
+                clip = scene.get("audioClip")
+                if clip and clip.get("src"):
+                    clip_file = PUBLIC_DIR / clip["src"]
+                    if clip_file.exists():
+                        pre_gap = 0.45
+                        combined_pcm.extend(b"\x00\x00" * int(SR * pre_gap))
+                        cursor_sec += pre_gap
+
+                        clip_dur = float(clip.get("durationSec") or 0.0)
+                        if clip_dur <= 0.0:
+                            probe_wav = tmp / f"clip_{idx}.wav"
+                            clip_dur = audio_to_pcm_wav(clip_file, probe_wav, ffmpeg_bin, ffmpeg_env)
+                            clip["durationSec"] = round(clip_dur, 3)
+
+                        clip["playAtSceneSec"] = round(cursor_sec - scene_start, 3)
+                        speech_intervals.append([round(cursor_sec, 3), round(cursor_sec + clip_dur, 3)])
+                        combined_pcm.extend(b"\x00\x00" * int(SR * clip_dur))
+                        cursor_sec += clip_dur
+
+                # Breathing pause between scenes (lets Snowfall ambient gently swell!)
+                pause_sec = 0.85 if idx < len(episode["scenes"]) - 1 else 2.2
                 min_dur = float(scene.get("durationSec") or 0.0)
-                pause_sec = 0.65 if idx < len(episode["scenes"]) - 1 else 1.4
-                scene_dur = max(audio_dur + pause_sec, min_dur)
-                extra_silence = max(0.0, scene_dur - audio_dur)
-                combined_pcm.extend(b"\x00\x00" * int(sr * extra_silence))
-                cursor_sec = scene_start + scene_dur
-            else:
-                scene_dur = float(scene.get("durationSec") or 3.0)
-                combined_pcm.extend(b"\x00\x00" * int(sr * scene_dur))
-                cursor_sec = scene_start + scene_dur
+                elapsed = cursor_sec - scene_start
+                extra = max(pause_sec, min_dur - elapsed)
+                combined_pcm.extend(b"\x00\x00" * int(SR * extra))
+                cursor_sec += extra
 
-            scene["startSec"] = round(scene_start, 3)
-            scene["endSec"] = round(cursor_sec, 3)
-            scene["durationSec"] = round(cursor_sec - scene_start, 3)
-            print(
-                f"  Scene {idx + 1} ({scene['type']}): {scene['startSec']:.2f}s -> {scene['endSec']:.2f}s "
-                f"({scene['durationSec']:.2f}s)"
-            )
+                scene["startSec"] = round(scene_start, 3)
+                scene["endSec"] = round(cursor_sec, 3)
+                scene["durationSec"] = round(cursor_sec - scene_start, 3)
+                print(
+                    f"  Scene {idx + 1:02d} ({scene['type']:16s}): "
+                    f"{scene['startSec']:6.2f}s -> {scene['endSec']:6.2f}s ({scene['durationSec']:.2f}s)"
+                )
 
-    # First scene should begin visually at t=0.0 so there's no blank lead-in frame
-    if episode["scenes"]:
-        episode["scenes"][0]["startSec"] = 0.0
-        episode["scenes"][0]["durationSec"] = round(episode["scenes"][0]["endSec"], 3)
+        if episode["scenes"]:
+            episode["scenes"][0]["startSec"] = 0.0
+            episode["scenes"][0]["durationSec"] = round(episode["scenes"][0]["endSec"], 3)
 
-    total_duration = round(cursor_sec, 3)
-    episode["totalDurationSec"] = total_duration
-    episode["words"] = all_words
+        total_dur = round(cursor_sec, 3)
+        episode["totalDurationSec"] = total_dur
+        episode["words"] = all_words
+        episode["speechIntervals"] = speech_intervals
 
-    # Write combined narration WAV
-    vo_rel = f"audio/{ep_id}-voiceover.wav"
-    vo_out = PUBLIC_DIR / vo_rel
-    with wave.open(str(vo_out), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        wf.writeframes(combined_pcm)
-    episode["voiceoverSrc"] = vo_rel
-    print(f"[StoryTold] Wrote voiceover: {vo_out} ({total_duration:.2f}s, {len(all_words)} words)")
+        vo_rel = f"audio/{ep_id}-voiceover.wav"
+        vo_out = PUBLIC_DIR / vo_rel
+        with wave.open(str(vo_out), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(SR)
+            wf.writeframes(combined_pcm)
+        episode["voiceoverSrc"] = vo_rel
+        print(f"[StoryTold v2] Voiceover ready: {vo_out} ({total_dur:.2f}s, {len(all_words)} words)")
 
-    # Generate dark ambient soundtrack if none supplied
+    # Background Music: use custom musicSrc if provided, otherwise synthesize Snowfall-style ambient
     if not episode.get("musicSrc"):
-        music_rel = f"audio/{ep_id}-ambient.wav"
+        music_rel = f"audio/{ep_id}-snowfall-ambient.wav"
         music_out = PUBLIC_DIR / music_rel
-        synthesize_dark_ambient_wav(music_out, total_duration + 0.5)
+        synthesize_snowfall_ambient_wav(music_out, float(episode["totalDurationSec"]) + 1.0)
         episode["musicSrc"] = music_rel
-        episode.setdefault("musicVolume", 0.32)
-        print(f"[StoryTold] Generated dark ambient score: {music_out}")
+        episode.setdefault(
+            "musicDucking",
+            {"enabled": True, "normalVolume": 0.34, "duckedVolume": 0.16},
+        )
+        print(f"[StoryTold v2] Generated Snowfall-style dark ambient score: {music_out}")
 
-    # Save active episode data for Remotion
     active_out = DATA_OUT_DIR / "active-episode.json"
     with open(active_out, "w", encoding="utf-8") as f:
         json.dump(episode, f, indent=2, ensure_ascii=False)
-    print(f"[StoryTold] Updated Remotion episode manifest: {active_out}")
+    print(f"[StoryTold v2] Updated Remotion manifest: {active_out}")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python scripts/build_episode.py <episodes/your-episode.json>")
-        sys.exit(1)
-    build_episode(Path(sys.argv[1]).resolve())
+    parser = argparse.ArgumentParser(description="Build StoryTold Studio episode audio & timeline.")
+    parser.add_argument("episode", help="Path to episode JSON (e.g., episodes/flight-19-full.json)")
+    parser.add_argument(
+        "--provider",
+        choices=["auto", "elevenlabs", "gemini", "kokoro", "edge-tts", "external"],
+        default=None,
+        help="Override voiceover provider",
+    )
+    args = parser.parse_args()
+    build_episode(Path(args.episode).resolve(), provider_override=args.provider)
