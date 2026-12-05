@@ -94,8 +94,8 @@ Every scene adapts cleanly to both **9:16** and **16:9** safe zones:
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/ish4ra/StoryTold-Studio.git
-cd StoryTold-Studio
+git clone https://github.com/ish4ra/storytold-studio.git
+cd storytold-studio
 npm install
 npx remotion browser ensure
 ```
@@ -136,7 +136,7 @@ npm run render:landscape   # 1920×1080 (YouTube)
 ## Project Structure
 
 ```text
-StoryTold-Studio/
+storytold-studio/
 ├── episodes/                    # Portable JSON storyboards
 │   ├── apollo-13-animated.json  # Full 2m 38s custom 2D animated episode
 │   ├── flight-19-full.json      # Full vintage-archive historical episode
