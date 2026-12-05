@@ -19,18 +19,12 @@
 
 ## Visual Showcase
 
-### Custom 2D Animated Scenes & Multi-Theme Presets
-> One reusable Remotion engine — adapting automatically across **Apollo Space**, **Vintage 1945 Archive**, and **Modern Radar** aesthetics.
+### Live 2D Animated Scenes & Multi-Theme Presets
+> One reusable Remotion engine — auto-playing real rendered scenes across **Apollo Space**, **Vintage 1945 Archive**, and **Modern Radar** aesthetics.
 
-<p align="center">
-  <img src="docs/previews/apollo-explosion.png" alt="Apollo 13 — Custom 2D Cutaway Explosion" width="215" />
-  &nbsp;
-  <img src="docs/previews/apollo-reentry.png" alt="Apollo 13 — 2,760°C Fiery Reentry Blackout" width="215" />
-  &nbsp;
-  <img src="docs/previews/vintage-chart.png" alt="Flight 19 — Vintage Archive Naval Chart" width="215" />
-  &nbsp;
-  <img src="docs/previews/vertical-radar.png" alt="MH370 — Modern Radar Telemetry" width="215" />
-</p>
+| Apollo 13 — 2D Cutaway Explosion (`apollo-space`) | Apollo 13 — 2,760°C Reentry Blackout (`apollo-space`) | Flight 19 — Naval Chart (`vintage-archive`) |
+| :---: | :---: | :---: |
+| ![Apollo 13 Cutaway Explosion](docs/previews/apollo-explosion.gif) | ![Apollo 13 Fiery Reentry](docs/previews/apollo-reentry.gif) | ![Flight 19 Vintage Chart](docs/previews/vintage-chart.gif) |
 
 ### 16:9 Landscape Documentary Output
 
