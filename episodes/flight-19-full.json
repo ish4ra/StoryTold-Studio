@@ -86,9 +86,9 @@
         },
         {
           "timestamp": "16:25 EST",
-          "speaker": "FLIGHT 19",
+          "speaker": "LT. CHARLES TAYLOR",
           "role": "cockpit",
-          "text": "We don't know which way is west. Everything is wrong—strange. Even the ocean doesn't look as it should.",
+          "text": "I don't know where we are. We must have got lost after that last turn.",
           "atSec": 4.4
         }
       ],

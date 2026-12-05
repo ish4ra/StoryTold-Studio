@@ -23,11 +23,15 @@ function groupIntoPhrases(words: WordTimestamp[]): CaptionPhrase[] {
   for (const w of words) {
     const prev = current[current.length - 1];
     const gap = prev ? w.startSec - prev.endSec : 0;
-    const prevEndsSentence = prev ? /[.!?,;:—]$/.test(prev.word) : false;
+    const prevHardStop = prev ? /[.!?—]$/.test(prev.word) : false;
+    const prevSoftPause = prev ? /[,;:]$/.test(prev.word) && current.length >= 2 : false;
 
     if (
       current.length > 0 &&
-      (current.length >= MAX_WORDS_PER_PHRASE || gap > MAX_GAP_SEC || prevEndsSentence)
+      (current.length >= MAX_WORDS_PER_PHRASE ||
+        gap > MAX_GAP_SEC ||
+        prevHardStop ||
+        prevSoftPause)
     ) {
       phrases.push({
         words: current,
