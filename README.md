@@ -15,6 +15,24 @@
   Turn structured JSON storyboards and custom 2D vector scenes into <strong>1–3 minute animated documentaries</strong> in both <strong>9:16 Vertical</strong> (TikTok / Reels / Shorts) and <strong>16:9 Landscape</strong> (YouTube) — rendered 100% locally with zero cloud-rendering fees.
 </p>
 
+<p align="center">
+  <a href="https://www.youtube.com/@storytold-media" target="_blank">
+    <img src="https://img.shields.io/badge/YouTube-@storytold--media-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="StoryTold on YouTube" />
+  </a>
+  <a href="https://www.tiktok.com/@storytold.media" target="_blank">
+    <img src="https://img.shields.io/badge/TikTok-@storytold.media-010101?style=for-the-badge&logo=tiktok&logoColor=white" alt="StoryTold on TikTok" />
+  </a>
+  <a href="https://www.instagram.com/storytold.media/" target="_blank">
+    <img src="https://img.shields.io/badge/Instagram-@storytold.media-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="StoryTold on Instagram" />
+  </a>
+  <a href="https://www.facebook.com/storytold.meta/" target="_blank">
+    <img src="https://img.shields.io/badge/Facebook-StoryTold-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="StoryTold on Facebook" />
+  </a>
+  <a href="https://x.com/storytoldmedia" target="_blank">
+    <img src="https://img.shields.io/badge/X-@storytoldmedia-000000?style=for-the-badge&logo=x&logoColor=white" alt="StoryTold on X" />
+  </a>
+</p>
+
 ---
 
 ## Visual Showcase
