@@ -1,2085 +1,2053 @@
 {
-  "id": "flight-19-full",
+  "id": "apollo-13-animated",
   "channelName": "STORYTOLD",
-  "title": "Flight 19 — Five Bombers. Zero Trace.",
+  "title": "Apollo 13 — Explosion 320,000 Kilometers From Home",
   "fps": 30,
-  "voiceProvider": "auto",
-  "voice": "bm_george",
-  "kokoroSpeed": 0.91,
-  "voiceStylePrompt": "Narrate in a deep, calm, suspenseful documentary narrator voice with subtle cinematic gravity and natural pauses.",
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "voiceStylePrompt": "Narrate like a gripping, deeply human cinematic documentary narrator—calm authority, rich chesty tone, subtle tension and natural breathing pauses.",
   "musicStyle": "snowfall",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.36,
-    "duckedVolume": 0.16
+    "normalVolume": 0.34,
+    "duckedVolume": 0.14
   },
-  "themePreset": "vintage-archive",
+  "themePreset": "apollo-space",
   "captionStyle": "cinema-subtitle",
   "scenes": [
     {
-      "id": "hook-title",
-      "type": "title-card",
-      "badge": "DECEMBER 5, 1945 • 14:10 EST",
-      "eyebrow": "NAVAL AVIATION CASE FILE • 019",
-      "title": "FLIGHT 19",
-      "subtitle": "FIVE BOMBERS. ZERO TRACE.",
-      "accent": "cyan",
-      "narration": "December fifth, nineteen forty-five. Five United States Navy bombers lifted off into clear Florida skies—and vanished off the face of the Earth.",
+      "id": "liftoff",
+      "type": "animated-scene",
+      "animationId": "apollo13-liftoff",
+      "badge": "APRIL 11, 1970 • 13:13 CST • PAD 39A",
+      "durationSec": 16.679,
+      "narration": "April eleventh, nineteen seventy. Apollo thirteen roared off Pad Thirty-Nine A—carrying three astronauts toward the Moon. Almost nobody noticed a quiet warning sign: two days later, they would be fighting for every single breath.",
       "startSec": 0.0,
-      "endSec": 12.301,
-      "durationSec": 12.301
+      "endSec": 16.679
     },
     {
-      "id": "squadron-takeoff",
-      "type": "illustrated-scene",
-      "badge": "FORT LAUDERDALE NAS • 14:10 EST",
-      "imageSrc": "assets/flight19-formation.jpg",
-      "motion": "zoom-in",
-      "sublabel": "THE SQUADRON — 14 NAVAL AIRMEN",
-      "headline": "A routine afternoon training run.",
-      "narration": "Fourteen airmen climbed aboard five TBM Avenger torpedo bombers. Leading them was Lieutenant Charles Taylor—a combat veteran with over twenty-five hundred flight hours.",
-      "startSec": 12.301,
-      "endSec": 25.653,
-      "durationSec": 13.351
+      "id": "deep-space-cruise",
+      "type": "animated-scene",
+      "animationId": "apollo13-cruise",
+      "badge": "55 HOURS IN • 321,860 KM FROM EARTH",
+      "durationSec": 12.831,
+      "narration": "Fifty-five hours into the flight, commander Jim Lovell, Jack Swigert, and Fred Haise were cruising three hundred twenty thousand kilometers from Earth—so far away our planet looked like a tiny blue marble.",
+      "startSec": 16.679,
+      "endSec": 29.51
     },
     {
-      "id": "chapter-mission",
-      "type": "chapter-beat",
-      "badge": "NAVIGATION PROBLEM NO. 1",
-      "chapterNumber": "01",
-      "title": "THE TRIANGLE ROUTE",
-      "statement": "East to Hens and Chickens Shoals. North over Grand Bahama. Then straight home to Florida.",
-      "accent": "cyan",
-      "narration": "Their assignment was called Navigation Problem Number One: a simple three-hour triangular course over the Atlantic, with a practice bombing run fifty-six miles offshore.",
-      "startSec": 25.653,
-      "endSec": 38.663,
-      "durationSec": 13.01
+      "id": "tank-explosion",
+      "type": "animated-scene",
+      "animationId": "apollo13-explosion",
+      "badge": "55:54:53 MET • SERVICE MODULE SECTOR 4",
+      "durationSec": 17.29,
+      "narration": "Mission Control asked Swigert to flip a routine switch to stir the liquid oxygen tanks. Inside Tank Number Two, damaged insulation sparked. In a split second, the tank exploded—ripping an entire panel off the spacecraft and blasting their oxygen into the vacuum of space.",
+      "startSec": 29.51,
+      "endSec": 46.8
     },
     {
-      "id": "radar-deviation",
-      "type": "radar-map",
-      "badge": "ATLANTIC TRACK • 14:10–16:45 EST",
-      "title": "When Both Compasses Died",
-      "subtitle": "After turning north past the shoals, Taylor reported total navigational disorientation.",
-      "anomalyIndex": 2,
-      "statusBanner": "COMPASSES OUT • DRIFTING INTO OPEN ATLANTIC",
-      "waypoints": [
-        {
-          "id": "ftl",
-          "label": "FT. LAUDERDALE",
-          "x": 20,
-          "y": 64,
-          "timeLabel": "14:10"
-        },
-        {
-          "id": "shoals",
-          "label": "SHOALS",
-          "x": 54,
-          "y": 64,
-          "timeLabel": "14:30"
-        },
-        {
-          "id": "bahama",
-          "label": "GRAND BAHAMA",
-          "x": 58,
-          "y": 32,
-          "timeLabel": "15:40",
-          "alert": true
-        },
-        {
-          "id": "atlantic",
-          "label": "OPEN ATLANTIC",
-          "x": 86,
-          "y": 20,
-          "timeLabel": "17:15",
-          "alert": true
-        }
-      ],
-      "telemetry": [
-        {
-          "label": "SQUADRON",
-          "value": "5x TBM-3"
-        },
-        {
-          "label": "CREW",
-          "value": "14 MEN"
-        },
-        {
-          "label": "COMPASSES",
-          "value": "FAILED",
-          "alert": true
-        },
-        {
-          "label": "POSITION",
-          "value": "UNKNOWN",
-          "alert": true
-        }
-      ],
-      "narration": "For the first ninety minutes, everything went smoothly. Then, at three-forty in the afternoon, an instructor on another frequency intercepted a chilling call from Taylor's cockpit.",
-      "startSec": 38.663,
-      "endSec": 51.374,
-      "durationSec": 12.711
-    },
-    {
-      "id": "radio-logs",
+      "id": "houston-radio",
       "type": "radio-transcript",
-      "badge": "NAVAL RADIO LOG • 15:40–16:25 EST",
-      "channelLabel": "FORT LAUDERDALE TOWER • 4805 KHZ",
-      "frequency": "4805 kHz",
-      "signalLostAtSec": 9.8,
-      "signalLostLabel": "HEAVY STATIC • SIGNAL FADING OVER ATLANTIC",
+      "badge": "OFFICIAL NASA TRANSCRIPT • 55:55:20 MET",
+      "channelLabel": "HOUSTON MISSION CONTROL • S-BAND",
+      "frequency": "2287.5 MHz",
+      "signalLostAtSec": 10.5,
+      "signalLostLabel": "MAIN BUS B UNDERVOLT • O₂ TANK 2: ZERO PSI",
+      "durationSec": 13.064,
       "lines": [
         {
-          "timestamp": "15:40 EST",
-          "speaker": "LT. CHARLES TAYLOR",
+          "timestamp": "55:55:20",
+          "speaker": "JACK SWIGERT (CMP)",
           "role": "cockpit",
-          "text": "Both my compasses are out, and I am trying to find Fort Lauderdale. I am over land, but it is broken.",
+          "text": "Okay, Houston, we've had a problem here.",
           "atSec": 0.4
         },
         {
-          "timestamp": "16:25 EST",
-          "speaker": "LT. CHARLES TAYLOR",
+          "timestamp": "55:55:28",
+          "speaker": "HOUSTON CAPCOM",
+          "role": "atc",
+          "text": "This is Houston. Say again, please.",
+          "atSec": 3.2
+        },
+        {
+          "timestamp": "55:55:35",
+          "speaker": "JIM LOVELL (CDR)",
           "role": "cockpit",
-          "text": "I don't know where we are. We must have got lost after that last turn.",
-          "atSec": 4.4
+          "text": "Uh, Houston, we've had a problem. We've had a Main B Bus undervolt.",
+          "atSec": 5.5
         }
       ],
-      "narration": "Both of his compasses had failed. Looking down at scattered islands, Taylor became convinced he had drifted south into the Florida Keys. In reality, he was northeast over the Bahamas.",
-      "startSec": 51.374,
-      "endSec": 65.045,
-      "durationSec": 13.671
+      "narration": "Master alarms screamed across the cockpit. Looking out the window, Lovell watched a shimmering cloud of oxygen pouring into space. The Moon landing was dead. Now the only mission was getting home alive.",
+      "startSec": 46.8,
+      "endSec": 59.864
     },
     {
-      "id": "compass-evidence",
-      "type": "evidence-card",
-      "badge": "NAVAL BOARD OF INQUIRY • EXHIBIT B",
-      "caseCode": "EVIDENCE • COMPASS ERROR",
-      "headline": "The Fatal Misjudgment",
-      "imageSrc": "assets/flight19-compass.jpg",
-      "sourceNote": "U.S. Navy Board of Investigation Transcripts (Dec 1945)",
-      "facts": [
-        {
-          "label": "TAYLOR'S BELIEF",
-          "value": "Thought the squadron was over the Florida Keys, needing a northeast heading to reach the mainland."
-        },
-        {
-          "label": "ACTUAL LOCATION",
-          "value": "Over the northern Bahamas—meaning flying northeast carried them deeper into the open Atlantic.",
-          "highlight": true
-        },
-        {
-          "label": "TRAINEES' PLEA",
-          "value": "Multiple pilots urged him on radio: 'Dammit, if we would just fly west we would get home!'"
-        }
-      ],
-      "narration": "Believing he was in the Gulf of Mexico, Taylor ordered the five planes northeast. Several trainees begged him to fly west toward the setting sun—but naval discipline held the formation together.",
-      "startSec": 65.045,
-      "endSec": 79.271,
-      "durationSec": 14.226
+      "id": "lifeboat-aquarius",
+      "type": "animated-scene",
+      "animationId": "apollo13-lifeboat",
+      "badge": "EMERGENCY TRANSFER • ODYSSEY → AQUARIUS",
+      "durationSec": 17.15,
+      "narration": "With their main command ship Odyssey dying in minutes, the three astronauts powered it down and floated through a narrow tunnel into the tiny lunar lander, Aquarius. It was built for two men for two days—now it had to keep three men alive for four, running on less power than a kitchen toaster.",
+      "startSec": 59.864,
+      "endSec": 77.014
     },
     {
-      "id": "split-route",
-      "type": "split-reveal",
-      "badge": "THE CRITICAL TURNING POINT",
-      "headline": "Two Decisions. One Unforgiving Sea.",
-      "leftTag": "WHAT WOULD HAVE SAVED THEM",
-      "leftTitle": "Heading 270° Due West",
-      "leftAccent": "cyan",
-      "leftPoints": [
-        "Every trainee's compass still pointed toward the Florida coastline",
-        "Less than 45 minutes of flight from dry land and lighted runways",
-        "Fuel reserves were still enough to reach mainland airfields safely"
-      ],
-      "rightTag": "WHAT ACTUALLY HAPPENED",
-      "rightTitle": "Northeast Into Darkness",
-      "rightAccent": "crimson",
-      "rightPoints": [
-        "Taylor briefly turned west, then reversed back east at 17:50 EST",
-        "Night fell rapidly as 50-knot Atlantic winter squalls closed in",
-        "Fuel gauges dropped below 10 gallons over freezing 15-meter swells"
-      ],
-      "narration": "Briefly, Taylor turned west—then second-guessed himself and turned back out to sea. As night swallowed the horizon, fifty-knot squalls struck, and fuel gauges fell toward zero.",
-      "startSec": 79.271,
-      "endSec": 92.708,
-      "durationSec": 13.437
+      "id": "co2-crisis",
+      "type": "animated-scene",
+      "animationId": "apollo13-co2-filter",
+      "badge": "CARBON DIOXIDE CRISIS • LETHAL LIMIT",
+      "durationSec": 22.863,
+      "narration": "Then a silent killer crept in: carbon dioxide. Aquarius's round air filters were full, and the spare canisters from Odyssey were square. On the ground, NASA engineers dumped identical spare parts onto a table and invented a lifesaving adapter out of a plastic bag, a flight manual cover, spacesuit hoses, and duct tape.",
+      "startSec": 77.014,
+      "endSec": 99.877
     },
     {
-      "id": "stormy-ditch",
-      "type": "illustrated-scene",
-      "badge": "OPEN ATLANTIC • 18:20 EST",
-      "imageSrc": "assets/flight19-storm.jpg",
-      "motion": "pan-right",
-      "sublabel": "FINAL ORDER — 18:20 EST",
-      "headline": "When the first plane hits ten gallons, we all go down together.",
-      "narration": "At six-twenty, Taylor gave his final order: stay in tight formation, and when the first plane drops below ten gallons, everyone ditches into the dark ocean together. Minutes later, the radio went dead.",
-      "startSec": 92.708,
-      "endSec": 107.446,
-      "durationSec": 14.738
+      "id": "moon-slingshot",
+      "type": "animated-scene",
+      "animationId": "apollo13-moon-slingshot",
+      "badge": "400,171 KM • LUNAR GRAVITY SLINGSHOT",
+      "durationSec": 15.0,
+      "narration": "They couldn't simply turn around in deep space. Instead, Apollo thirteen swung behind the dark far side of the Moon—traveling farther from Earth than any human beings in history—then fired the lunar lander's engine to slingshot back toward home.",
+      "startSec": 99.877,
+      "endSec": 114.877
     },
     {
-      "id": "chapter-rescue",
-      "type": "chapter-beat",
-      "badge": "19:27 EST • BANANA RIVER NAS",
-      "chapterNumber": "02",
-      "title": "THE RESCUE THAT NEVER RETURNED",
-      "statement": "Minutes after Flight 19 went silent, a giant rescue flying boat took off into the storm.",
-      "accent": "crimson",
-      "narration": "The tragedy wasn't over. Minutes later, the Navy scrambled two massive PBM Mariner flying boats to comb the storm for survivors. One of them—Training Forty-Nine—carried thirteen crewmen.",
-      "startSec": 107.446,
-      "endSec": 121.907,
-      "durationSec": 14.461
+      "id": "reentry-blackout",
+      "type": "animated-scene",
+      "animationId": "apollo13-reentry",
+      "badge": "APRIL 17, 1970 • ATMOSPHERIC REENTRY",
+      "durationSec": 23.931,
+      "narration": "Hours before arrival, they jettisoned the ruined service module—seeing for the first time that an entire side of their ship was blown wide open. Plunging into Earth's atmosphere at nearly forty thousand kilometers per hour, five-thousand-degree plasma cut off all radio contact. Three minutes passed. Then four. Mission Control sat in agonizing silence.",
+      "startSec": 114.877,
+      "endSec": 138.807
     },
     {
-      "id": "tanker-fireball",
-      "type": "illustrated-scene",
-      "badge": "SS GAINES MILLS LOG • 19:50 EST",
-      "imageSrc": "assets/flight19-rescue-flash.jpg",
-      "motion": "zoom-out",
-      "sublabel": "TWENTY-THREE MINUTES AFTER TAKEOFF",
-      "headline": "A blinding fireball split the dark sky.",
-      "narration": "Twenty-three minutes after takeoff, the tanker SS Gaines Mills watched a blinding orange fireball erupt above the waves, leaving only a wide slick of burning aviation fuel. Training Forty-Nine had exploded mid-air.",
-      "startSec": 121.907,
-      "endSec": 138.586,
-      "durationSec": 16.679
-    },
-    {
-      "id": "aftermath-stats",
-      "type": "timeline-stat",
-      "badge": "THE LARGEST PEACETIME SEARCH",
-      "headline": "Twenty-Seven Men. Not a Single Piece of Metal.",
-      "subtitle": "Over 300 aircraft and dozens of naval vessels searched for five straight days.",
-      "metrics": [
-        {
-          "label": "NAVAL AIRMEN LOST",
-          "value": 27,
-          "accent": "crimson"
-        },
-        {
-          "label": "AIRCRAFT VANISHED",
-          "value": 6,
-          "accent": "amber"
-        },
-        {
-          "label": "SQ MILES SEARCHED",
-          "value": 300000,
-          "suffix": "+",
-          "accent": "cyan"
-        }
-      ],
-      "milestones": [
-        {
-          "time": "14:10 EST",
-          "label": "Five TBM Avengers depart Fort Lauderdale under clear skies"
-        },
-        {
-          "time": "15:40 EST",
-          "label": "Both of Lt. Taylor's compasses fail over the Bahamas",
-          "highlight": true
-        },
-        {
-          "time": "18:20 EST",
-          "label": "Final ditching order transmitted as fuel runs dry",
-          "highlight": true
-        },
-        {
-          "time": "19:50 EST",
-          "label": "Rescue flying boat Training 49 explodes over the Atlantic",
-          "highlight": true
-        }
-      ],
-      "narration": "Over three hundred aircraft and dozens of ships scoured three hundred thousand square miles of ocean. Not a single life raft, wingtip, or body from any of the six aircraft was ever recovered.",
-      "startSec": 138.586,
-      "endSec": 153.153,
-      "durationSec": 14.567
-    },
-    {
-      "id": "outro-bermuda",
-      "type": "illustrated-scene",
-      "badge": "OFFICIAL NAVY VERDICT • UNKNOWN",
-      "imageSrc": "assets/mh370-indian-ocean.jpg",
-      "motion": "zoom-in",
-      "sublabel": "THE BIRTH OF A LEGEND",
-      "headline": "Officially listed as: causes or reasons unknown.",
-      "outroTagline": "FOLLOW STORYTOLD FOR MORE TRUE MYSTERIES",
-      "narration": "Under family pressure, the Navy amended its final report to read simply: causes or reasons unknown. That single line gave birth to the modern legend of the Bermuda Triangle.",
-      "startSec": 153.153,
-      "endSec": 168.367,
-      "durationSec": 15.213
+      "id": "splashdown",
+      "type": "animated-scene",
+      "animationId": "apollo13-splashdown",
+      "badge": "SOUTH PACIFIC • MISSION COMPLETE",
+      "durationSec": 18.872,
+      "narration": "At four minutes and twenty-seven seconds—eighty-seven seconds overdue—a voice crackled through: Okay, Joe. Three orange parachutes bloomed over the Pacific Ocean. All three astronauts splashed down alive, turning near catastrophe into NASA's finest hour.",
+      "startSec": 138.807,
+      "endSec": 157.679
     }
   ],
-  "totalDurationSec": 168.367,
+  "totalDurationSec": 157.679,
   "words": [
     {
-      "word": "December",
+      "word": "April",
       "startSec": 0.55,
-      "endSec": 1.03
+      "endSec": 1.026
     },
     {
-      "word": "5th,",
-      "startSec": 1.03,
-      "endSec": 2.43
+      "word": "eleventh,",
+      "startSec": 1.119,
+      "endSec": 1.734
     },
     {
-      "word": "1945,",
-      "startSec": 2.49,
-      "endSec": 3.03
+      "word": "nineteen",
+      "startSec": 1.908,
+      "endSec": 2.303
     },
     {
-      "word": "five",
-      "startSec": 3.95,
-      "endSec": 4.53
+      "word": "seventy.",
+      "startSec": 2.373,
+      "endSec": 2.942
     },
     {
-      "word": "United",
-      "startSec": 4.53,
-      "endSec": 4.91
+      "word": "Apollo",
+      "startSec": 3.638,
+      "endSec": 4.045
     },
     {
-      "word": "States",
-      "startSec": 4.91,
-      "endSec": 5.45
+      "word": "thirteen",
+      "startSec": 4.103,
+      "endSec": 4.59
     },
     {
-      "word": "Navy",
-      "startSec": 5.45,
-      "endSec": 5.83
-    },
-    {
-      "word": "bombers",
-      "startSec": 5.83,
-      "endSec": 6.37
-    },
-    {
-      "word": "lifted",
-      "startSec": 6.37,
-      "endSec": 6.83
+      "word": "roared",
+      "startSec": 4.706,
+      "endSec": 5.171
     },
     {
       "word": "off",
-      "startSec": 6.83,
-      "endSec": 7.19
+      "startSec": 5.217,
+      "endSec": 5.357
     },
     {
-      "word": "into",
-      "startSec": 7.19,
-      "endSec": 7.49
+      "word": "Pad",
+      "startSec": 5.415,
+      "endSec": 5.728
     },
     {
-      "word": "clear",
-      "startSec": 7.49,
-      "endSec": 7.87
+      "word": "Thirty-Nine",
+      "startSec": 5.786,
+      "endSec": 6.32
     },
     {
-      "word": "Florida",
-      "startSec": 7.87,
-      "endSec": 8.19
-    },
-    {
-      "word": "skies",
-      "startSec": 8.19,
-      "endSec": 8.99
-    },
-    {
-      "word": "and",
-      "startSec": 8.99,
-      "endSec": 9.65
-    },
-    {
-      "word": "vanished",
-      "startSec": 9.65,
-      "endSec": 9.87
-    },
-    {
-      "word": "off",
-      "startSec": 9.87,
-      "endSec": 10.21
-    },
-    {
-      "word": "the",
-      "startSec": 10.21,
-      "endSec": 10.41
-    },
-    {
-      "word": "face",
-      "startSec": 10.41,
-      "endSec": 10.65
-    },
-    {
-      "word": "of",
-      "startSec": 10.65,
-      "endSec": 10.87
-    },
-    {
-      "word": "the",
-      "startSec": 10.87,
-      "endSec": 11.05
-    },
-    {
-      "word": "earth.",
-      "startSec": 11.05,
-      "endSec": 11.43
-    },
-    {
-      "word": "Fourteen",
-      "startSec": 12.301,
-      "endSec": 12.921
-    },
-    {
-      "word": "airmen",
-      "startSec": 12.921,
-      "endSec": 13.481
-    },
-    {
-      "word": "climbed",
-      "startSec": 13.481,
-      "endSec": 13.841
-    },
-    {
-      "word": "aboard",
-      "startSec": 13.841,
-      "endSec": 14.361
-    },
-    {
-      "word": "five",
-      "startSec": 14.361,
-      "endSec": 14.881
-    },
-    {
-      "word": "TBM",
-      "startSec": 14.881,
-      "endSec": 15.481
-    },
-    {
-      "word": "Avenger",
-      "startSec": 15.481,
-      "endSec": 16.081
-    },
-    {
-      "word": "torpedo",
-      "startSec": 16.081,
-      "endSec": 16.621
-    },
-    {
-      "word": "bombers,",
-      "startSec": 16.621,
-      "endSec": 17.201
-    },
-    {
-      "word": "leading",
-      "startSec": 17.941,
-      "endSec": 18.021
-    },
-    {
-      "word": "them",
-      "startSec": 18.021,
-      "endSec": 18.741
-    },
-    {
-      "word": "was",
-      "startSec": 18.741,
-      "endSec": 19.001
-    },
-    {
-      "word": "Lieutenant",
-      "startSec": 19.001,
-      "endSec": 19.421
-    },
-    {
-      "word": "Charles",
-      "startSec": 19.421,
-      "endSec": 20.021
-    },
-    {
-      "word": "Taylor,",
-      "startSec": 20.021,
-      "endSec": 20.561
-    },
-    {
-      "word": "a",
-      "startSec": 21.161,
-      "endSec": 21.241
-    },
-    {
-      "word": "combat",
-      "startSec": 21.161,
-      "endSec": 21.361
-    },
-    {
-      "word": "veteran",
-      "startSec": 21.361,
-      "endSec": 21.961
-    },
-    {
-      "word": "with",
-      "startSec": 21.961,
-      "endSec": 22.481
-    },
-    {
-      "word": "over",
-      "startSec": 22.481,
-      "endSec": 22.841
-    },
-    {
-      "word": "2",
-      "startSec": 22.841,
-      "endSec": 23.281
-    },
-    {
-      "word": ",500",
-      "startSec": 23.281,
-      "endSec": 23.721
-    },
-    {
-      "word": "flight",
-      "startSec": 23.721,
-      "endSec": 24.261
-    },
-    {
-      "word": "hours.",
-      "startSec": 24.261,
-      "endSec": 24.681
-    },
-    {
-      "word": "Their",
-      "startSec": 25.653,
-      "endSec": 26.053
-    },
-    {
-      "word": "assignment",
-      "startSec": 26.053,
-      "endSec": 26.473
-    },
-    {
-      "word": "was",
-      "startSec": 26.473,
-      "endSec": 27.053
-    },
-    {
-      "word": "called",
-      "startSec": 27.053,
-      "endSec": 27.393
-    },
-    {
-      "word": "navigation",
-      "startSec": 27.393,
-      "endSec": 27.993
-    },
-    {
-      "word": "problem",
-      "startSec": 27.993,
-      "endSec": 28.533
-    },
-    {
-      "word": "number",
-      "startSec": 28.533,
-      "endSec": 28.893
-    },
-    {
-      "word": "one,",
-      "startSec": 28.893,
-      "endSec": 29.553
-    },
-    {
-      "word": "a",
-      "startSec": 29.973,
-      "endSec": 30.133
-    },
-    {
-      "word": "simple",
-      "startSec": 30.133,
-      "endSec": 30.473
+      "word": "A—carrying",
+      "startSec": 6.367,
+      "endSec": 7.423
     },
     {
       "word": "three",
-      "startSec": 30.473,
-      "endSec": 30.813
+      "startSec": 7.481,
+      "endSec": 7.713
     },
     {
-      "word": "-hour",
-      "startSec": 30.813,
-      "endSec": 31.133
-    },
-    {
-      "word": "triangular",
-      "startSec": 31.133,
-      "endSec": 31.673
-    },
-    {
-      "word": "course",
-      "startSec": 31.673,
-      "endSec": 32.393
-    },
-    {
-      "word": "over",
-      "startSec": 32.393,
-      "endSec": 32.833
-    },
-    {
-      "word": "the",
-      "startSec": 32.833,
-      "endSec": 33.073
-    },
-    {
-      "word": "Atlantic,",
-      "startSec": 33.073,
-      "endSec": 33.593
-    },
-    {
-      "word": "with",
-      "startSec": 34.253,
-      "endSec": 34.333
-    },
-    {
-      "word": "a",
-      "startSec": 34.253,
-      "endSec": 34.393
-    },
-    {
-      "word": "practice",
-      "startSec": 34.393,
-      "endSec": 34.813
-    },
-    {
-      "word": "bombing",
-      "startSec": 34.813,
-      "endSec": 35.293
-    },
-    {
-      "word": "run",
-      "startSec": 35.293,
-      "endSec": 35.893
-    },
-    {
-      "word": "56",
-      "startSec": 35.893,
-      "endSec": 36.493
-    },
-    {
-      "word": "miles",
-      "startSec": 36.493,
-      "endSec": 37.113
-    },
-    {
-      "word": "offshore.",
-      "startSec": 37.113,
-      "endSec": 37.633
-    },
-    {
-      "word": "For",
-      "startSec": 38.663,
-      "endSec": 38.883
-    },
-    {
-      "word": "the",
-      "startSec": 38.883,
-      "endSec": 39.063
-    },
-    {
-      "word": "first",
-      "startSec": 39.063,
-      "endSec": 39.323
-    },
-    {
-      "word": "90",
-      "startSec": 39.323,
-      "endSec": 39.663
-    },
-    {
-      "word": "minutes,",
-      "startSec": 39.663,
-      "endSec": 40.183
-    },
-    {
-      "word": "everything",
-      "startSec": 40.703,
-      "endSec": 40.803
-    },
-    {
-      "word": "went",
-      "startSec": 40.803,
-      "endSec": 41.283
-    },
-    {
-      "word": "smoothly.",
-      "startSec": 41.283,
-      "endSec": 41.923
-    },
-    {
-      "word": "Then,",
-      "startSec": 42.523,
-      "endSec": 42.963
-    },
-    {
-      "word": "at",
-      "startSec": 43.163,
-      "endSec": 43.363
-    },
-    {
-      "word": "340",
-      "startSec": 43.363,
-      "endSec": 43.783
-    },
-    {
-      "word": "in",
-      "startSec": 43.783,
-      "endSec": 44.123
-    },
-    {
-      "word": "the",
-      "startSec": 44.123,
-      "endSec": 44.303
-    },
-    {
-      "word": "afternoon,",
-      "startSec": 44.303,
-      "endSec": 44.723
-    },
-    {
-      "word": "an",
-      "startSec": 45.303,
-      "endSec": 45.383
-    },
-    {
-      "word": "instructor",
-      "startSec": 45.343,
-      "endSec": 45.823
-    },
-    {
-      "word": "on",
-      "startSec": 45.823,
-      "endSec": 46.103
-    },
-    {
-      "word": "another",
-      "startSec": 46.103,
-      "endSec": 46.483
-    },
-    {
-      "word": "frequency",
-      "startSec": 46.483,
-      "endSec": 47.283
-    },
-    {
-      "word": "intercepted",
-      "startSec": 47.283,
-      "endSec": 47.983
-    },
-    {
-      "word": "a",
-      "startSec": 47.983,
-      "endSec": 48.423
-    },
-    {
-      "word": "chilling",
-      "startSec": 48.423,
-      "endSec": 48.723
-    },
-    {
-      "word": "call",
-      "startSec": 48.723,
-      "endSec": 49.103
-    },
-    {
-      "word": "from",
-      "startSec": 49.103,
-      "endSec": 49.443
-    },
-    {
-      "word": "Taylor's",
-      "startSec": 49.443,
-      "endSec": 50.103
-    },
-    {
-      "word": "cockpit.",
-      "startSec": 50.103,
-      "endSec": 50.243
-    },
-    {
-      "word": "Both",
-      "startSec": 51.374,
-      "endSec": 51.754
-    },
-    {
-      "word": "of",
-      "startSec": 51.754,
-      "endSec": 51.834
-    },
-    {
-      "word": "his",
-      "startSec": 51.834,
-      "endSec": 52.154
-    },
-    {
-      "word": "compasses",
-      "startSec": 52.154,
-      "endSec": 52.514
-    },
-    {
-      "word": "had",
-      "startSec": 52.514,
-      "endSec": 52.874
-    },
-    {
-      "word": "failed.",
-      "startSec": 52.874,
-      "endSec": 53.354
-    },
-    {
-      "word": "Looking",
-      "startSec": 53.914,
-      "endSec": 54.134
-    },
-    {
-      "word": "down",
-      "startSec": 54.134,
-      "endSec": 54.514
-    },
-    {
-      "word": "at",
-      "startSec": 54.514,
-      "endSec": 54.774
-    },
-    {
-      "word": "scattered",
-      "startSec": 54.774,
-      "endSec": 55.114
-    },
-    {
-      "word": "islands,",
-      "startSec": 55.114,
-      "endSec": 55.794
-    },
-    {
-      "word": "Taylor",
-      "startSec": 56.354,
-      "endSec": 56.434
-    },
-    {
-      "word": "became",
-      "startSec": 56.354,
-      "endSec": 56.834
-    },
-    {
-      "word": "convinced",
-      "startSec": 56.834,
-      "endSec": 57.394
-    },
-    {
-      "word": "he",
-      "startSec": 57.394,
-      "endSec": 57.814
-    },
-    {
-      "word": "had",
-      "startSec": 57.814,
-      "endSec": 58.014
-    },
-    {
-      "word": "drifted",
-      "startSec": 58.014,
-      "endSec": 58.294
-    },
-    {
-      "word": "south",
-      "startSec": 58.294,
-      "endSec": 58.894
-    },
-    {
-      "word": "into",
-      "startSec": 58.894,
-      "endSec": 59.134
-    },
-    {
-      "word": "the",
-      "startSec": 59.134,
-      "endSec": 59.634
-    },
-    {
-      "word": "Florida",
-      "startSec": 59.634,
-      "endSec": 59.714
-    },
-    {
-      "word": "Keys.",
-      "startSec": 59.634,
-      "endSec": 60.254
-    },
-    {
-      "word": "In",
-      "startSec": 60.914,
-      "endSec": 61.054
-    },
-    {
-      "word": "reality,",
-      "startSec": 61.054,
-      "endSec": 61.494
-    },
-    {
-      "word": "he",
-      "startSec": 61.974,
-      "endSec": 62.094
-    },
-    {
-      "word": "was",
-      "startSec": 62.094,
-      "endSec": 62.354
-    },
-    {
-      "word": "northeast",
-      "startSec": 62.354,
-      "endSec": 62.814
-    },
-    {
-      "word": "over",
-      "startSec": 62.814,
-      "endSec": 63.314
-    },
-    {
-      "word": "the",
-      "startSec": 63.314,
-      "endSec": 63.534
-    },
-    {
-      "word": "Bahamas.",
-      "startSec": 63.534,
-      "endSec": 63.834
-    },
-    {
-      "word": "Believing",
-      "startSec": 65.045,
-      "endSec": 65.585
-    },
-    {
-      "word": "he",
-      "startSec": 65.585,
-      "endSec": 65.825
-    },
-    {
-      "word": "was",
-      "startSec": 65.825,
-      "endSec": 66.025
-    },
-    {
-      "word": "in",
-      "startSec": 66.025,
-      "endSec": 66.185
-    },
-    {
-      "word": "the",
-      "startSec": 66.185,
-      "endSec": 66.365
-    },
-    {
-      "word": "Gulf",
-      "startSec": 66.365,
-      "endSec": 66.545
-    },
-    {
-      "word": "of",
-      "startSec": 66.545,
-      "endSec": 66.765
-    },
-    {
-      "word": "Mexico,",
-      "startSec": 66.765,
-      "endSec": 67.485
-    },
-    {
-      "word": "Taylor",
-      "startSec": 68.265,
-      "endSec": 68.345
-    },
-    {
-      "word": "ordered",
-      "startSec": 68.265,
-      "endSec": 68.605
-    },
-    {
-      "word": "the",
-      "startSec": 68.605,
-      "endSec": 68.945
-    },
-    {
-      "word": "five",
-      "startSec": 68.945,
-      "endSec": 69.265
-    },
-    {
-      "word": "planes",
-      "startSec": 69.265,
-      "endSec": 69.725
-    },
-    {
-      "word": "northeast.",
-      "startSec": 69.725,
-      "endSec": 70.545
-    },
-    {
-      "word": "Several",
-      "startSec": 71.545,
-      "endSec": 71.625
-    },
-    {
-      "word": "trainees",
-      "startSec": 71.565,
-      "endSec": 72.185
-    },
-    {
-      "word": "begged",
-      "startSec": 72.185,
-      "endSec": 72.405
-    },
-    {
-      "word": "him",
-      "startSec": 72.405,
-      "endSec": 72.665
-    },
-    {
-      "word": "to",
-      "startSec": 72.665,
-      "endSec": 72.865
-    },
-    {
-      "word": "fly",
-      "startSec": 72.865,
-      "endSec": 73.165
-    },
-    {
-      "word": "west",
-      "startSec": 73.165,
-      "endSec": 73.665
+      "word": "astronauts",
+      "startSec": 7.771,
+      "endSec": 8.294
     },
     {
       "word": "toward",
-      "startSec": 73.665,
-      "endSec": 74.005
+      "startSec": 8.329,
+      "endSec": 8.549
     },
     {
       "word": "the",
-      "startSec": 74.005,
-      "endSec": 74.565
+      "startSec": 8.584,
+      "endSec": 8.654
     },
     {
-      "word": "setting",
-      "startSec": 74.565,
-      "endSec": 74.645
+      "word": "Moon.",
+      "startSec": 8.689,
+      "endSec": 9.107
     },
     {
-      "word": "sun,",
-      "startSec": 74.585,
-      "endSec": 75.165
+      "word": "Almost",
+      "startSec": 9.803,
+      "endSec": 10.163
     },
     {
-      "word": "but",
-      "startSec": 75.525,
-      "endSec": 75.705
+      "word": "nobody",
+      "startSec": 10.244,
+      "endSec": 10.581
     },
     {
-      "word": "Naval",
-      "startSec": 75.705,
-      "endSec": 76.025
+      "word": "noticed",
+      "startSec": 10.639,
+      "endSec": 10.918
     },
     {
-      "word": "discipline",
-      "startSec": 76.025,
-      "endSec": 76.645
+      "word": "a",
+      "startSec": 10.953,
+      "endSec": 10.976
     },
     {
-      "word": "held",
-      "startSec": 76.645,
-      "endSec": 77.045
+      "word": "quiet",
+      "startSec": 11.045,
+      "endSec": 11.336
     },
     {
-      "word": "the",
-      "startSec": 77.045,
-      "endSec": 77.245
+      "word": "warning",
+      "startSec": 11.382,
+      "endSec": 11.649
     },
     {
-      "word": "formation",
-      "startSec": 77.245,
-      "endSec": 77.665
-    },
-    {
-      "word": "together.",
-      "startSec": 77.665,
-      "endSec": 78.245
-    },
-    {
-      "word": "Briefly,",
-      "startSec": 79.271,
-      "endSec": 79.931
-    },
-    {
-      "word": "Taylor",
-      "startSec": 80.231,
-      "endSec": 80.311
-    },
-    {
-      "word": "turned",
-      "startSec": 80.231,
-      "endSec": 80.651
-    },
-    {
-      "word": "west,",
-      "startSec": 80.651,
-      "endSec": 81.111
-    },
-    {
-      "word": "then",
-      "startSec": 81.731,
-      "endSec": 81.811
-    },
-    {
-      "word": "second",
-      "startSec": 81.811,
-      "endSec": 82.131
-    },
-    {
-      "word": "guessed",
-      "startSec": 82.131,
-      "endSec": 82.411
-    },
-    {
-      "word": "himself,",
-      "startSec": 82.411,
-      "endSec": 82.991
-    },
-    {
-      "word": "and",
-      "startSec": 83.291,
-      "endSec": 83.431
-    },
-    {
-      "word": "turned",
-      "startSec": 83.431,
-      "endSec": 83.591
-    },
-    {
-      "word": "back",
-      "startSec": 83.591,
-      "endSec": 83.911
-    },
-    {
-      "word": "out",
-      "startSec": 83.911,
-      "endSec": 84.111
-    },
-    {
-      "word": "to",
-      "startSec": 84.111,
-      "endSec": 84.391
-    },
-    {
-      "word": "sea.",
-      "startSec": 84.391,
-      "endSec": 84.811
-    },
-    {
-      "word": "As",
-      "startSec": 85.291,
-      "endSec": 85.491
-    },
-    {
-      "word": "Nights",
-      "startSec": 85.491,
-      "endSec": 85.831
-    },
-    {
-      "word": "swallowed",
-      "startSec": 85.831,
-      "endSec": 86.171
-    },
-    {
-      "word": "the",
-      "startSec": 86.171,
-      "endSec": 86.511
-    },
-    {
-      "word": "horizon,",
-      "startSec": 86.511,
-      "endSec": 86.971
-    },
-    {
-      "word": "fifty",
-      "startSec": 87.611,
-      "endSec": 87.791
-    },
-    {
-      "word": "knot",
-      "startSec": 87.791,
-      "endSec": 88.151
-    },
-    {
-      "word": "squalls",
-      "startSec": 88.151,
-      "endSec": 88.551
-    },
-    {
-      "word": "struck,",
-      "startSec": 88.551,
-      "endSec": 88.911
-    },
-    {
-      "word": "and",
-      "startSec": 89.431,
-      "endSec": 89.551
-    },
-    {
-      "word": "fuel",
-      "startSec": 89.551,
-      "endSec": 89.831
-    },
-    {
-      "word": "gauges",
-      "startSec": 89.831,
-      "endSec": 90.431
-    },
-    {
-      "word": "fell",
-      "startSec": 90.431,
-      "endSec": 90.771
-    },
-    {
-      "word": "toward",
-      "startSec": 90.771,
-      "endSec": 91.191
-    },
-    {
-      "word": "zero.",
-      "startSec": 91.191,
-      "endSec": 91.611
-    },
-    {
-      "word": "At",
-      "startSec": 92.708,
-      "endSec": 93.028
-    },
-    {
-      "word": "6",
-      "startSec": 93.028,
-      "endSec": 93.308
-    },
-    {
-      "word": ".20,",
-      "startSec": 93.308,
-      "endSec": 93.888
-    },
-    {
-      "word": "Taylor",
-      "startSec": 94.188,
-      "endSec": 94.268
-    },
-    {
-      "word": "gave",
-      "startSec": 94.188,
-      "endSec": 94.508
-    },
-    {
-      "word": "his",
-      "startSec": 94.508,
-      "endSec": 94.788
-    },
-    {
-      "word": "final",
-      "startSec": 94.788,
-      "endSec": 95.168
-    },
-    {
-      "word": "order,",
-      "startSec": 95.168,
-      "endSec": 95.728
-    },
-    {
-      "word": "stay",
-      "startSec": 96.128,
-      "endSec": 96.348
-    },
-    {
-      "word": "in",
-      "startSec": 96.348,
-      "endSec": 96.588
-    },
-    {
-      "word": "tight",
-      "startSec": 96.588,
-      "endSec": 96.868
-    },
-    {
-      "word": "formation,",
-      "startSec": 96.868,
-      "endSec": 97.408
-    },
-    {
-      "word": "and",
-      "startSec": 97.788,
-      "endSec": 98.028
-    },
-    {
-      "word": "when",
-      "startSec": 98.028,
-      "endSec": 98.208
-    },
-    {
-      "word": "the",
-      "startSec": 98.208,
-      "endSec": 98.328
-    },
-    {
-      "word": "first",
-      "startSec": 98.328,
-      "endSec": 98.668
-    },
-    {
-      "word": "plane",
-      "startSec": 98.668,
-      "endSec": 99.048
-    },
-    {
-      "word": "drops",
-      "startSec": 99.048,
-      "endSec": 99.388
-    },
-    {
-      "word": "below",
-      "startSec": 99.388,
-      "endSec": 99.748
-    },
-    {
-      "word": "10",
-      "startSec": 99.748,
-      "endSec": 100.088
-    },
-    {
-      "word": "gallons,",
-      "startSec": 100.088,
-      "endSec": 100.548
-    },
-    {
-      "word": "everyone",
-      "startSec": 101.108,
-      "endSec": 101.468
-    },
-    {
-      "word": "ditches",
-      "startSec": 101.468,
-      "endSec": 101.868
-    },
-    {
-      "word": "into",
-      "startSec": 101.868,
-      "endSec": 102.208
-    },
-    {
-      "word": "the",
-      "startSec": 102.208,
-      "endSec": 102.568
-    },
-    {
-      "word": "dark",
-      "startSec": 102.568,
-      "endSec": 102.688
-    },
-    {
-      "word": "ocean",
-      "startSec": 102.688,
-      "endSec": 103.048
-    },
-    {
-      "word": "together.",
-      "startSec": 103.048,
-      "endSec": 103.588
-    },
-    {
-      "word": "Minutes",
-      "startSec": 104.248,
-      "endSec": 104.448
-    },
-    {
-      "word": "later,",
-      "startSec": 104.448,
-      "endSec": 104.948
-    },
-    {
-      "word": "the",
-      "startSec": 105.308,
-      "endSec": 105.468
-    },
-    {
-      "word": "radio",
-      "startSec": 105.468,
-      "endSec": 105.708
-    },
-    {
-      "word": "went",
-      "startSec": 105.708,
-      "endSec": 106.148
-    },
-    {
-      "word": "dead.",
-      "startSec": 106.148,
-      "endSec": 106.468
-    },
-    {
-      "word": "The",
-      "startSec": 107.446,
-      "endSec": 107.726
-    },
-    {
-      "word": "tragedy",
-      "startSec": 107.726,
-      "endSec": 108.046
-    },
-    {
-      "word": "wasn't",
-      "startSec": 108.046,
-      "endSec": 108.566
-    },
-    {
-      "word": "over.",
-      "startSec": 108.566,
-      "endSec": 109.086
-    },
-    {
-      "word": "Minutes",
-      "startSec": 109.406,
-      "endSec": 109.626
-    },
-    {
-      "word": "later,",
-      "startSec": 109.626,
-      "endSec": 110.126
-    },
-    {
-      "word": "the",
-      "startSec": 110.466,
-      "endSec": 110.586
-    },
-    {
-      "word": "Navy",
-      "startSec": 110.586,
-      "endSec": 110.906
-    },
-    {
-      "word": "scrambled",
-      "startSec": 110.906,
-      "endSec": 111.406
+      "word": "sign:",
+      "startSec": 11.707,
+      "endSec": 12.102
     },
     {
       "word": "two",
-      "startSec": 111.406,
-      "endSec": 111.866
+      "startSec": 12.543,
+      "endSec": 12.706
     },
     {
-      "word": "massive",
-      "startSec": 111.866,
-      "endSec": 112.346
+      "word": "days",
+      "startSec": 12.764,
+      "endSec": 12.949
     },
     {
-      "word": "PBM",
-      "startSec": 112.346,
-      "endSec": 112.946
+      "word": "later,",
+      "startSec": 13.007,
+      "endSec": 13.333
     },
     {
-      "word": "Mariner",
-      "startSec": 112.946,
-      "endSec": 113.466
+      "word": "they",
+      "startSec": 13.367,
+      "endSec": 13.484
     },
     {
-      "word": "flying",
-      "startSec": 113.466,
-      "endSec": 113.886
+      "word": "would",
+      "startSec": 13.507,
+      "endSec": 13.646
     },
     {
-      "word": "boats",
-      "startSec": 113.886,
-      "endSec": 114.306
+      "word": "be",
+      "startSec": 13.681,
+      "endSec": 13.762
     },
     {
-      "word": "to",
-      "startSec": 114.306,
-      "endSec": 114.746
-    },
-    {
-      "word": "comb",
-      "startSec": 114.746,
-      "endSec": 114.906
-    },
-    {
-      "word": "the",
-      "startSec": 114.906,
-      "endSec": 115.186
-    },
-    {
-      "word": "storm",
-      "startSec": 115.186,
-      "endSec": 115.506
+      "word": "fighting",
+      "startSec": 13.809,
+      "endSec": 14.168
     },
     {
       "word": "for",
-      "startSec": 115.506,
-      "endSec": 115.786
+      "startSec": 14.261,
+      "endSec": 14.412
     },
     {
-      "word": "survivors.",
-      "startSec": 115.786,
-      "endSec": 116.266
+      "word": "every",
+      "startSec": 14.505,
+      "endSec": 14.784
     },
     {
-      "word": "One",
-      "startSec": 117.086,
-      "endSec": 117.246
+      "word": "single",
+      "startSec": 14.83,
+      "endSec": 15.121
     },
     {
-      "word": "of",
-      "startSec": 117.246,
-      "endSec": 117.386
+      "word": "breath.",
+      "startSec": 15.155,
+      "endSec": 15.829
     },
     {
-      "word": "them,",
-      "startSec": 117.386,
-      "endSec": 117.886
+      "word": "Fifty-five",
+      "startSec": 16.679,
+      "endSec": 17.434
     },
     {
-      "word": "training",
-      "startSec": 117.986,
-      "endSec": 118.326
+      "word": "hours",
+      "startSec": 17.48,
+      "endSec": 17.782
     },
     {
-      "word": "49,",
-      "startSec": 118.326,
-      "endSec": 119.046
-    },
-    {
-      "word": "carried",
-      "startSec": 119.826,
-      "endSec": 119.906
-    },
-    {
-      "word": "13",
-      "startSec": 119.826,
-      "endSec": 120.446
-    },
-    {
-      "word": "crewmen.",
-      "startSec": 120.446,
-      "endSec": 120.946
-    },
-    {
-      "word": "23",
-      "startSec": 121.907,
-      "endSec": 122.387
-    },
-    {
-      "word": "minutes",
-      "startSec": 122.387,
-      "endSec": 122.847
-    },
-    {
-      "word": "after",
-      "startSec": 122.847,
-      "endSec": 123.207
-    },
-    {
-      "word": "takeoff,",
-      "startSec": 123.207,
-      "endSec": 123.687
+      "word": "into",
+      "startSec": 17.828,
+      "endSec": 17.979
     },
     {
       "word": "the",
-      "startSec": 124.247,
-      "endSec": 124.367
+      "startSec": 18.037,
+      "endSec": 18.107
     },
     {
-      "word": "tanker",
-      "startSec": 124.367,
-      "endSec": 124.727
+      "word": "flight,",
+      "startSec": 18.153,
+      "endSec": 18.629
     },
     {
-      "word": "SS",
-      "startSec": 124.727,
-      "endSec": 125.207
+      "word": "commander",
+      "startSec": 18.838,
+      "endSec": 19.245
     },
     {
-      "word": "gains",
-      "startSec": 125.207,
-      "endSec": 125.607
+      "word": "Jim",
+      "startSec": 19.338,
+      "endSec": 19.57
     },
     {
-      "word": "mills",
-      "startSec": 125.607,
-      "endSec": 126.107
+      "word": "Lovell,",
+      "startSec": 19.651,
+      "endSec": 20.162
     },
     {
-      "word": "watched",
-      "startSec": 126.107,
-      "endSec": 126.667
+      "word": "Jack",
+      "startSec": 20.406,
+      "endSec": 20.673
     },
     {
-      "word": "a",
-      "startSec": 126.667,
-      "endSec": 127.407
-    },
-    {
-      "word": "blinding",
-      "startSec": 127.407,
-      "endSec": 127.487
-    },
-    {
-      "word": "orange",
-      "startSec": 127.407,
-      "endSec": 127.887
-    },
-    {
-      "word": "fireball",
-      "startSec": 127.887,
-      "endSec": 128.527
-    },
-    {
-      "word": "erupt",
-      "startSec": 128.527,
-      "endSec": 129.047
-    },
-    {
-      "word": "above",
-      "startSec": 129.047,
-      "endSec": 129.347
-    },
-    {
-      "word": "the",
-      "startSec": 129.347,
-      "endSec": 129.667
-    },
-    {
-      "word": "waves,",
-      "startSec": 129.667,
-      "endSec": 130.067
-    },
-    {
-      "word": "leaving",
-      "startSec": 130.867,
-      "endSec": 130.947
-    },
-    {
-      "word": "only",
-      "startSec": 130.887,
-      "endSec": 131.267
-    },
-    {
-      "word": "a",
-      "startSec": 131.267,
-      "endSec": 131.567
-    },
-    {
-      "word": "wide",
-      "startSec": 131.567,
-      "endSec": 131.967
-    },
-    {
-      "word": "slick",
-      "startSec": 131.967,
-      "endSec": 132.347
-    },
-    {
-      "word": "of",
-      "startSec": 132.347,
-      "endSec": 132.867
-    },
-    {
-      "word": "burning",
-      "startSec": 132.867,
-      "endSec": 133.227
-    },
-    {
-      "word": "aviation",
-      "startSec": 133.227,
-      "endSec": 133.787
-    },
-    {
-      "word": "fuel.",
-      "startSec": 133.787,
-      "endSec": 134.507
-    },
-    {
-      "word": "Training",
-      "startSec": 134.507,
-      "endSec": 135.347
-    },
-    {
-      "word": "49",
-      "startSec": 135.347,
-      "endSec": 135.967
-    },
-    {
-      "word": "had",
-      "startSec": 135.967,
-      "endSec": 136.647
-    },
-    {
-      "word": "exploded",
-      "startSec": 136.647,
-      "endSec": 137.167
-    },
-    {
-      "word": "mid",
-      "startSec": 137.167,
-      "endSec": 137.407
-    },
-    {
-      "word": "-air.",
-      "startSec": 137.407,
-      "endSec": 137.707
-    },
-    {
-      "word": "over",
-      "startSec": 138.586,
-      "endSec": 138.986
-    },
-    {
-      "word": "300",
-      "startSec": 138.986,
-      "endSec": 139.486
-    },
-    {
-      "word": "aircraft",
-      "startSec": 139.486,
-      "endSec": 140.146
+      "word": "Swigert,",
+      "startSec": 20.719,
+      "endSec": 21.253
     },
     {
       "word": "and",
-      "startSec": 140.146,
-      "endSec": 140.686
+      "startSec": 21.369,
+      "endSec": 21.544
     },
     {
-      "word": "dozens",
-      "startSec": 140.686,
-      "endSec": 140.966
+      "word": "Fred",
+      "startSec": 21.602,
+      "endSec": 21.811
     },
     {
-      "word": "of",
-      "startSec": 140.966,
-      "endSec": 141.706
+      "word": "Haise",
+      "startSec": 21.869,
+      "endSec": 22.182
     },
     {
-      "word": "ships",
-      "startSec": 141.706,
-      "endSec": 141.786
+      "word": "were",
+      "startSec": 22.229,
+      "endSec": 22.368
     },
     {
-      "word": "scoured",
-      "startSec": 141.706,
-      "endSec": 142.346
+      "word": "cruising",
+      "startSec": 22.403,
+      "endSec": 22.751
     },
     {
-      "word": "300",
-      "startSec": 142.346,
-      "endSec": 143.186
+      "word": "three",
+      "startSec": 22.832,
+      "endSec": 23.053
     },
     {
-      "word": ",000",
-      "startSec": 143.186,
-      "endSec": 143.746
+      "word": "hundred",
+      "startSec": 23.099,
+      "endSec": 23.332
     },
     {
-      "word": "square",
-      "startSec": 143.746,
-      "endSec": 144.066
+      "word": "twenty",
+      "startSec": 23.378,
+      "endSec": 23.633
     },
     {
-      "word": "miles",
-      "startSec": 144.066,
-      "endSec": 144.426
+      "word": "thousand",
+      "startSec": 23.68,
+      "endSec": 24.005
     },
     {
-      "word": "of",
-      "startSec": 144.426,
-      "endSec": 144.726
-    },
-    {
-      "word": "ocean.",
-      "startSec": 144.726,
-      "endSec": 145.246
-    },
-    {
-      "word": "Not",
-      "startSec": 145.966,
-      "endSec": 146.046
-    },
-    {
-      "word": "a",
-      "startSec": 146.006,
-      "endSec": 146.286
-    },
-    {
-      "word": "single",
-      "startSec": 146.286,
-      "endSec": 146.546
-    },
-    {
-      "word": "life",
-      "startSec": 146.546,
-      "endSec": 146.946
-    },
-    {
-      "word": "raft,",
-      "startSec": 146.946,
-      "endSec": 147.386
-    },
-    {
-      "word": "wingtip,",
-      "startSec": 147.846,
-      "endSec": 148.206
-    },
-    {
-      "word": "or",
-      "startSec": 148.566,
-      "endSec": 148.806
-    },
-    {
-      "word": "body",
-      "startSec": 148.806,
-      "endSec": 149.106
+      "word": "kilometers",
+      "startSec": 24.063,
+      "endSec": 24.539
     },
     {
       "word": "from",
-      "startSec": 149.106,
-      "endSec": 149.406
+      "startSec": 24.574,
+      "endSec": 24.713
     },
     {
-      "word": "any",
-      "startSec": 149.406,
-      "endSec": 149.586
+      "word": "Earth—so",
+      "startSec": 24.771,
+      "endSec": 25.909
     },
     {
-      "word": "of",
-      "startSec": 149.586,
-      "endSec": 149.706
+      "word": "far",
+      "startSec": 25.99,
+      "endSec": 26.176
+    },
+    {
+      "word": "away",
+      "startSec": 26.222,
+      "endSec": 26.478
+    },
+    {
+      "word": "our",
+      "startSec": 26.536,
+      "endSec": 26.64
+    },
+    {
+      "word": "planet",
+      "startSec": 26.687,
+      "endSec": 26.977
+    },
+    {
+      "word": "looked",
+      "startSec": 27.012,
+      "endSec": 27.198
+    },
+    {
+      "word": "like",
+      "startSec": 27.221,
+      "endSec": 27.349
+    },
+    {
+      "word": "a",
+      "startSec": 27.372,
+      "endSec": 27.395
+    },
+    {
+      "word": "tiny",
+      "startSec": 27.453,
+      "endSec": 27.708
+    },
+    {
+      "word": "blue",
+      "startSec": 27.755,
+      "endSec": 27.941
+    },
+    {
+      "word": "marble.",
+      "startSec": 27.976,
+      "endSec": 28.66
+    },
+    {
+      "word": "Mission",
+      "startSec": 29.51,
+      "endSec": 29.882
+    },
+    {
+      "word": "Control",
+      "startSec": 29.94,
+      "endSec": 30.311
+    },
+    {
+      "word": "asked",
+      "startSec": 30.392,
+      "endSec": 30.659
+    },
+    {
+      "word": "Swigert",
+      "startSec": 30.683,
+      "endSec": 31.066
+    },
+    {
+      "word": "to",
+      "startSec": 31.101,
+      "endSec": 31.17
+    },
+    {
+      "word": "flip",
+      "startSec": 31.24,
+      "endSec": 31.46
+    },
+    {
+      "word": "a",
+      "startSec": 31.519,
+      "endSec": 31.542
+    },
+    {
+      "word": "routine",
+      "startSec": 31.623,
+      "endSec": 32.029
+    },
+    {
+      "word": "switch",
+      "startSec": 32.076,
+      "endSec": 32.412
+    },
+    {
+      "word": "to",
+      "startSec": 32.459,
+      "endSec": 32.54
+    },
+    {
+      "word": "stir",
+      "startSec": 32.598,
+      "endSec": 32.784
     },
     {
       "word": "the",
-      "startSec": 149.706,
-      "endSec": 149.926
+      "startSec": 32.842,
+      "endSec": 32.912
     },
     {
-      "word": "six",
-      "startSec": 149.926,
-      "endSec": 150.166
+      "word": "liquid",
+      "startSec": 32.958,
+      "endSec": 33.237
     },
     {
-      "word": "aircraft",
-      "startSec": 150.166,
-      "endSec": 150.686
+      "word": "oxygen",
+      "startSec": 33.283,
+      "endSec": 33.69
+    },
+    {
+      "word": "tanks.",
+      "startSec": 33.724,
+      "endSec": 34.142
+    },
+    {
+      "word": "Inside",
+      "startSec": 34.584,
+      "endSec": 35.048
+    },
+    {
+      "word": "Tank",
+      "startSec": 35.083,
+      "endSec": 35.303
+    },
+    {
+      "word": "Number",
+      "startSec": 35.385,
+      "endSec": 35.605
+    },
+    {
+      "word": "Two,",
+      "startSec": 35.652,
+      "endSec": 36.104
+    },
+    {
+      "word": "damaged",
+      "startSec": 36.348,
+      "endSec": 36.743
+    },
+    {
+      "word": "insulation",
+      "startSec": 36.778,
+      "endSec": 37.347
+    },
+    {
+      "word": "sparked.",
+      "startSec": 37.405,
+      "endSec": 37.892
+    },
+    {
+      "word": "In",
+      "startSec": 38.334,
+      "endSec": 38.473
+    },
+    {
+      "word": "a",
+      "startSec": 38.519,
+      "endSec": 38.543
+    },
+    {
+      "word": "split",
+      "startSec": 38.601,
+      "endSec": 38.868
+    },
+    {
+      "word": "second,",
+      "startSec": 38.937,
+      "endSec": 39.239
+    },
+    {
+      "word": "the",
+      "startSec": 39.262,
+      "endSec": 39.332
+    },
+    {
+      "word": "tank",
+      "startSec": 39.378,
+      "endSec": 39.576
+    },
+    {
+      "word": "exploded—ripping",
+      "startSec": 39.634,
+      "endSec": 40.911
+    },
+    {
+      "word": "an",
+      "startSec": 40.957,
+      "endSec": 41.015
+    },
+    {
+      "word": "entire",
+      "startSec": 41.085,
+      "endSec": 41.503
+    },
+    {
+      "word": "panel",
+      "startSec": 41.55,
+      "endSec": 41.851
+    },
+    {
+      "word": "off",
+      "startSec": 41.921,
+      "endSec": 42.084
+    },
+    {
+      "word": "the",
+      "startSec": 42.13,
+      "endSec": 42.2
+    },
+    {
+      "word": "spacecraft",
+      "startSec": 42.235,
+      "endSec": 42.85
+    },
+    {
+      "word": "and",
+      "startSec": 42.885,
+      "endSec": 42.978
+    },
+    {
+      "word": "blasting",
+      "startSec": 43.036,
+      "endSec": 43.477
+    },
+    {
+      "word": "their",
+      "startSec": 43.523,
+      "endSec": 43.663
+    },
+    {
+      "word": "oxygen",
+      "startSec": 43.721,
+      "endSec": 44.197
+    },
+    {
+      "word": "into",
+      "startSec": 44.289,
+      "endSec": 44.545
+    },
+    {
+      "word": "the",
+      "startSec": 44.603,
+      "endSec": 44.673
+    },
+    {
+      "word": "vacuum",
+      "startSec": 44.719,
+      "endSec": 45.067
+    },
+    {
+      "word": "of",
+      "startSec": 45.102,
+      "endSec": 45.16
+    },
+    {
+      "word": "space.",
+      "startSec": 45.207,
+      "endSec": 45.95
+    },
+    {
+      "word": "Master",
+      "startSec": 46.8,
+      "endSec": 47.299
+    },
+    {
+      "word": "alarms",
+      "startSec": 47.38,
+      "endSec": 47.775
+    },
+    {
+      "word": "screamed",
+      "startSec": 47.822,
+      "endSec": 48.193
+    },
+    {
+      "word": "across",
+      "startSec": 48.216,
+      "endSec": 48.518
+    },
+    {
+      "word": "the",
+      "startSec": 48.553,
+      "endSec": 48.623
+    },
+    {
+      "word": "cockpit.",
+      "startSec": 48.669,
+      "endSec": 49.261
+    },
+    {
+      "word": "Looking",
+      "startSec": 49.702,
+      "endSec": 50.004
+    },
+    {
+      "word": "out",
+      "startSec": 50.039,
+      "endSec": 50.144
+    },
+    {
+      "word": "the",
+      "startSec": 50.202,
+      "endSec": 50.271
+    },
+    {
+      "word": "window,",
+      "startSec": 50.306,
+      "endSec": 50.84
+    },
+    {
+      "word": "Lovell",
+      "startSec": 51.049,
+      "endSec": 51.328
+    },
+    {
+      "word": "watched",
+      "startSec": 51.386,
+      "endSec": 51.665
+    },
+    {
+      "word": "a",
+      "startSec": 51.711,
+      "endSec": 51.734
+    },
+    {
+      "word": "shimmering",
+      "startSec": 51.827,
+      "endSec": 52.268
+    },
+    {
+      "word": "cloud",
+      "startSec": 52.338,
+      "endSec": 52.628
+    },
+    {
+      "word": "of",
+      "startSec": 52.663,
+      "endSec": 52.721
+    },
+    {
+      "word": "oxygen",
+      "startSec": 52.802,
+      "endSec": 53.278
+    },
+    {
+      "word": "pouring",
+      "startSec": 53.36,
+      "endSec": 53.638
+    },
+    {
+      "word": "into",
+      "startSec": 53.673,
+      "endSec": 53.801
+    },
+    {
+      "word": "space.",
+      "startSec": 53.859,
+      "endSec": 54.381
+    },
+    {
+      "word": "The",
+      "startSec": 54.822,
+      "endSec": 54.95
+    },
+    {
+      "word": "Moon",
+      "startSec": 55.008,
+      "endSec": 55.194
+    },
+    {
+      "word": "landing",
+      "startSec": 55.252,
+      "endSec": 55.554
     },
     {
       "word": "was",
-      "startSec": 150.686,
-      "endSec": 151.406
+      "startSec": 55.612,
+      "endSec": 55.728
     },
     {
-      "word": "ever",
-      "startSec": 151.406,
-      "endSec": 151.706
+      "word": "dead.",
+      "startSec": 55.798,
+      "endSec": 56.274
     },
     {
-      "word": "recovered.",
-      "startSec": 151.706,
-      "endSec": 152.006
-    },
-    {
-      "word": "Under",
-      "startSec": 153.153,
-      "endSec": 153.513
-    },
-    {
-      "word": "family",
-      "startSec": 153.513,
-      "endSec": 153.893
-    },
-    {
-      "word": "pressure,",
-      "startSec": 153.893,
-      "endSec": 154.333
+      "word": "Now",
+      "startSec": 56.599,
+      "endSec": 56.785
     },
     {
       "word": "the",
-      "startSec": 154.853,
-      "endSec": 154.933
+      "startSec": 56.843,
+      "endSec": 56.912
     },
     {
-      "word": "Navy",
-      "startSec": 154.933,
-      "endSec": 155.233
+      "word": "only",
+      "startSec": 57.005,
+      "endSec": 57.261
     },
     {
-      "word": "amended",
-      "startSec": 155.233,
-      "endSec": 155.613
+      "word": "mission",
+      "startSec": 57.342,
+      "endSec": 57.644
     },
     {
-      "word": "its",
-      "startSec": 155.613,
-      "endSec": 155.993
+      "word": "was",
+      "startSec": 57.69,
+      "endSec": 57.806
     },
     {
-      "word": "final",
-      "startSec": 155.993,
-      "endSec": 156.373
+      "word": "getting",
+      "startSec": 57.853,
+      "endSec": 58.073
     },
     {
-      "word": "report",
-      "startSec": 156.373,
-      "endSec": 156.813
+      "word": "home",
+      "startSec": 58.12,
+      "endSec": 58.247
     },
     {
-      "word": "to",
-      "startSec": 156.813,
-      "endSec": 157.113
+      "word": "alive.",
+      "startSec": 58.282,
+      "endSec": 59.014
     },
     {
-      "word": "read",
-      "startSec": 157.113,
-      "endSec": 157.413
+      "word": "With",
+      "startSec": 59.864,
+      "endSec": 60.073
     },
     {
-      "word": "simply,",
-      "startSec": 157.413,
-      "endSec": 158.033
+      "word": "their",
+      "startSec": 60.108,
+      "endSec": 60.236
     },
     {
-      "word": "causes",
-      "startSec": 158.893,
-      "endSec": 158.973
+      "word": "main",
+      "startSec": 60.282,
+      "endSec": 60.444
     },
     {
-      "word": "or",
-      "startSec": 158.893,
-      "endSec": 159.433
+      "word": "command",
+      "startSec": 60.514,
+      "endSec": 60.828
     },
     {
-      "word": "reasons",
-      "startSec": 159.433,
-      "endSec": 159.993
+      "word": "ship",
+      "startSec": 60.862,
+      "endSec": 61.048
     },
     {
-      "word": "unknown.",
-      "startSec": 159.993,
-      "endSec": 160.613
+      "word": "Odyssey",
+      "startSec": 61.106,
+      "endSec": 61.489
     },
     {
-      "word": "That",
-      "startSec": 161.573,
-      "endSec": 161.673
+      "word": "dying",
+      "startSec": 61.547,
+      "endSec": 61.78
     },
     {
-      "word": "single",
-      "startSec": 161.673,
-      "endSec": 162.013
+      "word": "in",
+      "startSec": 61.826,
+      "endSec": 61.873
     },
     {
-      "word": "line",
-      "startSec": 162.013,
-      "endSec": 162.413
-    },
-    {
-      "word": "gave",
-      "startSec": 162.413,
-      "endSec": 162.753
-    },
-    {
-      "word": "birth",
-      "startSec": 162.753,
-      "endSec": 163.113
-    },
-    {
-      "word": "to",
-      "startSec": 163.113,
-      "endSec": 163.373
+      "word": "minutes,",
+      "startSec": 61.931,
+      "endSec": 62.302
     },
     {
       "word": "the",
-      "startSec": 163.373,
-      "endSec": 163.733
+      "startSec": 62.372,
+      "endSec": 62.476
     },
     {
-      "word": "modern",
-      "startSec": 163.733,
-      "endSec": 163.813
+      "word": "three",
+      "startSec": 62.534,
+      "endSec": 62.732
     },
     {
-      "word": "legend",
-      "startSec": 163.753,
-      "endSec": 164.233
+      "word": "astronauts",
+      "startSec": 62.79,
+      "endSec": 63.301
+    },
+    {
+      "word": "powered",
+      "startSec": 63.359,
+      "endSec": 63.649
+    },
+    {
+      "word": "it",
+      "startSec": 63.684,
+      "endSec": 63.742
+    },
+    {
+      "word": "down",
+      "startSec": 63.777,
+      "endSec": 64.067
+    },
+    {
+      "word": "and",
+      "startSec": 64.276,
+      "endSec": 64.508
+    },
+    {
+      "word": "floated",
+      "startSec": 64.624,
+      "endSec": 64.984
+    },
+    {
+      "word": "through",
+      "startSec": 65.007,
+      "endSec": 65.193
+    },
+    {
+      "word": "a",
+      "startSec": 65.228,
+      "endSec": 65.251
+    },
+    {
+      "word": "narrow",
+      "startSec": 65.321,
+      "endSec": 65.588
+    },
+    {
+      "word": "tunnel",
+      "startSec": 65.634,
+      "endSec": 65.936
+    },
+    {
+      "word": "into",
+      "startSec": 66.006,
+      "endSec": 66.18
+    },
+    {
+      "word": "the",
+      "startSec": 66.238,
+      "endSec": 66.308
+    },
+    {
+      "word": "tiny",
+      "startSec": 66.342,
+      "endSec": 66.633
+    },
+    {
+      "word": "lunar",
+      "startSec": 66.691,
+      "endSec": 66.934
+    },
+    {
+      "word": "lander,",
+      "startSec": 66.993,
+      "endSec": 67.399
+    },
+    {
+      "word": "Aquarius.",
+      "startSec": 67.457,
+      "endSec": 68.316
+    },
+    {
+      "word": "It",
+      "startSec": 68.827,
+      "endSec": 68.943
+    },
+    {
+      "word": "was",
+      "startSec": 68.989,
+      "endSec": 69.106
+    },
+    {
+      "word": "built",
+      "startSec": 69.164,
+      "endSec": 69.373
+    },
+    {
+      "word": "for",
+      "startSec": 69.407,
+      "endSec": 69.512
+    },
+    {
+      "word": "two",
+      "startSec": 69.57,
+      "endSec": 69.721
+    },
+    {
+      "word": "men",
+      "startSec": 69.791,
+      "endSec": 69.965
+    },
+    {
+      "word": "for",
+      "startSec": 70.046,
+      "endSec": 70.15
+    },
+    {
+      "word": "two",
+      "startSec": 70.197,
+      "endSec": 70.336
+    },
+    {
+      "word": "days—now",
+      "startSec": 70.406,
+      "endSec": 71.439
+    },
+    {
+      "word": "it",
+      "startSec": 71.497,
+      "endSec": 71.567
+    },
+    {
+      "word": "had",
+      "startSec": 71.613,
+      "endSec": 71.753
+    },
+    {
+      "word": "to",
+      "startSec": 71.799,
+      "endSec": 71.845
+    },
+    {
+      "word": "keep",
+      "startSec": 71.915,
+      "endSec": 72.113
+    },
+    {
+      "word": "three",
+      "startSec": 72.159,
+      "endSec": 72.356
+    },
+    {
+      "word": "men",
+      "startSec": 72.391,
+      "endSec": 72.507
+    },
+    {
+      "word": "alive",
+      "startSec": 72.554,
+      "endSec": 72.856
+    },
+    {
+      "word": "for",
+      "startSec": 72.89,
+      "endSec": 72.995
+    },
+    {
+      "word": "four,",
+      "startSec": 73.053,
+      "endSec": 73.61
+    },
+    {
+      "word": "running",
+      "startSec": 73.819,
+      "endSec": 74.075
+    },
+    {
+      "word": "on",
+      "startSec": 74.121,
+      "endSec": 74.202
+    },
+    {
+      "word": "less",
+      "startSec": 74.284,
+      "endSec": 74.493
+    },
+    {
+      "word": "power",
+      "startSec": 74.551,
+      "endSec": 74.829
+    },
+    {
+      "word": "than",
+      "startSec": 74.876,
+      "endSec": 74.992
+    },
+    {
+      "word": "a",
+      "startSec": 75.027,
+      "endSec": 75.061
+    },
+    {
+      "word": "kitchen",
+      "startSec": 75.119,
+      "endSec": 75.41
+    },
+    {
+      "word": "toaster.",
+      "startSec": 75.456,
+      "endSec": 76.164
+    },
+    {
+      "word": "Then",
+      "startSec": 77.014,
+      "endSec": 77.211
+    },
+    {
+      "word": "a",
+      "startSec": 77.258,
+      "endSec": 77.281
+    },
+    {
+      "word": "silent",
+      "startSec": 77.362,
+      "endSec": 77.769
+    },
+    {
+      "word": "killer",
+      "startSec": 77.803,
+      "endSec": 78.059
+    },
+    {
+      "word": "crept",
+      "startSec": 78.105,
+      "endSec": 78.361
+    },
+    {
+      "word": "in:",
+      "startSec": 78.407,
+      "endSec": 78.755
+    },
+    {
+      "word": "carbon",
+      "startSec": 79.139,
+      "endSec": 79.499
+    },
+    {
+      "word": "dioxide.",
+      "startSec": 79.557,
+      "endSec": 80.346
+    },
+    {
+      "word": "Aquarius's",
+      "startSec": 80.671,
+      "endSec": 81.368
+    },
+    {
+      "word": "round",
+      "startSec": 81.484,
+      "endSec": 81.797
+    },
+    {
+      "word": "air",
+      "startSec": 81.855,
+      "endSec": 82.006
+    },
+    {
+      "word": "filters",
+      "startSec": 82.088,
+      "endSec": 82.482
+    },
+    {
+      "word": "were",
+      "startSec": 82.529,
+      "endSec": 82.68
+    },
+    {
+      "word": "full,",
+      "startSec": 82.738,
+      "endSec": 83.26
+    },
+    {
+      "word": "and",
+      "startSec": 83.504,
+      "endSec": 83.655
+    },
+    {
+      "word": "the",
+      "startSec": 83.701,
+      "endSec": 83.771
+    },
+    {
+      "word": "spare",
+      "startSec": 83.806,
+      "endSec": 84.096
+    },
+    {
+      "word": "canisters",
+      "startSec": 84.131,
+      "endSec": 84.653
+    },
+    {
+      "word": "from",
+      "startSec": 84.688,
+      "endSec": 84.816
+    },
+    {
+      "word": "Odyssey",
+      "startSec": 84.886,
+      "endSec": 85.245
+    },
+    {
+      "word": "were",
+      "startSec": 85.304,
+      "endSec": 85.431
+    },
+    {
+      "word": "square.",
+      "startSec": 85.466,
+      "endSec": 85.977
+    },
+    {
+      "word": "On",
+      "startSec": 86.581,
+      "endSec": 86.766
+    },
+    {
+      "word": "the",
+      "startSec": 86.813,
+      "endSec": 86.882
+    },
+    {
+      "word": "ground,",
+      "startSec": 86.941,
+      "endSec": 87.347
+    },
+    {
+      "word": "NASA",
+      "startSec": 87.393,
+      "endSec": 87.776
+    },
+    {
+      "word": "engineers",
+      "startSec": 87.846,
+      "endSec": 88.403
+    },
+    {
+      "word": "dumped",
+      "startSec": 88.554,
+      "endSec": 88.891
+    },
+    {
+      "word": "identical",
+      "startSec": 88.972,
+      "endSec": 89.541
+    },
+    {
+      "word": "spare",
+      "startSec": 89.576,
+      "endSec": 89.855
+    },
+    {
+      "word": "parts",
+      "startSec": 89.901,
+      "endSec": 90.226
+    },
+    {
+      "word": "onto",
+      "startSec": 90.307,
+      "endSec": 90.609
+    },
+    {
+      "word": "a",
+      "startSec": 90.679,
+      "endSec": 90.714
+    },
+    {
+      "word": "table",
+      "startSec": 90.772,
+      "endSec": 91.259
+    },
+    {
+      "word": "and",
+      "startSec": 91.503,
+      "endSec": 91.759
+    },
+    {
+      "word": "invented",
+      "startSec": 91.828,
+      "endSec": 92.27
+    },
+    {
+      "word": "a",
+      "startSec": 92.316,
+      "endSec": 92.351
+    },
+    {
+      "word": "lifesaving",
+      "startSec": 92.444,
+      "endSec": 93.059
+    },
+    {
+      "word": "adapter",
+      "startSec": 93.105,
+      "endSec": 93.523
+    },
+    {
+      "word": "out",
+      "startSec": 93.57,
+      "endSec": 93.651
     },
     {
       "word": "of",
-      "startSec": 164.233,
-      "endSec": 164.813
+      "startSec": 93.674,
+      "endSec": 93.721
+    },
+    {
+      "word": "a",
+      "startSec": 93.767,
+      "endSec": 93.79
+    },
+    {
+      "word": "plastic",
+      "startSec": 93.837,
+      "endSec": 94.232
+    },
+    {
+      "word": "bag,",
+      "startSec": 94.278,
+      "endSec": 94.766
+    },
+    {
+      "word": "a",
+      "startSec": 95.149,
+      "endSec": 95.218
+    },
+    {
+      "word": "flight",
+      "startSec": 95.3,
+      "endSec": 95.567
+    },
+    {
+      "word": "manual",
+      "startSec": 95.613,
+      "endSec": 95.95
+    },
+    {
+      "word": "cover,",
+      "startSec": 96.02,
+      "endSec": 96.484
+    },
+    {
+      "word": "spacesuit",
+      "startSec": 96.635,
+      "endSec": 97.262
+    },
+    {
+      "word": "hoses,",
+      "startSec": 97.308,
+      "endSec": 97.9
+    },
+    {
+      "word": "and",
+      "startSec": 97.947,
+      "endSec": 98.121
+    },
+    {
+      "word": "duct",
+      "startSec": 98.167,
+      "endSec": 98.388
+    },
+    {
+      "word": "tape.",
+      "startSec": 98.411,
+      "endSec": 99.027
+    },
+    {
+      "word": "They",
+      "startSec": 99.877,
+      "endSec": 100.063
+    },
+    {
+      "word": "couldn't",
+      "startSec": 100.098,
+      "endSec": 100.353
+    },
+    {
+      "word": "simply",
+      "startSec": 100.411,
+      "endSec": 100.736
+    },
+    {
+      "word": "turn",
+      "startSec": 100.806,
+      "endSec": 101.038
+    },
+    {
+      "word": "around",
+      "startSec": 101.084,
+      "endSec": 101.41
+    },
+    {
+      "word": "in",
+      "startSec": 101.468,
+      "endSec": 101.526
+    },
+    {
+      "word": "deep",
+      "startSec": 101.584,
+      "endSec": 101.758
+    },
+    {
+      "word": "space.",
+      "startSec": 101.804,
+      "endSec": 102.327
+    },
+    {
+      "word": "Instead,",
+      "startSec": 102.71,
+      "endSec": 103.139
+    },
+    {
+      "word": "Apollo",
+      "startSec": 103.163,
+      "endSec": 103.523
+    },
+    {
+      "word": "thirteen",
+      "startSec": 103.581,
+      "endSec": 104.068
+    },
+    {
+      "word": "swung",
+      "startSec": 104.219,
+      "endSec": 104.533
+    },
+    {
+      "word": "behind",
+      "startSec": 104.591,
+      "endSec": 104.846
     },
     {
       "word": "the",
-      "startSec": 164.813,
-      "endSec": 164.953
+      "startSec": 104.881,
+      "endSec": 104.951
     },
     {
-      "word": "Bermuda",
-      "startSec": 164.953,
-      "endSec": 165.273
+      "word": "dark",
+      "startSec": 104.997,
+      "endSec": 105.218
     },
     {
-      "word": "Triangle.",
-      "startSec": 165.273,
-      "endSec": 165.873
+      "word": "far",
+      "startSec": 105.264,
+      "endSec": 105.427
+    },
+    {
+      "word": "side",
+      "startSec": 105.496,
+      "endSec": 105.705
+    },
+    {
+      "word": "of",
+      "startSec": 105.728,
+      "endSec": 105.775
+    },
+    {
+      "word": "the",
+      "startSec": 105.81,
+      "endSec": 105.879
+    },
+    {
+      "word": "Moon—traveling",
+      "startSec": 105.914,
+      "endSec": 107.122
+    },
+    {
+      "word": "farther",
+      "startSec": 107.215,
+      "endSec": 107.563
+    },
+    {
+      "word": "from",
+      "startSec": 107.609,
+      "endSec": 107.749
+    },
+    {
+      "word": "Earth",
+      "startSec": 107.818,
+      "endSec": 108.05
+    },
+    {
+      "word": "than",
+      "startSec": 108.167,
+      "endSec": 108.375
+    },
+    {
+      "word": "any",
+      "startSec": 108.457,
+      "endSec": 108.643
+    },
+    {
+      "word": "human",
+      "startSec": 108.689,
+      "endSec": 108.944
+    },
+    {
+      "word": "beings",
+      "startSec": 108.991,
+      "endSec": 109.258
+    },
+    {
+      "word": "in",
+      "startSec": 109.293,
+      "endSec": 109.362
+    },
+    {
+      "word": "history—then",
+      "startSec": 109.432,
+      "endSec": 110.477
+    },
+    {
+      "word": "fired",
+      "startSec": 110.57,
+      "endSec": 110.883
+    },
+    {
+      "word": "the",
+      "startSec": 110.906,
+      "endSec": 110.976
+    },
+    {
+      "word": "lunar",
+      "startSec": 111.023,
+      "endSec": 111.266
+    },
+    {
+      "word": "lander's",
+      "startSec": 111.324,
+      "endSec": 111.696
+    },
+    {
+      "word": "engine",
+      "startSec": 111.777,
+      "endSec": 112.126
+    },
+    {
+      "word": "to",
+      "startSec": 112.16,
+      "endSec": 112.23
+    },
+    {
+      "word": "slingshot",
+      "startSec": 112.288,
+      "endSec": 112.822
+    },
+    {
+      "word": "back",
+      "startSec": 112.88,
+      "endSec": 113.043
+    },
+    {
+      "word": "toward",
+      "startSec": 113.089,
+      "endSec": 113.298
+    },
+    {
+      "word": "home.",
+      "startSec": 113.345,
+      "endSec": 113.902
+    },
+    {
+      "word": "Hours",
+      "startSec": 114.877,
+      "endSec": 115.283
+    },
+    {
+      "word": "before",
+      "startSec": 115.353,
+      "endSec": 115.643
+    },
+    {
+      "word": "arrival,",
+      "startSec": 115.678,
+      "endSec": 116.131
+    },
+    {
+      "word": "they",
+      "startSec": 116.166,
+      "endSec": 116.282
+    },
+    {
+      "word": "jettisoned",
+      "startSec": 116.351,
+      "endSec": 116.851
+    },
+    {
+      "word": "the",
+      "startSec": 116.874,
+      "endSec": 116.944
+    },
+    {
+      "word": "ruined",
+      "startSec": 117.002,
+      "endSec": 117.292
+    },
+    {
+      "word": "service",
+      "startSec": 117.327,
+      "endSec": 117.663
+    },
+    {
+      "word": "module—seeing",
+      "startSec": 117.71,
+      "endSec": 118.929
+    },
+    {
+      "word": "for",
+      "startSec": 118.987,
+      "endSec": 119.08
+    },
+    {
+      "word": "the",
+      "startSec": 119.115,
+      "endSec": 119.184
+    },
+    {
+      "word": "first",
+      "startSec": 119.242,
+      "endSec": 119.498
+    },
+    {
+      "word": "time",
+      "startSec": 119.533,
+      "endSec": 119.869
+    },
+    {
+      "word": "that",
+      "startSec": 119.951,
+      "endSec": 120.148
+    },
+    {
+      "word": "an",
+      "startSec": 120.194,
+      "endSec": 120.264
+    },
+    {
+      "word": "entire",
+      "startSec": 120.334,
+      "endSec": 120.752
+    },
+    {
+      "word": "side",
+      "startSec": 120.798,
+      "endSec": 121.007
+    },
+    {
+      "word": "of",
+      "startSec": 121.03,
+      "endSec": 121.077
+    },
+    {
+      "word": "their",
+      "startSec": 121.112,
+      "endSec": 121.251
+    },
+    {
+      "word": "ship",
+      "startSec": 121.309,
+      "endSec": 121.553
+    },
+    {
+      "word": "was",
+      "startSec": 121.611,
+      "endSec": 121.727
+    },
+    {
+      "word": "blown",
+      "startSec": 121.797,
+      "endSec": 122.064
+    },
+    {
+      "word": "wide",
+      "startSec": 122.11,
+      "endSec": 122.319
+    },
+    {
+      "word": "open.",
+      "startSec": 122.365,
+      "endSec": 122.749
+    },
+    {
+      "word": "Plunging",
+      "startSec": 123.445,
+      "endSec": 123.91
+    },
+    {
+      "word": "into",
+      "startSec": 123.979,
+      "endSec": 124.188
+    },
+    {
+      "word": "Earth's",
+      "startSec": 124.269,
+      "endSec": 124.536
+    },
+    {
+      "word": "atmosphere",
+      "startSec": 124.595,
+      "endSec": 125.152
+    },
+    {
+      "word": "at",
+      "startSec": 125.21,
+      "endSec": 125.326
+    },
+    {
+      "word": "nearly",
+      "startSec": 125.396,
+      "endSec": 125.744
+    },
+    {
+      "word": "forty",
+      "startSec": 125.918,
+      "endSec": 126.232
+    },
+    {
+      "word": "thousand",
+      "startSec": 126.29,
+      "endSec": 126.626
+    },
+    {
+      "word": "kilometers",
+      "startSec": 126.673,
+      "endSec": 127.195
+    },
+    {
+      "word": "per",
+      "startSec": 127.242,
+      "endSec": 127.369
+    },
+    {
+      "word": "hour,",
+      "startSec": 127.416,
+      "endSec": 127.903
+    },
+    {
+      "word": "five-thousand-degree",
+      "startSec": 128.414,
+      "endSec": 129.482
+    },
+    {
+      "word": "plasma",
+      "startSec": 129.528,
+      "endSec": 130.097
+    },
+    {
+      "word": "cut",
+      "startSec": 130.155,
+      "endSec": 130.341
+    },
+    {
+      "word": "off",
+      "startSec": 130.388,
+      "endSec": 130.504
+    },
+    {
+      "word": "all",
+      "startSec": 130.562,
+      "endSec": 130.701
+    },
+    {
+      "word": "radio",
+      "startSec": 130.771,
+      "endSec": 131.049
+    },
+    {
+      "word": "contact.",
+      "startSec": 131.107,
+      "endSec": 131.699
+    },
+    {
+      "word": "Three",
+      "startSec": 132.141,
+      "endSec": 132.396
+    },
+    {
+      "word": "minutes",
+      "startSec": 132.442,
+      "endSec": 132.698
+    },
+    {
+      "word": "passed.",
+      "startSec": 132.744,
+      "endSec": 133.244
+    },
+    {
+      "word": "Then",
+      "startSec": 133.569,
+      "endSec": 133.754
+    },
+    {
+      "word": "four.",
+      "startSec": 133.847,
+      "endSec": 134.277
+    },
+    {
+      "word": "Mission",
+      "startSec": 134.973,
+      "endSec": 135.31
+    },
+    {
+      "word": "Control",
+      "startSec": 135.368,
+      "endSec": 135.844
+    },
+    {
+      "word": "sat",
+      "startSec": 135.925,
+      "endSec": 136.146
+    },
+    {
+      "word": "in",
+      "startSec": 136.204,
+      "endSec": 136.274
+    },
+    {
+      "word": "agonizing",
+      "startSec": 136.367,
+      "endSec": 137.04
+    },
+    {
+      "word": "silence.",
+      "startSec": 137.11,
+      "endSec": 137.957
+    },
+    {
+      "word": "At",
+      "startSec": 138.807,
+      "endSec": 138.97
+    },
+    {
+      "word": "four",
+      "startSec": 139.051,
+      "endSec": 139.271
+    },
+    {
+      "word": "minutes",
+      "startSec": 139.329,
+      "endSec": 139.678
+    },
+    {
+      "word": "and",
+      "startSec": 139.724,
+      "endSec": 139.817
+    },
+    {
+      "word": "twenty-seven",
+      "startSec": 139.852,
+      "endSec": 140.351
+    },
+    {
+      "word": "seconds—eighty-seven",
+      "startSec": 140.398,
+      "endSec": 141.884
+    },
+    {
+      "word": "seconds",
+      "startSec": 141.93,
+      "endSec": 142.209
+    },
+    {
+      "word": "overdue—a",
+      "startSec": 142.244,
+      "endSec": 143.381
+    },
+    {
+      "word": "voice",
+      "startSec": 143.463,
+      "endSec": 143.718
+    },
+    {
+      "word": "crackled",
+      "startSec": 143.764,
+      "endSec": 144.148
+    },
+    {
+      "word": "through:",
+      "startSec": 144.171,
+      "endSec": 144.682
+    },
+    {
+      "word": "Okay,",
+      "startSec": 145.192,
+      "endSec": 145.657
+    },
+    {
+      "word": "Joe.",
+      "startSec": 145.703,
+      "endSec": 146.179
+    },
+    {
+      "word": "Three",
+      "startSec": 146.783,
+      "endSec": 147.05
+    },
+    {
+      "word": "orange",
+      "startSec": 147.097,
+      "endSec": 147.352
+    },
+    {
+      "word": "parachutes",
+      "startSec": 147.387,
+      "endSec": 147.898
+    },
+    {
+      "word": "bloomed",
+      "startSec": 147.944,
+      "endSec": 148.234
+    },
+    {
+      "word": "over",
+      "startSec": 148.269,
+      "endSec": 148.397
+    },
+    {
+      "word": "the",
+      "startSec": 148.443,
+      "endSec": 148.513
+    },
+    {
+      "word": "Pacific",
+      "startSec": 148.548,
+      "endSec": 148.931
+    },
+    {
+      "word": "Ocean.",
+      "startSec": 148.989,
+      "endSec": 149.43
+    },
+    {
+      "word": "All",
+      "startSec": 149.871,
+      "endSec": 150.138
+    },
+    {
+      "word": "three",
+      "startSec": 150.208,
+      "endSec": 150.417
+    },
+    {
+      "word": "astronauts",
+      "startSec": 150.463,
+      "endSec": 151.021
+    },
+    {
+      "word": "splashed",
+      "startSec": 151.067,
+      "endSec": 151.497
+    },
+    {
+      "word": "down",
+      "startSec": 151.52,
+      "endSec": 151.694
+    },
+    {
+      "word": "alive,",
+      "startSec": 151.741,
+      "endSec": 152.321
+    },
+    {
+      "word": "turning",
+      "startSec": 152.6,
+      "endSec": 152.936
+    },
+    {
+      "word": "near",
+      "startSec": 152.983,
+      "endSec": 153.122
+    },
+    {
+      "word": "catastrophe",
+      "startSec": 153.18,
+      "endSec": 153.877
+    },
+    {
+      "word": "into",
+      "startSec": 153.946,
+      "endSec": 154.086
+    },
+    {
+      "word": "NASA's",
+      "startSec": 154.144,
+      "endSec": 154.504
+    },
+    {
+      "word": "finest",
+      "startSec": 154.55,
+      "endSec": 154.864
+    },
+    {
+      "word": "hour.",
+      "startSec": 154.898,
+      "endSec": 155.479
     }
   ],
   "speechIntervals": [
     [
       0.55,
-      11.451
+      15.829
     ],
     [
-      12.301,
-      24.803
+      16.679,
+      28.66
     ],
     [
-      25.653,
-      37.813
+      29.51,
+      45.95
     ],
     [
-      38.663,
-      50.524
+      46.8,
+      59.014
     ],
     [
-      51.374,
-      64.195
+      59.864,
+      76.164
     ],
     [
-      65.045,
-      78.421
+      77.014,
+      99.027
     ],
     [
-      79.271,
-      91.858
+      99.877,
+      113.901
     ],
     [
-      92.708,
-      106.596
+      114.877,
+      137.957
     ],
     [
-      107.446,
-      121.057
-    ],
-    [
-      121.907,
-      137.736
-    ],
-    [
-      138.586,
-      152.303
-    ],
-    [
-      153.153,
-      166.167
+      138.807,
+      155.479
     ]
   ],
-  "voiceoverSrc": "audio/flight-19-full-voiceover.wav",
-  "musicSrc": "audio/flight-19-full-snowfall-ambient.wav"
+  "voiceoverSrc": "audio/apollo-13-animated-voiceover.wav",
+  "musicSrc": "audio/apollo-13-animated-snowfall-ambient.wav"
 }

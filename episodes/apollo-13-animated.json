@@ -1,0 +1,117 @@
+{
+  "id": "apollo-13-animated",
+  "channelName": "STORYTOLD",
+  "title": "Apollo 13 — Explosion 320,000 Kilometers From Home",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "voiceStylePrompt": "Narrate like a gripping, deeply human cinematic documentary narrator—calm authority, rich chesty tone, subtle tension and natural breathing pauses.",
+  "musicStyle": "snowfall",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.34,
+    "duckedVolume": 0.14
+  },
+  "themePreset": "apollo-space",
+  "captionStyle": "cinema-subtitle",
+  "scenes": [
+    {
+      "id": "liftoff",
+      "type": "animated-scene",
+      "animationId": "apollo13-liftoff",
+      "badge": "APRIL 11, 1970 • 13:13 CST • PAD 39A",
+      "durationSec": 13,
+      "narration": "April eleventh, nineteen seventy. Apollo thirteen roared off Pad Thirty-Nine A—carrying three astronauts toward the Moon. Almost nobody noticed a quiet warning sign: two days later, they would be fighting for every single breath."
+    },
+    {
+      "id": "deep-space-cruise",
+      "type": "animated-scene",
+      "animationId": "apollo13-cruise",
+      "badge": "55 HOURS IN • 321,860 KM FROM EARTH",
+      "durationSec": 12,
+      "narration": "Fifty-five hours into the flight, commander Jim Lovell, Jack Swigert, and Fred Haise were cruising three hundred twenty thousand kilometers from Earth—so far away our planet looked like a tiny blue marble."
+    },
+    {
+      "id": "tank-explosion",
+      "type": "animated-scene",
+      "animationId": "apollo13-explosion",
+      "badge": "55:54:53 MET • SERVICE MODULE SECTOR 4",
+      "durationSec": 16,
+      "narration": "Mission Control asked Swigert to flip a routine switch to stir the liquid oxygen tanks. Inside Tank Number Two, damaged insulation sparked. In a split second, the tank exploded—ripping an entire panel off the spacecraft and blasting their oxygen into the vacuum of space."
+    },
+    {
+      "id": "houston-radio",
+      "type": "radio-transcript",
+      "badge": "OFFICIAL NASA TRANSCRIPT • 55:55:20 MET",
+      "channelLabel": "HOUSTON MISSION CONTROL • S-BAND",
+      "frequency": "2287.5 MHz",
+      "signalLostAtSec": 10.5,
+      "signalLostLabel": "MAIN BUS B UNDERVOLT • O₂ TANK 2: ZERO PSI",
+      "durationSec": 13,
+      "lines": [
+        {
+          "timestamp": "55:55:20",
+          "speaker": "JACK SWIGERT (CMP)",
+          "role": "cockpit",
+          "text": "Okay, Houston, we've had a problem here.",
+          "atSec": 0.4
+        },
+        {
+          "timestamp": "55:55:28",
+          "speaker": "HOUSTON CAPCOM",
+          "role": "atc",
+          "text": "This is Houston. Say again, please.",
+          "atSec": 3.2
+        },
+        {
+          "timestamp": "55:55:35",
+          "speaker": "JIM LOVELL (CDR)",
+          "role": "cockpit",
+          "text": "Uh, Houston, we've had a problem. We've had a Main B Bus undervolt.",
+          "atSec": 5.5
+        }
+      ],
+      "narration": "Master alarms screamed across the cockpit. Looking out the window, Lovell watched a shimmering cloud of oxygen pouring into space. The Moon landing was dead. Now the only mission was getting home alive."
+    },
+    {
+      "id": "lifeboat-aquarius",
+      "type": "animated-scene",
+      "animationId": "apollo13-lifeboat",
+      "badge": "EMERGENCY TRANSFER • ODYSSEY → AQUARIUS",
+      "durationSec": 15,
+      "narration": "With their main command ship Odyssey dying in minutes, the three astronauts powered it down and floated through a narrow tunnel into the tiny lunar lander, Aquarius. It was built for two men for two days—now it had to keep three men alive for four, running on less power than a kitchen toaster."
+    },
+    {
+      "id": "co2-crisis",
+      "type": "animated-scene",
+      "animationId": "apollo13-co2-filter",
+      "badge": "CARBON DIOXIDE CRISIS • LETHAL LIMIT",
+      "durationSec": 16,
+      "narration": "Then a silent killer crept in: carbon dioxide. Aquarius's round air filters were full, and the spare canisters from Odyssey were square. On the ground, NASA engineers dumped identical spare parts onto a table and invented a lifesaving adapter out of a plastic bag, a flight manual cover, spacesuit hoses, and duct tape."
+    },
+    {
+      "id": "moon-slingshot",
+      "type": "animated-scene",
+      "animationId": "apollo13-moon-slingshot",
+      "badge": "400,171 KM • LUNAR GRAVITY SLINGSHOT",
+      "durationSec": 15,
+      "narration": "They couldn't simply turn around in deep space. Instead, Apollo thirteen swung behind the dark far side of the Moon—traveling farther from Earth than any human beings in history—then fired the lunar lander's engine to slingshot back toward home."
+    },
+    {
+      "id": "reentry-blackout",
+      "type": "animated-scene",
+      "animationId": "apollo13-reentry",
+      "badge": "APRIL 17, 1970 • ATMOSPHERIC REENTRY",
+      "durationSec": 18,
+      "narration": "Hours before arrival, they jettisoned the ruined service module—seeing for the first time that an entire side of their ship was blown wide open. Plunging into Earth's atmosphere at nearly forty thousand kilometers per hour, five-thousand-degree plasma cut off all radio contact. Three minutes passed. Then four. Mission Control sat in agonizing silence."
+    },
+    {
+      "id": "splashdown",
+      "type": "animated-scene",
+      "animationId": "apollo13-splashdown",
+      "badge": "SOUTH PACIFIC • MISSION COMPLETE",
+      "durationSec": 14,
+      "narration": "At four minutes and twenty-seven seconds—eighty-seven seconds overdue—a voice crackled through: Okay, Joe. Three orange parachutes bloomed over the Pacific Ocean. All three astronauts splashed down alive, turning near catastrophe into NASA's finest hour."
+    }
+  ]
+}

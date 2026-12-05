@@ -6,7 +6,8 @@ export type ThemePresetId =
   | 'abyssal-ocean'
   | 'misty-mountain'
   | 'valor-memorial'
-  | 'noir-coldcase';
+  | 'noir-coldcase'
+  | 'apollo-space';
 
 export type CaptionStyle = 'glass-pill' | 'cinema-subtitle' | 'bold-impact' | 'archival-bar';
 
@@ -70,7 +71,8 @@ export type SceneType =
   | 'timeline-stat'
   | 'chapter-beat'
   | 'evidence-card'
-  | 'split-reveal';
+  | 'split-reveal'
+  | 'animated-scene';
 
 export interface BaseScene {
   id: string;
@@ -169,6 +171,18 @@ export interface SplitRevealScene extends BaseScene {
   rightAccent?: 'cyan' | 'amber' | 'crimson';
 }
 
+export interface AnimatedStoryScene extends BaseScene {
+  type: 'animated-scene';
+  /** Registered custom 2D vector animation ID */
+  animationId: string;
+  /** Optional top eyebrow label */
+  eyebrow?: string;
+  /** Optional scene headline */
+  headline?: string;
+  /** Optional subtitle / stat footer */
+  captionNote?: string;
+}
+
 export type EpisodeScene =
   | TitleCardScene
   | IllustratedScene
@@ -177,7 +191,8 @@ export type EpisodeScene =
   | TimelineStatScene
   | ChapterBeatScene
   | EvidenceCardScene
-  | SplitRevealScene;
+  | SplitRevealScene
+  | AnimatedStoryScene;
 
 export interface MusicDuckingConfig {
   enabled: boolean;

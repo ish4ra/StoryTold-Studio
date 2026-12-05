@@ -1,6 +1,7 @@
 node_modules/
 .venv/
 .cache/
+.env
 out/
 .DS_Store
 public/audio/*.wav

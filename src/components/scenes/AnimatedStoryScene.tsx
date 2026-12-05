@@ -1,0 +1,50 @@
+import React from 'react';
+import { AbsoluteFill } from 'remotion';
+import { AnimatedStoryScene as AnimatedStorySceneData } from '../../types/episode';
+import {
+  ApolloCruiseAnim,
+  ApolloExplosionAnim,
+  ApolloLifeboatAnim,
+  ApolloLiftoffAnim,
+} from '../animations/apollo13/ApolloActOne';
+import {
+  ApolloCo2FilterAnim,
+  ApolloMoonSlingshotAnim,
+  ApolloReentryAnim,
+  ApolloSplashdownAnim,
+} from '../animations/apollo13/ApolloActTwo';
+import { useStoryTheme } from '../../theme';
+
+const ANIMATION_REGISTRY: Record<string, React.FC> = {
+  'apollo13-liftoff': ApolloLiftoffAnim,
+  'apollo13-cruise': ApolloCruiseAnim,
+  'apollo13-explosion': ApolloExplosionAnim,
+  'apollo13-lifeboat': ApolloLifeboatAnim,
+  'apollo13-co2-filter': ApolloCo2FilterAnim,
+  'apollo13-moon-slingshot': ApolloMoonSlingshotAnim,
+  'apollo13-reentry': ApolloReentryAnim,
+  'apollo13-splashdown': ApolloSplashdownAnim,
+};
+
+export const AnimatedStoryScene: React.FC<{ scene: AnimatedStorySceneData }> = ({ scene }) => {
+  const theme = useStoryTheme();
+  const AnimComponent = ANIMATION_REGISTRY[scene.animationId];
+
+  if (!AnimComponent) {
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: theme.bg,
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: theme.textPrimary,
+          fontFamily: theme.fontMono,
+        }}
+      >
+        Unknown animationId: {scene.animationId}
+      </AbsoluteFill>
+    );
+  }
+
+  return <AnimComponent />;
+};

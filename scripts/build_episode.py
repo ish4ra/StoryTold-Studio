@@ -40,6 +40,25 @@ AUDIO_OUT_DIR = PUBLIC_DIR / "audio"
 DATA_OUT_DIR = ROOT / "src" / "data"
 MODEL_CACHE_DIR = ROOT / ".cache" / "kokoro"
 
+
+def load_dotenv() -> None:
+    """Load local .env file (gitignored) into os.environ without overwriting existing vars."""
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        return
+    for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and val and not os.environ.get(key):
+            os.environ[key] = val
+
+
+load_dotenv()
+
 SR = 44100
 
 # Curated ElevenLabs deep documentary male voice presets (name -> voice_id)

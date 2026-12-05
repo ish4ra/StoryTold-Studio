@@ -18,6 +18,7 @@ import { TimelineStatScene } from './components/scenes/TimelineStatScene';
 import { ChapterBeatScene } from './components/scenes/ChapterBeatScene';
 import { EvidenceCardScene } from './components/scenes/EvidenceCardScene';
 import { SplitRevealScene } from './components/scenes/SplitRevealScene';
+import { AnimatedStoryScene } from './components/scenes/AnimatedStoryScene';
 import { KineticCaptions } from './components/KineticCaptions';
 import { CinematicOverlay } from './components/CinematicOverlay';
 
@@ -80,6 +81,9 @@ const SceneWrapper: React.FC<{
       break;
     case 'split-reveal':
       content = <SplitRevealScene scene={scene} />;
+      break;
+    case 'animated-scene':
+      content = <AnimatedStoryScene scene={scene} />;
       break;
   }
 
