@@ -13,7 +13,8 @@
     "normalVolume": 0.36,
     "duckedVolume": 0.16
   },
-  "accentColor": "#38BDF8",
+  "themePreset": "vintage-archive",
+  "captionStyle": "cinema-subtitle",
   "scenes": [
     {
       "id": "hook-title",

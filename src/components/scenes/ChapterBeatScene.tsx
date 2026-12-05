@@ -1,13 +1,15 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ChapterBeatScene as ChapterBeatSceneData } from '../../types/episode';
-import { getAccentHex, getSafeLayout, STORYTOLD_THEME } from '../../theme';
+import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
 
 export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
-  const accent = getAccentHex(scene.accent);
+  const theme = useStoryTheme();
+  const accent = getAccentHex(scene.accent, theme);
+  const isVintage = theme.overlayStyle === 'vintage-film';
 
   const numEnter = spring({
     frame,
@@ -29,7 +31,7 @@ export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ sc
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 48%, ${accent}1F 0%, #09101D 46%, ${STORYTOLD_THEME.bg} 82%)`,
+        background: `radial-gradient(circle at 50% 48%, ${accent}22 0%, ${theme.bgRadial} 44%, ${theme.bg} 82%)`,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -41,15 +43,14 @@ export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ sc
         overflow: 'hidden',
       }}
     >
-      {/* Subtle watermark giant chapter numeral behind text */}
       <div
         style={{
           position: 'absolute',
-          fontFamily: STORYTOLD_THEME.fontMono,
+          fontFamily: theme.fontDisplay,
           fontSize: layout.isVertical ? 380 : 420,
           fontWeight: 900,
           color: accent,
-          opacity: 0.05,
+          opacity: 0.055,
           letterSpacing: '-0.05em',
           transform: `scale(${interpolate(frame, [0, 150], [0.96, 1.06])})`,
           userSelect: 'none',
@@ -58,17 +59,16 @@ export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ sc
         {scene.chapterNumber}
       </div>
 
-      {/* Eyebrow chapter tag */}
       <div
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: 12,
           padding: '8px 20px',
-          borderRadius: 999,
+          borderRadius: isVintage ? 4 : 999,
           background: `${accent}1A`,
-          border: `1px solid ${accent}55`,
-          fontFamily: STORYTOLD_THEME.fontMono,
+          border: `1px solid ${accent}66`,
+          fontFamily: theme.fontMono,
           fontSize: 22,
           fontWeight: 700,
           letterSpacing: '0.22em',
@@ -82,16 +82,15 @@ export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ sc
         CHAPTER {scene.chapterNumber}
       </div>
 
-      {/* Main Chapter Title */}
       <div
         style={{
-          fontFamily: STORYTOLD_THEME.fontDisplay,
+          fontFamily: theme.fontDisplay,
           fontSize: layout.isVertical ? 70 : 76,
           fontWeight: 900,
           lineHeight: 1.05,
-          letterSpacing: '-0.025em',
-          color: STORYTOLD_THEME.textPrimary,
-          textShadow: `0 12px 40px rgba(0,0,0,0.85)`,
+          letterSpacing: isVintage ? '0.02em' : '-0.025em',
+          color: theme.textPrimary,
+          textShadow: '0 12px 40px rgba(0,0,0,0.85)',
           opacity: titleEnter,
           transform: `translateY(${interpolate(titleEnter, [0, 1], [28, 0])}px)`,
           maxWidth: layout.isVertical ? '96%' : '76%',
@@ -100,7 +99,6 @@ export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ sc
         {scene.title}
       </div>
 
-      {/* Glowing rule */}
       <div
         style={{
           width: barWidth,
@@ -113,14 +111,13 @@ export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ sc
         }}
       />
 
-      {/* Dramatic tension statement */}
       <div
         style={{
-          fontFamily: STORYTOLD_THEME.fontDisplay,
+          fontFamily: theme.fontBody,
           fontSize: layout.isVertical ? 32 : 30,
           fontWeight: 500,
           lineHeight: 1.38,
-          color: STORYTOLD_THEME.textSecondary,
+          color: theme.textSecondary,
           maxWidth: layout.isVertical ? '90%' : '62%',
           opacity: interpolate(frame, [16, 36], [0, 1], {
             extrapolateLeft: 'clamp',

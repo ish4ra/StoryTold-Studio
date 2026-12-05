@@ -9,7 +9,7 @@ import {
 } from 'remotion';
 import { useAudioData, visualizeAudio } from '@remotion/media-utils';
 import { RadioTranscriptScene as RadioTranscriptSceneData } from '../../types/episode';
-import { getSafeLayout, STORYTOLD_THEME } from '../../theme';
+import { getSafeLayout, useStoryTheme } from '../../theme';
 
 const WAVE_BARS = 44;
 
@@ -19,6 +19,7 @@ const RealClipWaveform: React.FC<{
   isSignalLost: boolean;
 }> = ({ src, clipOffsetFrame, isSignalLost }) => {
   const { fps } = useVideoConfig();
+  const theme = useStoryTheme();
   const audioData = useAudioData(staticFile(src));
 
   const samples =
@@ -46,8 +47,8 @@ const RealClipWaveform: React.FC<{
               height: barHeight,
               borderRadius: 999,
               background: isSignalLost
-                ? 'rgba(239, 68, 68, 0.65)'
-                : 'linear-gradient(180deg, #F59E0B, #38BDF8)',
+                ? `${theme.accentAlert}AA`
+                : `linear-gradient(180deg, ${theme.accentSecondary}, ${theme.accentPrimary})`,
               opacity: isSignalLost ? 0.6 : 0.94,
             }}
           />
@@ -61,10 +62,12 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
   const currentSec = frame / fps;
 
   const isSignalLost =
     typeof scene.signalLostAtSec === 'number' && currentSec >= scene.signalLostAtSec;
+  const isVintage = theme.overlayStyle === 'vintage-film';
 
   const hasArchivalClip = Boolean(scene.audioClip?.src);
   const clipStartFrame = Math.round((scene.audioClip?.playAtSceneSec ?? 0) * fps);
@@ -73,7 +76,7 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 25%, #111827 0%, ${STORYTOLD_THEME.bg} 75%)`,
+        background: `radial-gradient(circle at 50% 25%, ${theme.bgRadial} 0%, ${theme.bg} 76%)`,
         paddingLeft: layout.padX,
         paddingRight: layout.padX,
         paddingTop: layout.isVertical ? 175 : 112,
@@ -84,13 +87,12 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
         gap: 28,
       }}
     >
-      {/* Radio Receiver Console Header */}
       <div
         style={{
           padding: '24px 28px',
-          borderRadius: 20,
-          background: 'rgba(13, 20, 36, 0.88)',
-          border: `1px solid ${isSignalLost ? 'rgba(239,68,68,0.55)' : 'rgba(56,189,248,0.32)'}`,
+          borderRadius: isVintage ? 10 : 20,
+          background: theme.bgCard,
+          border: `1px solid ${isSignalLost ? `${theme.accentAlert}88` : theme.borderGlow}`,
           boxShadow: '0 16px 48px rgba(0,0,0,0.5)',
         }}
       >
@@ -108,21 +110,21 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
                 width: 12,
                 height: 12,
                 borderRadius: '50%',
-                background: isSignalLost ? '#EF4444' : hasArchivalClip ? '#F59E0B' : '#22C55E',
-                boxShadow: isSignalLost
-                  ? '0 0 12px #EF4444'
+                background: isSignalLost
+                  ? theme.accentAlert
                   : hasArchivalClip
-                    ? '0 0 12px #F59E0B'
-                    : '0 0 12px #22C55E',
+                    ? theme.accentSecondary
+                    : theme.accentPrimary,
+                boxShadow: `0 0 12px ${isSignalLost ? theme.accentAlert : theme.accentPrimary}`,
               }}
             />
             <span
               style={{
-                fontFamily: STORYTOLD_THEME.fontMono,
+                fontFamily: theme.fontMono,
                 fontSize: 22,
                 fontWeight: 700,
                 letterSpacing: '0.12em',
-                color: STORYTOLD_THEME.textPrimary,
+                color: theme.textPrimary,
                 textTransform: 'uppercase',
               }}
             >
@@ -131,17 +133,16 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
           </div>
           <span
             style={{
-              fontFamily: STORYTOLD_THEME.fontMono,
+              fontFamily: theme.fontMono,
               fontSize: 22,
               fontWeight: 700,
-              color: isSignalLost ? '#FCA5A5' : STORYTOLD_THEME.accentCyan,
+              color: isSignalLost ? '#FCA5A5' : theme.accentPrimary,
             }}
           >
             {isSignalLost ? 'NO CARRIER' : scene.frequency}
           </span>
         </div>
 
-        {/* Live Real Audio Spectrum (if archival clip attached) OR Synthetic Carrier Wave */}
         <div
           style={{
             height: 86,
@@ -150,9 +151,9 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
             justifyContent: 'space-between',
             gap: 5,
             padding: '0 8px',
-            borderRadius: 12,
-            background: 'rgba(4, 8, 15, 0.85)',
-            border: '1px solid rgba(148,163,184,0.12)',
+            borderRadius: isVintage ? 6 : 12,
+            background: 'rgba(4, 6, 10, 0.85)',
+            border: `1px solid ${theme.borderSubtle}`,
           }}
         >
           {hasArchivalClip && scene.audioClip?.src ? (
@@ -181,8 +182,8 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
                     height: barHeight,
                     borderRadius: 999,
                     background: isSignalLost
-                      ? 'rgba(239, 68, 68, 0.65)'
-                      : 'linear-gradient(180deg, #38BDF8, #0284C7)',
+                      ? `${theme.accentAlert}AA`
+                      : `linear-gradient(180deg, ${theme.accentPrimary}, ${theme.accentSecondary})`,
                     opacity: isSignalLost ? 0.6 : 0.88,
                   }}
                 />
@@ -192,7 +193,6 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
         </div>
       </div>
 
-      {/* Documented Transcript Lines */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         {scene.lines.map((line, idx) => {
           const lineFrame = Math.floor(line.atSec * fps);
@@ -206,18 +206,18 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
 
           const roleColor =
             line.role === 'cockpit'
-              ? STORYTOLD_THEME.accentAmber
+              ? theme.accentSecondary
               : line.role === 'system'
-                ? STORYTOLD_THEME.accentCrimson
-                : STORYTOLD_THEME.accentCyan;
+                ? theme.accentAlert
+                : theme.accentPrimary;
 
           return (
             <div
               key={idx}
               style={{
                 padding: '22px 26px',
-                borderRadius: 16,
-                background: 'rgba(13, 20, 36, 0.82)',
+                borderRadius: isVintage ? 8 : 16,
+                background: theme.bgCard,
                 border: `1px solid ${roleColor}44`,
                 borderLeft: `5px solid ${roleColor}`,
                 opacity: appear,
@@ -234,7 +234,7 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
               >
                 <span
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontMono,
+                    fontFamily: theme.fontMono,
                     fontSize: 20,
                     fontWeight: 700,
                     letterSpacing: '0.1em',
@@ -246,9 +246,9 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
                 </span>
                 <span
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontMono,
+                    fontFamily: theme.fontMono,
                     fontSize: 19,
-                    color: STORYTOLD_THEME.textMuted,
+                    color: theme.textMuted,
                   }}
                 >
                   {line.timestamp}
@@ -256,11 +256,11 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
               </div>
               <div
                 style={{
-                  fontFamily: STORYTOLD_THEME.fontDisplay,
+                  fontFamily: theme.fontDisplay,
                   fontSize: layout.isVertical ? 32 : 30,
                   fontWeight: 600,
                   lineHeight: 1.32,
-                  color: STORYTOLD_THEME.textPrimary,
+                  color: theme.textPrimary,
                 }}
               >
                 “{line.text}”
@@ -269,16 +269,15 @@ export const RadioTranscriptScene: React.FC<{ scene: RadioTranscriptSceneData }>
           );
         })}
 
-        {/* Signal Lost Alert Pill */}
         {isSignalLost && scene.signalLostLabel ? (
           <div
             style={{
               marginTop: 6,
               padding: '16px 24px',
-              borderRadius: 14,
-              background: 'rgba(127, 29, 29, 0.42)',
-              border: '1px solid rgba(239, 68, 68, 0.72)',
-              fontFamily: STORYTOLD_THEME.fontMono,
+              borderRadius: isVintage ? 6 : 14,
+              background: `${theme.accentAlert}44`,
+              border: `1px solid ${theme.accentAlert}`,
+              fontFamily: theme.fontMono,
               fontSize: 22,
               fontWeight: 700,
               letterSpacing: '0.14em',

@@ -9,12 +9,14 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { EvidenceCardScene as EvidenceCardSceneData } from '../../types/episode';
-import { getSafeLayout, STORYTOLD_THEME } from '../../theme';
+import { getSafeLayout, useStoryTheme } from '../../theme';
 
 export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const isVintage = theme.overlayStyle === 'vintage-film';
 
   const imgScale = interpolate(frame, [0, Math.max(durationInFrames, 1)], [1.03, 1.12], {
     extrapolateLeft: 'clamp',
@@ -30,7 +32,7 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 25% 25%, #111C31 0%, ${STORYTOLD_THEME.bg} 78%)`,
+        background: `radial-gradient(circle at 25% 25%, ${theme.bgRadial} 0%, ${theme.bg} 78%)`,
         paddingLeft: layout.padX,
         paddingRight: layout.padX,
         paddingTop: layout.isVertical ? 156 : 108,
@@ -42,15 +44,14 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
         gap: layout.isVertical ? 28 : 44,
       }}
     >
-      {/* Dossier Framed Evidence Image */}
       <div
         style={{
           position: 'relative',
           width: layout.isVertical ? '100%' : '48%',
           height: layout.isVertical ? 540 : '100%',
-          borderRadius: 20,
+          borderRadius: isVintage ? 10 : 20,
           overflow: 'hidden',
-          border: `1px solid ${STORYTOLD_THEME.borderGlow}`,
+          border: `1px solid ${theme.borderGlow}`,
           boxShadow: '0 22px 54px rgba(0, 0, 0, 0.65)',
           opacity: frameEnter,
           transform: `translateY(${interpolate(frameEnter, [0, 1], [22, 0])}px)`,
@@ -64,15 +65,14 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
             height: '100%',
             objectFit: 'cover',
             transform: `scale(${imgScale})`,
-            filter: 'contrast(1.06)',
+            filter: theme.imageFilter,
           }}
         />
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background:
-              'linear-gradient(180deg, rgba(6,10,18,0.22) 0%, rgba(6,10,18,0) 45%, rgba(6,10,18,0.82) 100%)',
+            background: `linear-gradient(180deg, ${theme.bg}33 0%, rgba(0,0,0,0) 45%, ${theme.bg}D8 100%)`,
           }}
         />
         <div
@@ -81,14 +81,14 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
             top: 18,
             left: 18,
             padding: '8px 14px',
-            borderRadius: 8,
-            background: 'rgba(6, 10, 18, 0.82)',
-            border: '1px solid rgba(56, 189, 248, 0.45)',
-            fontFamily: STORYTOLD_THEME.fontMono,
+            borderRadius: isVintage ? 4 : 8,
+            background: theme.bgCard,
+            border: `1px solid ${theme.borderGlow}`,
+            fontFamily: theme.fontMono,
             fontSize: 18,
             fontWeight: 700,
             letterSpacing: '0.14em',
-            color: STORYTOLD_THEME.accentCyan,
+            color: theme.accentPrimary,
             textTransform: 'uppercase',
           }}
         >
@@ -101,9 +101,9 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
               bottom: 16,
               left: 18,
               right: 18,
-              fontFamily: STORYTOLD_THEME.fontMono,
+              fontFamily: theme.fontMono,
               fontSize: 17,
-              color: STORYTOLD_THEME.textSecondary,
+              color: theme.textSecondary,
               letterSpacing: '0.06em',
             }}
           >
@@ -112,7 +112,6 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
         ) : null}
       </div>
 
-      {/* Verified Facts Panel */}
       <div
         style={{
           flex: 1,
@@ -125,11 +124,11 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
         <div>
           <div
             style={{
-              fontFamily: STORYTOLD_THEME.fontMono,
+              fontFamily: theme.fontMono,
               fontSize: 19,
               fontWeight: 700,
               letterSpacing: '0.18em',
-              color: STORYTOLD_THEME.accentAmber,
+              color: theme.accentSecondary,
               textTransform: 'uppercase',
               marginBottom: 8,
             }}
@@ -138,11 +137,11 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
           </div>
           <div
             style={{
-              fontFamily: STORYTOLD_THEME.fontDisplay,
+              fontFamily: theme.fontDisplay,
               fontSize: layout.isVertical ? 46 : 44,
               fontWeight: 800,
               lineHeight: 1.08,
-              color: STORYTOLD_THEME.textPrimary,
+              color: theme.textPrimary,
             }}
           >
             {scene.headline}
@@ -156,16 +155,14 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
               fps,
               config: { damping: 18, stiffness: 140 },
             });
-            const accent = fact.highlight
-              ? STORYTOLD_THEME.accentCrimson
-              : STORYTOLD_THEME.accentCyan;
+            const accent = fact.highlight ? theme.accentAlert : theme.accentPrimary;
             return (
               <div
                 key={idx}
                 style={{
                   padding: '18px 22px',
-                  borderRadius: 14,
-                  background: fact.highlight ? 'rgba(127, 29, 29, 0.25)' : STORYTOLD_THEME.bgCard,
+                  borderRadius: isVintage ? 8 : 14,
+                  background: fact.highlight ? `${theme.accentAlert}28` : theme.bgCard,
                   border: `1px solid ${accent}44`,
                   borderLeft: `4px solid ${accent}`,
                   opacity: enter,
@@ -174,7 +171,7 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
               >
                 <div
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontMono,
+                    fontFamily: theme.fontMono,
                     fontSize: 17,
                     fontWeight: 700,
                     letterSpacing: '0.12em',
@@ -187,11 +184,11 @@ export const EvidenceCardScene: React.FC<{ scene: EvidenceCardSceneData }> = ({ 
                 </div>
                 <div
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontDisplay,
+                    fontFamily: theme.fontBody,
                     fontSize: layout.isVertical ? 26 : 24,
                     fontWeight: 600,
                     lineHeight: 1.3,
-                    color: STORYTOLD_THEME.textPrimary,
+                    color: theme.textPrimary,
                   }}
                 >
                   {fact.value}

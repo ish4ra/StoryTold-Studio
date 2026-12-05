@@ -1,12 +1,14 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TimelineStatScene as TimelineStatSceneData } from '../../types/episode';
-import { getAccentHex, getSafeLayout, STORYTOLD_THEME } from '../../theme';
+import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
 
 export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const isVintage = theme.overlayStyle === 'vintage-film';
 
   const countProgress = interpolate(frame, [8, Math.min(durationInFrames - 20, 70)], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -16,7 +18,7 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 35%, #111C31 0%, ${STORYTOLD_THEME.bg} 74%)`,
+        background: `radial-gradient(circle at 50% 35%, ${theme.bgRadial} 0%, ${theme.bg} 74%)`,
         paddingLeft: layout.padX,
         paddingRight: layout.padX,
         paddingTop: layout.isVertical ? 170 : 112,
@@ -30,10 +32,10 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
       <div>
         <div
           style={{
-            fontFamily: STORYTOLD_THEME.fontDisplay,
+            fontFamily: theme.fontDisplay,
             fontSize: layout.isVertical ? 54 : 52,
             fontWeight: 800,
-            color: STORYTOLD_THEME.textPrimary,
+            color: theme.textPrimary,
             lineHeight: 1.08,
           }}
         >
@@ -42,9 +44,9 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
         {scene.subtitle ? (
           <div
             style={{
-              fontFamily: STORYTOLD_THEME.fontDisplay,
+              fontFamily: theme.fontBody,
               fontSize: 25,
-              color: STORYTOLD_THEME.textMuted,
+              color: theme.textMuted,
               marginTop: 10,
             }}
           >
@@ -53,7 +55,6 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
         ) : null}
       </div>
 
-      {/* Animated Counter Cards */}
       <div
         style={{
           display: 'grid',
@@ -62,25 +63,25 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
         }}
       >
         {scene.metrics.map((metric, idx) => {
-          const hex = getAccentHex(metric.accent);
+          const hex = getAccentHex(metric.accent, theme);
           const val = Math.round(metric.value * countProgress);
           return (
             <div
               key={idx}
               style={{
                 padding: '24px 28px',
-                borderRadius: 18,
-                background: STORYTOLD_THEME.bgCard,
+                borderRadius: isVintage ? 8 : 18,
+                background: theme.bgCard,
                 border: `1px solid ${hex}44`,
                 borderTop: `4px solid ${hex}`,
               }}
             >
               <div
                 style={{
-                  fontFamily: STORYTOLD_THEME.fontMono,
+                  fontFamily: theme.fontMono,
                   fontSize: layout.isVertical ? 58 : 52,
                   fontWeight: 800,
-                  color: STORYTOLD_THEME.textPrimary,
+                  color: theme.textPrimary,
                 }}
               >
                 {metric.prefix || ''}
@@ -89,12 +90,12 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
               </div>
               <div
                 style={{
-                  fontFamily: STORYTOLD_THEME.fontDisplay,
+                  fontFamily: theme.fontBody,
                   fontSize: 22,
                   fontWeight: 600,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: STORYTOLD_THEME.textMuted,
+                  color: theme.textMuted,
                   marginTop: 8,
                 }}
               >
@@ -105,7 +106,6 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
         })}
       </div>
 
-      {/* Optional Chronological Milestones */}
       {scene.milestones && scene.milestones.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {scene.milestones.map((m, idx) => {
@@ -122,19 +122,19 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
                   alignItems: 'center',
                   gap: 18,
                   padding: '16px 22px',
-                  borderRadius: 14,
-                  background: m.highlight ? 'rgba(239,68,68,0.16)' : 'rgba(13,20,36,0.68)',
-                  border: `1px solid ${m.highlight ? 'rgba(239,68,68,0.55)' : STORYTOLD_THEME.borderSubtle}`,
+                  borderRadius: isVintage ? 6 : 14,
+                  background: m.highlight ? `${theme.accentAlert}28` : theme.bgCard,
+                  border: `1px solid ${m.highlight ? `${theme.accentAlert}88` : theme.borderSubtle}`,
                   opacity: enter,
                   transform: `translateX(${interpolate(enter, [0, 1], [-24, 0])}px)`,
                 }}
               >
                 <span
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontMono,
+                    fontFamily: theme.fontMono,
                     fontSize: 21,
                     fontWeight: 700,
-                    color: m.highlight ? '#FCA5A5' : STORYTOLD_THEME.accentCyan,
+                    color: m.highlight ? '#FCA5A5' : theme.accentPrimary,
                     minWidth: 140,
                   }}
                 >
@@ -142,10 +142,10 @@ export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ 
                 </span>
                 <span
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontDisplay,
+                    fontFamily: theme.fontBody,
                     fontSize: 25,
                     fontWeight: 600,
-                    color: STORYTOLD_THEME.textPrimary,
+                    color: theme.textPrimary,
                   }}
                 >
                   {m.label}

@@ -1,5 +1,15 @@
 export type AspectMode = 'vertical' | 'landscape';
 
+export type ThemePresetId =
+  | 'modern-radar'
+  | 'vintage-archive'
+  | 'abyssal-ocean'
+  | 'misty-mountain'
+  | 'valor-memorial'
+  | 'noir-coldcase';
+
+export type CaptionStyle = 'glass-pill' | 'cinema-subtitle' | 'bold-impact' | 'archival-bar';
+
 export type VoiceProvider = 'elevenlabs' | 'gemini' | 'kokoro' | 'edge-tts' | 'external';
 
 export type MusicStyle = 'snowfall' | 'drone' | 'custom';
@@ -200,6 +210,10 @@ export interface EpisodeConfig {
   musicStartSec?: number;
   musicVolume?: number;
   musicDucking?: MusicDuckingConfig;
+  /** Visual theme preset tailored to the story genre */
+  themePreset?: ThemePresetId;
+  /** Caption visual style override */
+  captionStyle?: CaptionStyle;
   accentColor?: string;
   totalDurationSec?: number;
   words?: WordTimestamp[];

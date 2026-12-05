@@ -9,11 +9,11 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { IllustratedScene as IllustratedSceneData } from '../../types/episode';
-import { getAccentHex, getSafeLayout, STORYTOLD_THEME } from '../../theme';
+import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
 
 const PARTICLES = Array.from({ length: 24 }, (_, idx) => ({
-  x: ((idx * 43 + 17) % 100),
-  y: ((idx * 67 + 29) % 100),
+  x: (idx * 43 + 17) % 100,
+  y: (idx * 67 + 29) % 100,
   size: 2 + (idx % 4),
   speed: 0.15 + (idx % 5) * 0.08,
   alpha: 0.18 + (idx % 4) * 0.1,
@@ -23,13 +23,13 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
 
   const progress = interpolate(frame, [0, Math.max(durationInFrames, 1)], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  // 2.5D Ken Burns camera motion
   let scale = 1.06;
   let tx = 0;
   let ty = 0;
@@ -65,33 +65,25 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
   });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: STORYTOLD_THEME.bg, overflow: 'hidden' }}>
-      {/* Animated 2.5D Artwork / Archival Photo */}
-      <AbsoluteFill
-        style={{
-          transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
-        }}
-      >
+    <AbsoluteFill style={{ backgroundColor: theme.bg, overflow: 'hidden' }}>
+      <AbsoluteFill style={{ transform: `translate(${tx}px, ${ty}px) scale(${scale})` }}>
         <Img
           src={staticFile(scene.imageSrc)}
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'contrast(1.06) saturate(0.92)',
+            filter: theme.imageFilter,
           }}
         />
       </AbsoluteFill>
 
-      {/* Atmospheric gradient scrims for readability */}
       <AbsoluteFill
         style={{
-          background:
-            'linear-gradient(180deg, rgba(6,10,18,0.62) 0%, rgba(6,10,18,0.12) 34%, rgba(6,10,18,0.22) 60%, rgba(6,10,18,0.86) 100%)',
+          background: `linear-gradient(180deg, ${theme.bg}B0 0%, rgba(0,0,0,0.10) 34%, rgba(0,0,0,0.22) 60%, ${theme.bg}E6 100%)`,
         }}
       />
 
-      {/* Subtle drifting atmospheric light particles */}
       <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
         {PARTICLES.map((p, i) => {
           const px = ((p.x + frame * p.speed * 0.14) % 104) - 2;
@@ -102,14 +94,13 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
               cx={(px / 100) * width}
               cy={(py / 100) * height}
               r={p.size}
-              fill="#CBD5E1"
+              fill={theme.textSecondary}
               opacity={p.alpha}
             />
           );
         })}
       </svg>
 
-      {/* Optional Headline / Sublabel Card */}
       {scene.headline ? (
         <div
           style={{
@@ -124,12 +115,12 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
           {scene.sublabel ? (
             <div
               style={{
-                fontFamily: STORYTOLD_THEME.fontMono,
+                fontFamily: theme.fontMono,
                 fontSize: layout.isVertical ? 22 : 20,
                 fontWeight: 600,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
-                color: STORYTOLD_THEME.accentCyan,
+                color: theme.accentPrimary,
                 marginBottom: 10,
               }}
             >
@@ -138,12 +129,12 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
           ) : null}
           <div
             style={{
-              fontFamily: STORYTOLD_THEME.fontDisplay,
+              fontFamily: theme.fontDisplay,
               fontSize: layout.isVertical ? 54 : 52,
               fontWeight: 800,
               lineHeight: 1.08,
-              color: STORYTOLD_THEME.textPrimary,
-              textShadow: '0 8px 28px rgba(0,0,0,0.8)',
+              color: theme.textPrimary,
+              textShadow: '0 8px 28px rgba(0,0,0,0.85)',
               maxWidth: layout.isVertical ? '100%' : '62%',
             }}
           >
@@ -152,7 +143,6 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
         </div>
       ) : null}
 
-      {/* Optional Animated Documentary Stat Cards */}
       {scene.stats && scene.stats.length > 0 ? (
         <div
           style={{
@@ -169,7 +159,7 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
         >
           {scene.stats.map((st, idx) => {
             const currentVal = Math.round(st.value * statProgress);
-            const hex = getAccentHex(st.accent);
+            const hex = getAccentHex(st.accent, theme);
             return (
               <div
                 key={idx}
@@ -177,7 +167,7 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
                   flex: 1,
                   padding: '20px 24px',
                   borderRadius: 14,
-                  background: 'rgba(6, 10, 18, 0.78)',
+                  background: theme.bgCard,
                   border: `1px solid ${hex}44`,
                   borderLeft: `4px solid ${hex}`,
                   backdropFilter: 'blur(10px)',
@@ -185,10 +175,10 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
               >
                 <div
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontMono,
+                    fontFamily: theme.fontMono,
                     fontSize: layout.isVertical ? 46 : 42,
                     fontWeight: 800,
-                    color: STORYTOLD_THEME.textPrimary,
+                    color: theme.textPrimary,
                     letterSpacing: '-0.02em',
                   }}
                 >
@@ -198,12 +188,12 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
                 </div>
                 <div
                   style={{
-                    fontFamily: STORYTOLD_THEME.fontDisplay,
+                    fontFamily: theme.fontBody,
                     fontSize: 20,
                     fontWeight: 600,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: STORYTOLD_THEME.textMuted,
+                    color: theme.textMuted,
                     marginTop: 4,
                   }}
                 >
@@ -215,7 +205,6 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
         </div>
       ) : null}
 
-      {/* Optional Outro Tagline */}
       {scene.outroTagline ? (
         <div
           style={{
@@ -237,13 +226,13 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
               display: 'inline-block',
               padding: '10px 22px',
               borderRadius: 999,
-              background: 'rgba(56, 189, 248, 0.16)',
-              border: '1px solid rgba(56, 189, 248, 0.45)',
-              fontFamily: STORYTOLD_THEME.fontMono,
+              background: `${theme.accentPrimary}22`,
+              border: `1px solid ${theme.accentPrimary}77`,
+              fontFamily: theme.fontMono,
               fontSize: 20,
               fontWeight: 700,
               letterSpacing: '0.16em',
-              color: STORYTOLD_THEME.accentCyan,
+              color: theme.accentPrimary,
               textTransform: 'uppercase',
             }}
           >

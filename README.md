@@ -33,8 +33,13 @@ Instead of rebuilding timelines from scratch for every episode, every visual tem
 | ![Radio Console](docs/previews/landscape-radio.png) | ![Radar Telemetry](docs/previews/landscape-radar.png) |
 
 <p align="center">
-  <img src="docs/previews/vertical-radar.png" alt="9:16 Vertical TikTok/Reels Radar Scene" width="320" />
+  <img src="docs/previews/vertical-radar.png" alt="9:16 Modern Radar Theme" width="240" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/previews/vintage-chart.png" alt="9:16 Vintage Archive Chart Theme" width="240" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/previews/vintage-evidence.png" alt="9:16 Vintage Archive Evidence Dossier" width="240" />
 </p>
+<p align="center"><em>Same reusable engine — automatically switching between <code>modern-radar</code> (left) and <code>vintage-archive</code> (center &amp; right) via JSON theme presets.</em></p>
 
 ---
 
@@ -68,6 +73,23 @@ Every scene adapts automatically between **9:16 Vertical** and **16:9 Landscape*
 | `evidence-card` | Investigative dossier breakdown | Framed glass evidence photo, case code badge, staggered verified fact cards, source citation |
 | `split-reveal` | Contrasts & turning points | Responsive dual-panel comparison (stacked in 9:16, side-by-side in 16:9) |
 | `timeline-stat` | Scale, impact & chronology | Animated number counters + chronological milestone cards |
+
+---
+
+## Built-In Story Theme Presets & Caption Styles
+
+Every story has its own atmosphere — instead of forcing one look onto every episode, set `"themePreset"` and `"captionStyle"` in your episode JSON to transform colors, typography, film grain, radar/compass geometry, and captions automatically:
+
+| Theme Preset | Best For | Palette & Typography |
+| :--- | :--- | :--- |
+| `modern-radar` | Modern aviation, cyber, tech mysteries (e.g. MH370) | Obsidian `#060A12` + Radar Cyan `#38BDF8`, geometric sans, digital scanlines |
+| `vintage-archive` | 1940s/historical mysteries, naval & classic aviation (e.g. Flight 19) | Warm Charcoal `#0D0A07` + Antique Brass `#D9A441`, editorial serif, compass rose & 16mm grain |
+| `abyssal-ocean` | Deep-sea survival, submarines, underwater caves | Mariana Black-Teal `#030B0F` + Sonar Teal `#14B8A6`, deep ocean vignette |
+| `misty-mountain` | Mountain crashes, forest/alpine survival | Foggy Pine Slate `#080D0B` + Mist Mint `#34D399` & Flare Orange `#F97316` |
+| `valor-memorial` | War heroes, historical courage & memorials | Smoke Obsidian `#0B0809` + Honor Gold `#EAB308` & Crimson `#DC2626`, editorial serif |
+| `noir-coldcase` | True crime, unsolved cold cases | Pitch Noir `#08080A` + Cold Silver `#E2E8F0` & Case Red `#EF4444`, high-contrast grain |
+
+**Caption Styles (`captionStyle`):** `glass-pill` • `cinema-subtitle` *(Netflix-style clean text, no box)* • `bold-impact` *(viral uppercase kinetic)* • `archival-bar` *(monospace dossier strip)*
 
 ---
 

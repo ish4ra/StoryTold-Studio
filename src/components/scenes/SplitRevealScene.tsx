@@ -1,15 +1,17 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SplitRevealScene as SplitRevealSceneData } from '../../types/episode';
-import { getAccentHex, getSafeLayout, STORYTOLD_THEME } from '../../theme';
+import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
 
 export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const isVintage = theme.overlayStyle === 'vintage-film';
 
-  const leftHex = getAccentHex(scene.leftAccent || 'cyan');
-  const rightHex = getAccentHex(scene.rightAccent || 'crimson');
+  const leftHex = getAccentHex(scene.leftAccent || 'primary', theme);
+  const rightHex = getAccentHex(scene.rightAccent || 'alert', theme);
 
   const leftEnter = spring({
     frame: Math.max(0, frame - 4),
@@ -34,8 +36,8 @@ export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ sc
       style={{
         flex: 1,
         padding: layout.isVertical ? '28px 28px' : '32px 32px',
-        borderRadius: 20,
-        background: STORYTOLD_THEME.bgCard,
+        borderRadius: isVintage ? 10 : 20,
+        background: theme.bgCard,
         border: `1px solid ${hex}4D`,
         borderTop: `4px solid ${hex}`,
         boxShadow: `0 18px 46px rgba(0,0,0,0.5), inset 0 0 28px ${hex}12`,
@@ -48,7 +50,7 @@ export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ sc
     >
       <div
         style={{
-          fontFamily: STORYTOLD_THEME.fontMono,
+          fontFamily: theme.fontMono,
           fontSize: 18,
           fontWeight: 700,
           letterSpacing: '0.16em',
@@ -60,10 +62,10 @@ export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ sc
       </div>
       <div
         style={{
-          fontFamily: STORYTOLD_THEME.fontDisplay,
+          fontFamily: theme.fontDisplay,
           fontSize: layout.isVertical ? 36 : 34,
           fontWeight: 800,
-          color: STORYTOLD_THEME.textPrimary,
+          color: theme.textPrimary,
           lineHeight: 1.12,
         }}
       >
@@ -77,11 +79,11 @@ export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ sc
               display: 'flex',
               alignItems: 'flex-start',
               gap: 12,
-              fontFamily: STORYTOLD_THEME.fontDisplay,
+              fontFamily: theme.fontBody,
               fontSize: layout.isVertical ? 25 : 23,
               fontWeight: 500,
               lineHeight: 1.35,
-              color: STORYTOLD_THEME.textSecondary,
+              color: theme.textSecondary,
             }}
           >
             <span style={{ color: hex, fontWeight: 900, lineHeight: 1.3 }}>▸</span>
@@ -95,7 +97,7 @@ export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ sc
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 45%, #111C31 0%, ${STORYTOLD_THEME.bg} 78%)`,
+        background: `radial-gradient(circle at 50% 45%, ${theme.bgRadial} 0%, ${theme.bg} 78%)`,
         paddingLeft: layout.padX,
         paddingRight: layout.padX,
         paddingTop: layout.isVertical ? 160 : 108,
@@ -108,11 +110,11 @@ export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ sc
     >
       <div
         style={{
-          fontFamily: STORYTOLD_THEME.fontDisplay,
+          fontFamily: theme.fontDisplay,
           fontSize: layout.isVertical ? 50 : 48,
           fontWeight: 900,
           textAlign: 'center',
-          color: STORYTOLD_THEME.textPrimary,
+          color: theme.textPrimary,
           lineHeight: 1.08,
         }}
       >

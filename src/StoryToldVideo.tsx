@@ -9,7 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { EpisodeConfig, EpisodeScene } from './types/episode';
-import { STORYTOLD_THEME } from './theme';
+import { StoryThemeProvider, useStoryTheme } from './theme';
 import { TitleCardScene } from './components/scenes/TitleCardScene';
 import { IllustratedScene } from './components/scenes/IllustratedScene';
 import { RadarMapScene } from './components/scenes/RadarMapScene';
@@ -100,7 +100,6 @@ function computeMusicVolumeAtFrame(
     ? episode.musicDucking.duckedVolume
     : baseVol;
 
-  // Smooth fade-in (1.0s) and fade-out (2.2s)
   const edgeFade =
     interpolate(f, [0, fps], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(f, [Math.max(0, totalFrames - fps * 2.2), totalFrames], [1, 0], {
@@ -112,7 +111,6 @@ function computeMusicVolumeAtFrame(
     return baseVol * edgeFade;
   }
 
-  // Smoothly duck during active speech / archival dialogue, swell gently during silent beats
   const ramp = 0.35;
   let duckFactor = 0;
   for (const [start, end] of episode.speechIntervals) {
@@ -133,11 +131,11 @@ function computeMusicVolumeAtFrame(
   return vol * edgeFade;
 }
 
-export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }) => {
+const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const theme = useStoryTheme();
   const currentSec = frame / fps;
-  const accentHex = episode.accentColor || STORYTOLD_THEME.accentCyan;
 
   const activeScene =
     episode.scenes.find(
@@ -149,13 +147,11 @@ export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }
   const musicStartFrame = Math.round((episode.musicStartSec ?? 0) * fps);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: STORYTOLD_THEME.bg }}>
-      {/* Narration Track */}
+    <AbsoluteFill style={{ backgroundColor: theme.bg }}>
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />
       ) : null}
 
-      {/* Background Music / Snowfall Ambient Track with Smart Auto-Ducking */}
       {episode.musicSrc ? (
         <Audio
           src={staticFile(episode.musicSrc)}
@@ -164,7 +160,6 @@ export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }
         />
       ) : null}
 
-      {/* Per-Scene Authentic Archival Audio Clips (ATC, Emergency Calls, Broadcasts) */}
       {episode.scenes.map((scene) => {
         if (!scene.audioClip?.src) return null;
         const clipStartFrame = Math.round(
@@ -192,7 +187,6 @@ export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }
         );
       })}
 
-      {/* Visual Scene Timeline */}
       {episode.scenes.map((scene, idx) => {
         const startFrame = Math.round((scene.startSec ?? 0) * fps);
         const endFrame = Math.round(
@@ -216,17 +210,23 @@ export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }
         );
       })}
 
-      {/* Persistent Documentary HUD & Vignette */}
-      <CinematicOverlay
-        channelName={episode.channelName}
-        badge={activeScene?.badge}
-        accentHex={accentHex}
-      />
+      <CinematicOverlay channelName={episode.channelName} badge={activeScene?.badge} />
 
-      {/* Auto-Synced Word-by-Word Kinetic Captions */}
       {episode.words && episode.words.length > 0 ? (
-        <KineticCaptions words={episode.words} accentHex={accentHex} />
+        <KineticCaptions words={episode.words} />
       ) : null}
     </AbsoluteFill>
+  );
+};
+
+export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }) => {
+  return (
+    <StoryThemeProvider
+      preset={episode.themePreset || 'modern-radar'}
+      accentOverride={episode.accentColor}
+      captionStyleOverride={episode.captionStyle}
+    >
+      <StoryToldVideoInner episode={episode} />
+    </StoryThemeProvider>
   );
 };

@@ -1,56 +1,67 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { getSafeLayout, STORYTOLD_THEME } from '../theme';
+import { getSafeLayout, useStoryTheme } from '../theme';
 
 interface CinematicOverlayProps {
   channelName: string;
   badge?: string;
-  accentHex: string;
 }
 
-export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
-  channelName,
-  badge,
-  accentHex,
-}) => {
+export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({ channelName, badge }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const accentHex = theme.accentPrimary;
 
   const progress = interpolate(frame, [0, Math.max(durationInFrames - 1, 1)], [0, 100], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  // Subtle shifting film grain seed via CSS transform
   const grainOffsetX = ((frame * 37) % 120) - 60;
   const grainOffsetY = ((frame * 53) % 120) - 60;
+  const isVintage = theme.overlayStyle === 'vintage-film';
 
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      {/* Deep edge vignette */}
+      {/* Theme-matched atmospheric vignette */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          background:
-            'radial-gradient(ellipse at center, rgba(6,10,18,0) 48%, rgba(3,6,12,0.72) 100%)',
+          background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 44%, ${theme.vignetteTint} 100%)`,
         }}
       />
 
-      {/* Subtle animated scanline / grain texture */}
+      {/* Warm subtle vintage film border frame for archival/memorial themes */}
+      {isVintage ? (
+        <div
+          style={{
+            position: 'absolute',
+            inset: layout.isVertical ? 24 : 20,
+            border: `1px solid ${theme.borderSubtle}`,
+            borderRadius: 6,
+            opacity: 0.45,
+          }}
+        />
+      ) : null}
+
+      {/* Animated grain / scanline texture */}
       <div
         style={{
           position: 'absolute',
           inset: -80,
-          opacity: 0.045,
+          opacity: isVintage ? 0.075 : 0.045,
           transform: `translate(${grainOffsetX}px, ${grainOffsetY}px)`,
-          backgroundImage:
-            'repeating-linear-gradient(0deg, rgba(255,255,255,0.4) 0px, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0px, transparent 1px, transparent 4px)',
+          backgroundImage: isVintage
+            ? 'radial-gradient(rgba(250,240,220,0.45) 1px, transparent 1px), repeating-linear-gradient(90deg, rgba(217,164,65,0.18) 0px, transparent 2px, transparent 19px)'
+            : 'repeating-linear-gradient(0deg, rgba(255,255,255,0.4) 0px, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0px, transparent 1px, transparent 4px)',
+          backgroundSize: isVintage ? '18px 18px, 24px 24px' : undefined,
         }}
       />
 
-      {/* Top HUD Bar: Channel watermark + Scene timestamp badge */}
+      {/* Top HUD Bar */}
       <div
         style={{
           position: 'absolute',
@@ -63,16 +74,15 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
           gap: 16,
         }}
       >
-        {/* StoryTold Pill */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 10,
             padding: '8px 16px',
-            borderRadius: 999,
-            background: 'rgba(6, 10, 18, 0.65)',
-            border: `1px solid ${STORYTOLD_THEME.borderSubtle}`,
+            borderRadius: isVintage ? 6 : 999,
+            background: theme.bgCard,
+            border: `1px solid ${theme.borderSubtle}`,
             backdropFilter: 'blur(8px)',
           }}
         >
@@ -80,38 +90,37 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
             style={{
               width: 8,
               height: 8,
-              borderRadius: '50%',
+              borderRadius: isVintage ? 2 : '50%',
               background: accentHex,
               boxShadow: `0 0 10px ${accentHex}`,
             }}
           />
           <span
             style={{
-              fontFamily: STORYTOLD_THEME.fontDisplay,
+              fontFamily: theme.fontDisplay,
               fontSize: layout.badgeSize,
               fontWeight: 700,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: STORYTOLD_THEME.textPrimary,
+              color: theme.textPrimary,
             }}
           >
             {channelName}
           </span>
         </div>
 
-        {/* Scene Location / Time Badge */}
         {badge ? (
           <div
             style={{
               padding: '8px 16px',
-              borderRadius: 8,
-              background: 'rgba(6, 10, 18, 0.68)',
-              border: `1px solid ${STORYTOLD_THEME.borderSubtle}`,
-              fontFamily: STORYTOLD_THEME.fontMono,
+              borderRadius: isVintage ? 4 : 8,
+              background: theme.bgCard,
+              border: `1px solid ${theme.borderSubtle}`,
+              fontFamily: theme.fontMono,
               fontSize: layout.badgeSize - 2,
               fontWeight: 600,
               letterSpacing: '0.08em',
-              color: STORYTOLD_THEME.textSecondary,
+              color: theme.textSecondary,
               textTransform: 'uppercase',
             }}
           >
@@ -135,7 +144,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
           style={{
             width: `${progress}%`,
             height: '100%',
-            background: `linear-gradient(90deg, ${accentHex}, #F8FAFC)`,
+            background: `linear-gradient(90deg, ${accentHex}, ${theme.textPrimary})`,
             boxShadow: `0 0 14px ${accentHex}`,
           }}
         />
