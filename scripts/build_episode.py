@@ -52,7 +52,7 @@ ELEVENLABS_VOICES: Dict[str, str] = {
 }
 
 KOKORO_MODEL_URL = (
-    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx"
 )
 KOKORO_VOICES_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
@@ -186,8 +186,8 @@ def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) ->
         from faster_whisper import WhisperModel
 
         if _WHISPER_MODEL is None:
-            print("[StoryTold] Loading local faster-whisper (base.en) for word-level caption sync...")
-            _WHISPER_MODEL = WhisperModel("base.en", device="cpu", compute_type="int8")
+            print("[StoryTold] Loading local faster-whisper (tiny.en) for word-level caption sync...")
+            _WHISPER_MODEL = WhisperModel("tiny.en", device="cpu", compute_type="int8")
 
         segments, _ = _WHISPER_MODEL.transcribe(
             str(wav_path),
@@ -367,13 +367,15 @@ _KOKORO_INSTANCE = None
 
 def ensure_kokoro_models() -> Tuple[Path, Path]:
     MODEL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    model_path = MODEL_CACHE_DIR / "kokoro-v1.0.onnx"
+    model_path = MODEL_CACHE_DIR / "kokoro-v1.0.int8.onnx"
     voices_path = MODEL_CACHE_DIR / "voices-v1.0.bin"
 
     for url, dest in [(KOKORO_MODEL_URL, model_path), (KOKORO_VOICES_URL, voices_path)]:
         if not dest.exists() or dest.stat().st_size < 100_000:
-            print(f"[StoryTold] Downloading Kokoro neural voice model -> {dest.name} ...")
-            urllib.request.urlretrieve(url, str(dest))
+            print(f"[StoryTold] Downloading Kokoro neural voice model -> {dest.name} ...", flush=True)
+            tmp_dest = dest.with_suffix(dest.suffix + ".part")
+            urllib.request.urlretrieve(url, str(tmp_dest))
+            tmp_dest.replace(dest)
     return model_path, voices_path
 
 
