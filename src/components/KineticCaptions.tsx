@@ -89,7 +89,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'baseline',
-          gap: '8px 14px',
+          gap: '10px 18px',
           padding: '10px 20px',
           maxWidth: layout.isVertical ? '94%' : '76%',
         }
@@ -149,7 +149,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
         {activePhrase.words.map((w, i) => {
           const isActive = currentSec >= w.startSec - 0.03 && currentSec <= w.endSec + 0.08;
           const isSpoken = currentSec > w.endSec + 0.08;
-          const wordScale = isActive ? (styleMode === 'bold-impact' ? 1.12 : 1.06) : 1.0;
+          const wordScale = isActive ? (styleMode === 'bold-impact' ? 1.1 : 1.04) : 1.0;
 
           return (
             <span

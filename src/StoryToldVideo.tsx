@@ -26,11 +26,11 @@ const TRANSITION_FRAMES = 12;
 
 const SceneWrapper: React.FC<{
   scene: EpisodeScene;
+  sceneFrames: number;
   isFirst: boolean;
   isLast: boolean;
-}> = ({ scene, isFirst, isLast }) => {
+}> = ({ scene, sceneFrames, isFirst, isLast }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
 
   const fadeIn = isFirst
     ? 1
@@ -40,13 +40,13 @@ const SceneWrapper: React.FC<{
       });
 
   const fadeOut = isLast
-    ? interpolate(frame, [Math.max(0, durationInFrames - 24), durationInFrames], [1, 0], {
+    ? interpolate(frame, [Math.max(0, sceneFrames - 24), sceneFrames], [1, 0], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       })
     : interpolate(
         frame,
-        [Math.max(0, durationInFrames - TRANSITION_FRAMES), durationInFrames],
+        [Math.max(0, sceneFrames - TRANSITION_FRAMES), sceneFrames],
         [1, 0],
         {
           extrapolateLeft: 'clamp',
@@ -83,7 +83,7 @@ const SceneWrapper: React.FC<{
       content = <SplitRevealScene scene={scene} />;
       break;
     case 'animated-scene':
-      content = <AnimatedStoryScene scene={scene} />;
+      content = <AnimatedStoryScene scene={scene} sceneFrames={sceneFrames} />;
       break;
   }
 
@@ -207,6 +207,7 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
           >
             <SceneWrapper
               scene={scene}
+              sceneFrames={sceneDurFrames}
               isFirst={idx === 0}
               isLast={idx === episode.scenes.length - 1}
             />

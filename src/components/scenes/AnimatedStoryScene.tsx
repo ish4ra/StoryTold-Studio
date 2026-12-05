@@ -15,7 +15,11 @@ import {
 } from '../animations/apollo13/ApolloActTwo';
 import { useStoryTheme } from '../../theme';
 
-const ANIMATION_REGISTRY: Record<string, React.FC> = {
+export interface AnimatedSceneProps {
+  sceneFrames: number;
+}
+
+const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'apollo13-liftoff': ApolloLiftoffAnim,
   'apollo13-cruise': ApolloCruiseAnim,
   'apollo13-explosion': ApolloExplosionAnim,
@@ -26,7 +30,10 @@ const ANIMATION_REGISTRY: Record<string, React.FC> = {
   'apollo13-splashdown': ApolloSplashdownAnim,
 };
 
-export const AnimatedStoryScene: React.FC<{ scene: AnimatedStorySceneData }> = ({ scene }) => {
+export const AnimatedStoryScene: React.FC<{
+  scene: AnimatedStorySceneData;
+  sceneFrames: number;
+}> = ({ scene, sceneFrames }) => {
   const theme = useStoryTheme();
   const AnimComponent = ANIMATION_REGISTRY[scene.animationId];
 
@@ -46,5 +53,5 @@ export const AnimatedStoryScene: React.FC<{ scene: AnimatedStorySceneData }> = (
     );
   }
 
-  return <AnimComponent />;
+  return <AnimComponent sceneFrames={sceneFrames} />;
 };

@@ -33,9 +33,10 @@ const FROST_FLAKES = Array.from({ length: 24 }, (_, i) => ({
 /**
  * Scene 1: Saturn V Liftoff & Ascent through Twilight into Space
  */
-export const ApolloLiftoffAnim: React.FC = () => {
+export const ApolloLiftoffAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -226,9 +227,10 @@ export const ApolloLiftoffAnim: React.FC = () => {
 /**
  * Scene 2: Deep Space Cruise — Earth Shrinking Behind, Moon Ahead, Docked Odyssey + Aquarius
  */
-export const ApolloCruiseAnim: React.FC = () => {
+export const ApolloCruiseAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -359,9 +361,10 @@ export const ApolloCruiseAnim: React.FC = () => {
 /**
  * Scene 3: X-Ray Cutaway — Oxygen Tank #2 Spark, Explosion, Hull Blowout & Venting Cloud
  */
-export const ApolloExplosionAnim: React.FC = () => {
+export const ApolloExplosionAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -582,9 +585,10 @@ export const ApolloExplosionAnim: React.FC = () => {
 /**
  * Scene 5: The Lifeboat — Odyssey Freezing Dark While 3 Astronauts Float Into Aquarius
  */
-export const ApolloLifeboatAnim: React.FC = () => {
+export const ApolloLifeboatAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -664,8 +668,8 @@ export const ApolloLifeboatAnim: React.FC = () => {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
-          const ax = interpolate(ap, [0, 0.45, 1], [270 - idx * 25, 475, a.targetX]);
-          const ay = interpolate(ap, [0, 0.45, 1], [485 + idx * 18, 500, a.targetY]) + Math.sin(frame * 0.14 + idx * 2) * 5;
+          const ax = interpolate(ap, [0, 0.45, 1], [295 - idx * 32, 475, a.targetX]);
+          const ay = interpolate(ap, [0, 0.45, 1], [435 + idx * 62, 500, a.targetY]) + Math.sin(frame * 0.14 + idx * 2) * 5;
           return (
             <g key={a.label} transform={`translate(${ax}, ${ay})`}>
               {/* Helmet */}

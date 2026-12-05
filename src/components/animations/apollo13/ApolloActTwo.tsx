@@ -19,9 +19,10 @@ const PLASMA_STREAKS = Array.from({ length: 32 }, (_, i) => ({
 /**
  * Scene 6: CO2 Crisis — Animated "Square Peg in a Round Hole" Mailbox Filter Assembly
  */
-export const ApolloCo2FilterAnim: React.FC = () => {
+export const ApolloCo2FilterAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -177,9 +178,10 @@ export const ApolloCo2FilterAnim: React.FC = () => {
 /**
  * Scene 7: Orbital Mechanics — Free-Return Slingshot Behind the Far Side of the Moon
  */
-export const ApolloMoonSlingshotAnim: React.FC = () => {
+export const ApolloMoonSlingshotAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -330,9 +332,10 @@ export const ApolloMoonSlingshotAnim: React.FC = () => {
 /**
  * Scene 8: Jettison & Fiery 2,760°C Reentry Blackout Countdown (03:00 -> 04:27)
  */
-export const ApolloReentryAnim: React.FC = () => {
+export const ApolloReentryAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -476,9 +479,10 @@ export const ApolloReentryAnim: React.FC = () => {
 /**
  * Scene 9: Three Orange Parachutes Blooming & Splashdown in the Pacific Ocean
  */
-export const ApolloSplashdownAnim: React.FC = () => {
+export const ApolloSplashdownAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
   const frame = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = sceneFrames;
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
 
@@ -506,8 +510,15 @@ export const ApolloSplashdownAnim: React.FC = () => {
       }}
     >
       <svg viewBox="0 0 1000 1000" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-        {/* Soft dawn glow on horizon */}
-        <ellipse cx="500" cy="690" rx="520" ry="180" fill="#F97316" opacity="0.18" />
+        <defs>
+          <radialGradient id="dawnHorizon" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#F97316" stopOpacity="0.34" />
+            <stop offset="65%" stopColor="#EA580C" stopOpacity="0.10" />
+            <stop offset="100%" stopColor="#08203E" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* Soft smooth dawn glow on horizon */}
+        <ellipse cx="500" cy="690" rx="560" ry="200" fill="url(#dawnHorizon)" />
 
         {/* Three Main Orange-and-White Parachutes + Descending Capsule */}
         <g transform={`translate(${500 + sway}, ${descentY})`}>
