@@ -16,21 +16,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/@storytold-media" target="_blank">
-    <img src="https://img.shields.io/badge/YouTube-@storytold--media-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="StoryTold on YouTube" />
-  </a>
-  <a href="https://www.tiktok.com/@storytold.media" target="_blank">
-    <img src="https://img.shields.io/badge/TikTok-@storytold.media-010101?style=for-the-badge&logo=tiktok&logoColor=white" alt="StoryTold on TikTok" />
-  </a>
-  <a href="https://www.instagram.com/storytold.media/" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-@storytold.media-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="StoryTold on Instagram" />
-  </a>
-  <a href="https://www.facebook.com/storytold.meta/" target="_blank">
-    <img src="https://img.shields.io/badge/Facebook-StoryTold-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="StoryTold on Facebook" />
-  </a>
-  <a href="https://x.com/storytoldmedia" target="_blank">
-    <img src="https://img.shields.io/badge/X-@storytoldmedia-000000?style=for-the-badge&logo=x&logoColor=white" alt="StoryTold on X" />
-  </a>
+  <a href="https://www.youtube.com/@storytold-media" target="_blank"><img src="docs/badges/youtube.svg" alt="StoryTold on YouTube" height="50" /></a>&nbsp;&nbsp;<a href="https://www.tiktok.com/@storytold.media" target="_blank"><img src="docs/badges/tiktok.svg" alt="StoryTold on TikTok" height="50" /></a>&nbsp;&nbsp;<a href="https://www.instagram.com/storytold.media/" target="_blank"><img src="docs/badges/instagram.svg" alt="StoryTold on Instagram" height="50" /></a>
+  <br />
+  <a href="https://www.facebook.com/storytold.meta/" target="_blank"><img src="docs/badges/facebook.svg" alt="StoryTold on Facebook" height="50" /></a>&nbsp;&nbsp;<a href="https://x.com/storytoldmedia" target="_blank"><img src="docs/badges/x.svg" alt="StoryTold on X" height="50" /></a>
 </p>
 
 ---

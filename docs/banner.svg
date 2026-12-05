@@ -1,217 +1,328 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="StoryTold Studio — Reusable Documentary Video Engine">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="StoryTold Studio — Reusable Documentary Video Engine">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#050811" />
-      <stop offset="52%" stop-color="#0A1222" />
+      <stop offset="50%" stop-color="#0A1324" />
       <stop offset="100%" stop-color="#060A12" />
     </linearGradient>
-    <radialGradient id="cyanGlow" cx="15%" cy="52%" r="34%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+    <radialGradient id="topGlow" cx="50%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="amberGlow" cx="88%" cy="56%" r="32%">
+    <radialGradient id="leftGlow" cx="18%" cy="72%" r="28%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="84%" cy="72%" r="28%">
       <stop offset="0%" stop-color="#F97316" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="accentRule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
-      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.95" />
-      <stop offset="70%" stop-color="#F97316" stop-opacity="0.95" />
+      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="72%" stop-color="#F97316" stop-opacity="0.95" />
       <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#F97316" stop-opacity="0.95" />
+    <linearGradient id="flowGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#F97316" />
     </linearGradient>
-    <linearGradient id="videoScreen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0F1F3D" />
-      <stop offset="55%" stop-color="#0B1324" />
-      <stop offset="100%" stop-color="#1E1310" />
+    <linearGradient id="flowGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="stageBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C1B36" />
+      <stop offset="65%" stop-color="#091122" />
+      <stop offset="100%" stop-color="#1B1210" />
     </linearGradient>
     <linearGradient id="trackCyan" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75" />
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.25" />
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.28" />
     </linearGradient>
     <linearGradient id="trackAmber" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#F97316" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#D97706" stop-opacity="0.25" />
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.28" />
     </linearGradient>
-    <clipPath id="frameClip">
-      <rect x="0.5" y="0.5" width="1199" height="279" rx="18" />
+    <linearGradient id="trackGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.26" />
+    </linearGradient>
+    <clipPath id="outerClip">
+      <rect x="0.5" y="0.5" width="1199" height="359" rx="18" />
     </clipPath>
+    <clipPath id="videoClip">
+      <rect x="0" y="0" width="268" height="146" rx="12" />
+    </clipPath>
+    <style>
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes codeLine1 { 0%, 12% { opacity: 0.35; } 18%, 88% { opacity: 1; } 100% { opacity: 0.35; } }
+      @keyframes codeLine2 { 0%, 24% { opacity: 0.35; } 30%, 88% { opacity: 1; } 100% { opacity: 0.35; } }
+      @keyframes codeLine3 { 0%, 36% { opacity: 0.35; } 42%, 88% { opacity: 1; } 100% { opacity: 0.35; } }
+      @keyframes codeLine4 { 0%, 48% { opacity: 0.35; } 54%, 88% { opacity: 1; } 100% { opacity: 0.35; } }
+      @keyframes dashFlow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+      @keyframes playheadSlide { 0% { transform: translateX(0px); } 100% { transform: translateX(226px); } }
+      @keyframes scrubFill { 0% { transform: scaleX(0.08); } 100% { transform: scaleX(1); } }
+      @keyframes eqBounceA { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+      @keyframes eqBounceB { 0%, 100% { transform: scaleY(0.95); } 50% { transform: scaleY(0.3); } }
+      @keyframes eqBounceC { 0%, 100% { transform: scaleY(0.5); } 35% { transform: scaleY(1); } 75% { transform: scaleY(0.25); } }
+      @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes captionSwap1 { 0%, 45% { fill: #F97316; } 50%, 100% { fill: #F8FAFC; } }
+      @keyframes captionSwap2 { 0%, 45% { fill: #F8FAFC; } 50%, 95% { fill: #38BDF8; } 100% { fill: #F8FAFC; } }
+      .cursor { animation: blink 1s step-end infinite; }
+      .cl1 { animation: codeLine1 5s ease-in-out infinite; }
+      .cl2 { animation: codeLine2 5s ease-in-out infinite; }
+      .cl3 { animation: codeLine3 5s ease-in-out infinite; }
+      .cl4 { animation: codeLine4 5s ease-in-out infinite; }
+      .flow-dash { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
+      .playhead { animation: playheadSlide 4.5s linear infinite; }
+      .scrubber { transform-origin: 14px 132px; animation: scrubFill 4.5s linear infinite; }
+      .eq-a { transform-box: fill-box; transform-origin: bottom; animation: eqBounceA 0.9s ease-in-out infinite; }
+      .eq-b { transform-box: fill-box; transform-origin: bottom; animation: eqBounceB 0.75s ease-in-out infinite; }
+      .eq-c { transform-box: fill-box; transform-origin: bottom; animation: eqBounceC 1.05s ease-in-out infinite; }
+      .live-dot { animation: pulseDot 1.4s ease-in-out infinite; }
+      .cap-1 { animation: captionSwap1 2.4s ease-in-out infinite; }
+      .cap-2 { animation: captionSwap2 2.4s ease-in-out infinite; }
+    </style>
   </defs>
 
-  <g clip-path="url(#frameClip)">
-    <!-- Base Obsidian Canvas -->
-    <rect width="1200" height="280" fill="url(#bgGrad)" />
-    <rect width="1200" height="280" fill="url(#cyanGlow)" />
-    <rect width="1200" height="280" fill="url(#amberGlow)" />
+  <g clip-path="url(#outerClip)">
+    <!-- Background & Ambient Glows -->
+    <rect width="1200" height="360" fill="url(#bgGrad)" />
+    <rect width="1200" height="360" fill="url(#topGlow)" />
+    <rect width="1200" height="360" fill="url(#leftGlow)" />
+    <rect width="1200" height="360" fill="url(#rightGlow)" />
 
     <!-- Subtle Precision Grid -->
-    <g opacity="0.08" stroke="#94A3B8" stroke-width="0.75">
-      <line x1="0" y1="70" x2="1200" y2="70" />
-      <line x1="0" y1="140" x2="1200" y2="140" />
-      <line x1="0" y1="210" x2="1200" y2="210" />
-      <line x1="200" y1="0" x2="200" y2="280" />
-      <line x1="400" y1="0" x2="400" y2="280" />
-      <line x1="600" y1="0" x2="600" y2="280" />
-      <line x1="800" y1="0" x2="800" y2="280" />
-      <line x1="1000" y1="0" x2="1000" y2="280" />
+    <g opacity="0.07" stroke="#94A3B8" stroke-width="0.75">
+      <line x1="0" y1="60" x2="1200" y2="60" />
+      <line x1="0" y1="120" x2="1200" y2="120" />
+      <line x1="0" y1="180" x2="1200" y2="180" />
+      <line x1="0" y1="240" x2="1200" y2="240" />
+      <line x1="0" y1="300" x2="1200" y2="300" />
+      <line x1="200" y1="0" x2="200" y2="360" />
+      <line x1="400" y1="0" x2="400" y2="360" />
+      <line x1="600" y1="0" x2="600" y2="360" />
+      <line x1="800" y1="0" x2="800" y2="360" />
+      <line x1="1000" y1="0" x2="1000" y2="360" />
     </g>
 
-    <!-- Left Engine Visual: Code (episode.json) + Voice -> Live Rendered Video Frame -->
-    <g transform="translate(28, 36)">
-      <!-- Compact Input #1: Mini episode.json Code Chip (Top-Left) -->
-      <g transform="translate(0, 6)">
-        <rect x="0" y="0" width="114" height="84" rx="9" fill="#0A1222" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.2" />
-        <circle cx="11" cy="11" r="2.2" fill="#475569" />
-        <circle cx="19" cy="11" r="2.2" fill="#475569" />
-        <text x="29" y="13.5" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700">
-          episode.json
-        </text>
-        <line x1="0" y1="20" x2="114" y2="20" stroke="#1E293B" stroke-width="1" />
-        <text x="10" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">{</text>
-        <text x="16" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2">
-          <tspan fill="#38BDF8">"scene"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#FDBA74">"2d"</tspan><tspan fill="#64748B">,</tspan>
-        </text>
-        <text x="16" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2">
-          <tspan fill="#38BDF8">"voice"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#6EE7B7">"ai"</tspan>
-        </text>
-        <text x="10" y="73" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">}</text>
-      </g>
-
-      <!-- Compact Input #2: Neural Voice / Audio Sync Chip (Bottom-Left) -->
-      <g transform="translate(0, 114)">
-        <rect x="0" y="0" width="114" height="48" rx="9" fill="#0A1222" fill-opacity="0.92" stroke="#10B981" stroke-opacity="0.38" stroke-width="1.2" />
-        <text x="11" y="16" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="700" letter-spacing="0.8">
-          TTS + SYNC
-        </text>
-        <!-- Crisp mini voice waveform -->
-        <g transform="translate(12, 24)" fill="#34D399" opacity="0.88">
-          <rect x="0" y="6" width="2.5" height="6" rx="1.2" />
-          <rect x="6" y="3" width="2.5" height="12" rx="1.2" />
-          <rect x="12" y="0" width="2.5" height="18" rx="1.2" />
-          <rect x="18" y="4" width="2.5" height="10" rx="1.2" />
-          <rect x="24" y="2" width="2.5" height="14" rx="1.2" />
-          <rect x="30" y="6" width="2.5" height="6" rx="1.2" />
-          <rect x="36" y="1" width="2.5" height="16" rx="1.2" />
-          <rect x="42" y="4" width="2.5" height="10" rx="1.2" />
-          <rect x="48" y="0" width="2.5" height="18" rx="1.2" />
-          <rect x="54" y="5" width="2.5" height="8" rx="1.2" />
-          <rect x="60" y="2" width="2.5" height="14" rx="1.2" />
-          <rect x="66" y="6" width="2.5" height="6" rx="1.2" />
-          <rect x="72" y="3" width="2.5" height="12" rx="1.2" />
-          <rect x="78" y="5" width="2.5" height="8" rx="1.2" />
-          <rect x="84" y="7" width="2.5" height="4" rx="1.2" />
-        </g>
-      </g>
-
-      <!-- Glowing Bezier Data-Flow Connectors Merging into Video Frame -->
-      <path d="M 114 48 C 134 48, 134 86, 152 86" fill="none" stroke="url(#flowLine)" stroke-width="1.8" />
-      <path d="M 114 138 C 134 138, 134 102, 152 102" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.6" />
-      <circle cx="114" cy="48" r="2.8" fill="#38BDF8" />
-      <circle cx="114" cy="138" r="2.8" fill="#34D399" />
-
-      <!-- Rendered Video Frame Card (Code Becoming Motion Video!) -->
-      <g transform="translate(152, 16)">
-        <!-- Subtle 16:9 Ghost Frame behind 9:16 card -->
-        <rect x="18" y="40" width="92" height="60" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3" />
-
-        <!-- Primary 9:16 Vertical Video Preview Frame -->
-        <rect x="0" y="0" width="96" height="154" rx="12" fill="url(#videoScreen)" stroke="#F97316" stroke-opacity="0.65" stroke-width="1.4" />
-
-        <!-- Mini Top HUD inside Video Frame -->
-        <rect x="10" y="10" width="32" height="7" rx="3.5" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="0.8" />
-        <rect x="64" y="10" width="22" height="7" rx="3.5" fill="#F97316" fill-opacity="0.22" stroke="#F97316" stroke-opacity="0.6" stroke-width="0.8" />
-        <text x="75" y="15.5" text-anchor="middle" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.5" font-weight="800">MP4</text>
-
-        <!-- Animated Motion Bezier Curve + Keyframe Diamonds inside Frame -->
-        <path d="M 14 104 C 34 62, 62 88, 82 44" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.75" />
-        <polygon points="14,100 18,104 14,108 10,104" fill="#38BDF8" />
-        <polygon points="82,40 86,44 82,48 78,44" fill="#F97316" />
-
-        <!-- Crisp Center Play Emblem -->
-        <circle cx="48" cy="74" r="19" fill="#060A12" fill-opacity="0.78" stroke="#F8FAFC" stroke-opacity="0.85" stroke-width="1.5" />
-        <polygon points="43,66 57,74 43,82" fill="#F97316" />
-
-        <!-- Mini Kinetic Caption Bars inside Video Frame -->
-        <rect x="18" y="124" width="26" height="5" rx="2.5" fill="#F8FAFC" opacity="0.85" />
-        <rect x="48" y="124" width="30" height="5" rx="2.5" fill="#F97316" opacity="0.95" />
-
-        <!-- Mini Bottom Scrubber Bar -->
-        <rect x="10" y="140" width="76" height="3" rx="1.5" fill="#1E293B" />
-        <rect x="10" y="140" width="48" height="3" rx="1.5" fill="url(#flowLine)" />
-      </g>
-
-      <!-- Subtle bottom label tying the engine flow together -->
-      <text x="124" y="196" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" letter-spacing="1.8">
-        JSON + VOICE  →  VIDEO
-      </text>
-    </g>
-
-    <!-- Right Engine Motif: Minimalist Timeline & Audio Waveform -->
-    <g transform="translate(962, 62) scale(0.92)" opacity="0.88">
-      <line x1="0" y1="12" x2="220" y2="12" stroke="#475569" stroke-width="1" />
-      <g stroke="#64748B" stroke-width="1">
-        <line x1="20" y1="8" x2="20" y2="12" />
-        <line x1="60" y1="6" x2="60" y2="12" />
-        <line x1="100" y1="8" x2="100" y2="12" />
-        <line x1="140" y1="6" x2="140" y2="12" />
-        <line x1="180" y1="8" x2="180" y2="12" />
-      </g>
-      <rect x="28" y="34" width="185" height="22" rx="5" fill="url(#trackCyan)" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1" />
-      <rect x="0" y="68" width="142" height="22" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1" />
-      <rect x="150" y="68" width="75" height="22" rx="5" fill="url(#trackCyan)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
-      <rect x="52" y="102" width="168" height="22" rx="5" fill="url(#trackAmber)" stroke="#F97316" stroke-opacity="0.55" stroke-width="1" />
-      <g transform="translate(10, 144)" fill="#38BDF8" opacity="0.72">
-        <rect x="0" y="6" width="3" height="10" rx="1.5" />
-        <rect x="8" y="2" width="3" height="18" rx="1.5" />
-        <rect x="16" y="7" width="3" height="8" rx="1.5" />
-        <rect x="24" y="0" width="3" height="22" rx="1.5" />
-        <rect x="32" y="4" width="3" height="14" rx="1.5" />
-        <rect x="40" y="1" width="3" height="20" rx="1.5" />
-        <rect x="48" y="6" width="3" height="10" rx="1.5" />
-        <rect x="56" y="3" width="3" height="16" rx="1.5" />
-        <rect x="64" y="8" width="3" height="6" rx="1.5" />
-        <rect x="72" y="2" width="3" height="18" rx="1.5" />
-        <rect x="80" y="5" width="3" height="12" rx="1.5" />
-        <rect x="88" y="0" width="3" height="22" rx="1.5" />
-        <rect x="96" y="4" width="3" height="14" rx="1.5" />
-        <rect x="104" y="7" width="3" height="8" rx="1.5" />
-        <rect x="112" y="2" width="3" height="18" rx="1.5" />
-        <rect x="120" y="5" width="3" height="12" rx="1.5" />
-        <rect x="128" y="1" width="3" height="20" rx="1.5" />
-        <rect x="136" y="6" width="3" height="10" rx="1.5" />
-        <rect x="144" y="3" width="3" height="16" rx="1.5" />
-        <rect x="152" y="7" width="3" height="8" rx="1.5" />
-      </g>
-      <line x1="112" y1="6" x2="112" y2="168" stroke="#F8FAFC" stroke-opacity="0.85" stroke-width="1.5" />
-      <polygon points="107,2 117,2 112,9" fill="#38BDF8" />
-    </g>
-
-    <!-- Center Brand Typography -->
+    <!-- =================================================================== -->
+    <!-- TOP HERO BRAND LOCKUP                                               -->
+    <!-- =================================================================== -->
     <g text-anchor="middle">
-      <rect x="498" y="44" width="204" height="26" rx="13" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1" />
-      <circle cx="518" cy="57" r="3.5" fill="#38BDF8" />
-      <text x="610" y="61" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="2.2">
-        9:16 • 16:9 • 2D
-      </text>
-
-      <text x="600" y="140" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="900" letter-spacing="3.5">
+      <text x="600" y="76" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="900" letter-spacing="4">
         STORYTOLD STUDIO
       </text>
-
-      <rect x="370" y="162" width="460" height="2.5" rx="1.25" fill="url(#accentRule)" />
-
-      <text x="600" y="196" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" letter-spacing="4.8">
+      <rect x="350" y="92" width="500" height="2.5" rx="1.25" fill="url(#accentRule)" />
+      <text x="600" y="122" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600" letter-spacing="4.6">
         REUSABLE DOCUMENTARY VIDEO ENGINE
       </text>
+    </g>
 
-      <text x="600" y="236" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="1.6">
-        REMOTION  ·  CUSTOM 2D SVG ANIMATIONS  ·  ELEVENLABS &amp; GEMINI TTS  ·  LOCAL RENDERING
+    <!-- =================================================================== -->
+    <!-- STAGE 1 (LEFT): LIVE TYPING JSON CODE EDITOR                        -->
+    <!-- =================================================================== -->
+    <g transform="translate(46, 162)">
+      <rect x="0" y="0" width="318" height="162" rx="13" fill="#080F1E" fill-opacity="0.94" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.3" />
+      <!-- Window chrome -->
+      <circle cx="18" cy="18" r="4" fill="#EF4444" opacity="0.75" />
+      <circle cx="32" cy="18" r="4" fill="#F59E0B" opacity="0.75" />
+      <circle cx="46" cy="18" r="4" fill="#10B981" opacity="0.75" />
+      <text x="66" y="21.5" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">
+        episodes/story.json
       </text>
+      <rect x="242" y="9" width="62" height="18" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="0.9" />
+      <text x="273" y="21" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700">INPUT</text>
+      <line x1="0" y1="34" x2="318" y2="34" stroke="#1E293B" stroke-width="1" />
+
+      <!-- Code lines animating sequentially -->
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+        <text x="16" y="56" fill="#475569">01</text>
+        <text x="42" y="56" class="cl1">
+          <tspan fill="#38BDF8">"theme"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#FDBA74">"apollo-space"</tspan><tspan fill="#64748B">,</tspan>
+        </text>
+
+        <text x="16" y="78" fill="#475569">02</text>
+        <text x="42" y="78" class="cl2">
+          <tspan fill="#38BDF8">"voice"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#6EE7B7">"elevenlabs:brian"</tspan><tspan fill="#64748B">,</tspan>
+        </text>
+
+        <text x="16" y="100" fill="#475569">03</text>
+        <text x="42" y="100" class="cl3">
+          <tspan fill="#38BDF8">"scene"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#FDBA74">"2d-animated-svg"</tspan><tspan fill="#64748B">,</tspan>
+        </text>
+
+        <text x="16" y="122" fill="#475569">04</text>
+        <text x="42" y="122" class="cl4">
+          <tspan fill="#38BDF8">"music"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#C4B5FD">"snowfall-duck"</tspan>
+        </text>
+        <!-- Blinking editor cursor -->
+        <rect x="234" y="111" width="7" height="14" rx="1" fill="#38BDF8" class="cursor" />
+
+        <!-- Status bar inside editor -->
+        <line x1="0" y1="136" x2="318" y2="136" stroke="#1E293B" stroke-width="1" />
+        <text x="16" y="152" fill="#64748B" font-size="9.5">UTF-8  ·  SCHEMA VALID  ·  9:16 + 16:9</text>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ANIMATED DATA FLOW 1 (CODE -> LIVE VIDEO CANVAS)                    -->
+    <!-- =================================================================== -->
+    <g>
+      <path id="pipe1a" d="M 364 218 C 402 218, 412 232, 464 232" fill="none" stroke="url(#flowGrad1)" stroke-width="2" class="flow-dash" opacity="0.85" />
+      <path id="pipe1b" d="M 364 268 C 402 268, 412 254, 464 254" fill="none" stroke="#38BDF8" stroke-width="1.6" class="flow-dash" opacity="0.6" />
+      <!-- Animated glowing data packets moving along curves -->
+      <circle r="4.5" fill="#38BDF8">
+        <animateMotion dur="1.8s" repeatCount="indefinite" path="M 364 218 C 402 218, 412 232, 464 232" />
+      </circle>
+      <circle r="3.5" fill="#F97316">
+        <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M 364 268 C 402 268, 412 254, 464 254" />
+      </circle>
+      <text x="414" y="205" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="1.4">COMPILE</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2 (CENTER): LIVE PLAYING 2D ANIMATED VIDEO VIEWPORT           -->
+    <!-- =================================================================== -->
+    <g transform="translate(466, 162)">
+      <!-- Glowing frame shadow -->
+      <rect x="-2" y="-2" width="272" height="166" rx="14" fill="none" stroke="url(#flowGrad1)" stroke-opacity="0.55" stroke-width="1.6" />
+      <rect x="0" y="0" width="268" height="162" rx="12" fill="#070E1C" />
+
+      <!-- Live Animated Mini Documentary Screen -->
+      <g clip-path="url(#videoClip)">
+        <rect width="268" height="146" fill="url(#stageBg)" />
+
+        <!-- Subtle stars inside mini video -->
+        <circle cx="34" cy="34" r="1.2" fill="#F8FAFC" opacity="0.6" />
+        <circle cx="88" cy="24" r="1" fill="#F8FAFC" opacity="0.5" />
+        <circle cx="176" cy="30" r="1.4" fill="#F8FAFC" opacity="0.65" />
+        <circle cx="230" cy="48" r="1.1" fill="#F8FAFC" opacity="0.55" />
+        <circle cx="210" cy="92" r="1" fill="#F8FAFC" opacity="0.45" />
+
+        <!-- Mini top HUD inside video -->
+        <rect x="12" y="10" width="66" height="14" rx="7" fill="#060A12" fill-opacity="0.82" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.9" />
+        <circle cx="21" cy="17" r="2.6" fill="#F97316" class="live-dot" />
+        <text x="49" y="20" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="800" letter-spacing="1">STORYTOLD</text>
+
+        <rect x="196" y="10" width="60" height="14" rx="4" fill="#060A12" fill-opacity="0.82" stroke="#10B981" stroke-opacity="0.55" stroke-width="0.9" />
+        <text x="226" y="20" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.2" font-weight="800">● 30 FPS</text>
+
+        <!-- Animated Mini 2D Orbital Arc & Moving Spacecraft Inside Screen! -->
+        <path d="M 30 98 Q 134 26 238 82" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.55" />
+        <circle cx="30" cy="98" r="11" fill="#1D4ED8" stroke="#60A5FA" stroke-width="1.5" />
+        <circle cx="238" cy="82" r="8" fill="#CBD5E1" opacity="0.9" />
+
+        <!-- Moving glowing spacecraft / motion vector along trajectory -->
+        <g>
+          <polygon points="0,-6 5,5 0,2 -5,5" fill="#F97316" stroke="#FEF3C7" stroke-width="0.9" />
+          <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto" path="M 30 98 Q 134 26 238 82" />
+        </g>
+
+        <!-- Expanding radar pulse ring around destination -->
+        <circle cx="238" cy="82" r="8" fill="none" stroke="#F97316" stroke-width="1.4">
+          <animate attributeName="r" values="8;24;8" dur="2.4s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.9;0;0.9" dur="2.4s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Live Animated Kinetic Captions inside the Mini Video! -->
+        <text x="134" y="119" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12.5" font-weight="800">
+          <tspan class="cap-1">Code becomes </tspan><tspan class="cap-2">cinema.</tspan>
+        </text>
+
+        <!-- Moving progress scrubber bar at bottom of video frame -->
+        <rect x="14" y="132" width="240" height="4" rx="2" fill="#1E293B" />
+        <rect x="14" y="132" width="240" height="4" rx="2" fill="url(#flowGrad1)" class="scrubber" />
+      </g>
+
+      <!-- Bottom caption bar of viewport -->
+      <text x="134" y="156" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" letter-spacing="1.4">
+        LIVE 2D REMOTION RENDER
+      </text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ANIMATED DATA FLOW 2 (VIDEO CANVAS -> TIMELINE & MP4 OUTPUT)        -->
+    <!-- =================================================================== -->
+    <g>
+      <path d="M 736 232 C 786 232, 796 218, 836 218" fill="none" stroke="url(#flowGrad2)" stroke-width="2" class="flow-dash" opacity="0.85" />
+      <path d="M 736 254 C 786 254, 796 268, 836 268" fill="none" stroke="#F97316" stroke-width="1.6" class="flow-dash" opacity="0.6" />
+      <circle r="4.5" fill="#F97316">
+        <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M 736 232 C 786 232, 796 218, 836 218" />
+      </circle>
+      <circle r="3.5" fill="#10B981">
+        <animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M 736 254 C 786 254, 796 268, 836 268" />
+      </circle>
+      <text x="786" y="205" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="1.4">ENCODE</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 3 (RIGHT): ANIMATED MULTI-TRACK TIMELINE & AUDIO EQUALIZER    -->
+    <!-- =================================================================== -->
+    <g transform="translate(838, 162)">
+      <rect x="0" y="0" width="316" height="162" rx="13" fill="#080F1E" fill-opacity="0.94" stroke="#F97316" stroke-opacity="0.38" stroke-width="1.3" />
+      <!-- Header -->
+      <text x="16" y="22" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1">
+        TIMELINE · H.264 MP4
+      </text>
+      <rect x="240" y="9" width="62" height="18" rx="9" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-opacity="0.6" stroke-width="0.9" />
+      <text x="271" y="21" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="800">READY</text>
+      <line x1="0" y1="34" x2="316" y2="34" stroke="#1E293B" stroke-width="1" />
+
+      <!-- Track Labels -->
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#64748B">
+        <text x="14" y="58">2D</text>
+        <text x="14" y="84">CAP</text>
+        <text x="14" y="110">SFX</text>
+      </g>
+
+      <!-- Multi-Track Clips -->
+      <g transform="translate(46, 44)">
+        <rect x="0" y="2" width="114" height="18" rx="4" fill="url(#trackCyan)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="0.9" />
+        <rect x="120" y="2" width="132" height="18" rx="4" fill="url(#trackCyan)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="0.9" />
+
+        <rect x="14" y="28" width="76" height="18" rx="4" fill="url(#trackAmber)" stroke="#F97316" stroke-opacity="0.6" stroke-width="0.9" />
+        <rect x="96" y="28" width="84" height="18" rx="4" fill="url(#trackAmber)" stroke="#F97316" stroke-opacity="0.6" stroke-width="0.9" />
+        <rect x="186" y="28" width="66" height="18" rx="4" fill="url(#trackAmber)" stroke="#F97316" stroke-opacity="0.6" stroke-width="0.9" />
+
+        <rect x="0" y="54" width="252" height="18" rx="4" fill="url(#trackGreen)" stroke="#10B981" stroke-opacity="0.55" stroke-width="0.9" />
+
+        <!-- Bouncing Live Audio Equalizer Bars below tracks -->
+        <g transform="translate(4, 80)" fill="#38BDF8" opacity="0.85">
+          <rect x="0" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="11" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="22" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="33" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="44" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="55" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="66" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="77" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="88" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="99" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="110" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="121" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="132" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="143" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="154" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="165" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="176" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="187" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="198" y="0" width="5" height="22" rx="2" class="eq-a" />
+          <rect x="209" y="0" width="5" height="22" rx="2" class="eq-b" />
+          <rect x="220" y="0" width="5" height="22" rx="2" class="eq-c" />
+          <rect x="231" y="0" width="5" height="22" rx="2" class="eq-a" />
+        </g>
+
+        <!-- Smoothly Gliding Playhead -->
+        <g class="playhead">
+          <line x1="12" y1="-4" x2="12" y2="106" stroke="#F8FAFC" stroke-width="1.8" />
+          <polygon points="7,-8 17,-8 12,-1" fill="#38BDF8" />
+        </g>
+      </g>
     </g>
   </g>
 
-  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
+  <!-- Crisp Outer Border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
 </svg>
