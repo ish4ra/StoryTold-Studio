@@ -1,0 +1,96 @@
+{
+  "id": "mh370-teaser",
+  "channelName": "STORYTOLD",
+  "title": "Flight MH370 — 38 Minutes to Silence",
+  "fps": 30,
+  "voice": "en-US-ChristopherNeural",
+  "voiceRate": "-3%",
+  "voicePitch": "-2Hz",
+  "musicVolume": 0.28,
+  "accentColor": "#38BDF8",
+  "scenes": [
+    {
+      "id": "hook-title",
+      "type": "title-card",
+      "badge": "MARCH 8, 2014 • 00:41 MYT",
+      "eyebrow": "DOCUMENTARY CASE FILE • 004",
+      "title": "FLIGHT MH370",
+      "subtitle": "38 MINUTES TO SILENCE",
+      "accent": "cyan",
+      "narration": "March eighth, twenty fourteen. Two hundred thirty-nine people vanished into the night sky."
+    },
+    {
+      "id": "cruising-night",
+      "type": "illustrated-scene",
+      "badge": "ALTITUDE 35,000 FT • SOUTH CHINA SEA",
+      "imageSrc": "assets/mh370-night-flight.jpg",
+      "motion": "zoom-in",
+      "sublabel": "01:01 MYT — CRUISING ALTITUDE",
+      "headline": "Everything seemed completely routine.",
+      "narration": "Thirty-eight minutes after leaving Kuala Lumpur, the Boeing seven-seven-seven reached cruising altitude over calm waters."
+    },
+    {
+      "id": "atc-radio",
+      "type": "radio-transcript",
+      "badge": "OFFICIAL ATC LOG • 01:19 MYT",
+      "channelLabel": "KUALA LUMPUR AREA CONTROL",
+      "frequency": "132.6 MHz",
+      "signalLostAtSec": 4.2,
+      "signalLostLabel": "01:21:13 MYT — TRANSPONDER SIGNAL LOST",
+      "lines": [
+        {
+          "timestamp": "01:19:24 MYT",
+          "speaker": "KUALA LUMPUR ATC",
+          "role": "atc",
+          "text": "Malaysian Three Seven Zero, contact Ho Chi Minh 120 decimal 9. Good night.",
+          "atSec": 0.3
+        },
+        {
+          "timestamp": "01:19:29 MYT",
+          "speaker": "MH370 COCKPIT",
+          "role": "cockpit",
+          "text": "Good night. Malaysian Three Seven Zero.",
+          "atSec": 2.0
+        }
+      ],
+      "narration": "Air traffic control handed the flight off. The cockpit replied simply: Good night, Malaysian Three Seven Zero."
+    },
+    {
+      "id": "radar-turnback",
+      "type": "radar-map",
+      "badge": "MILITARY RADAR TRACK • 01:21–02:22 MYT",
+      "title": "The Unexplained Turn",
+      "subtitle": "Seconds after crossing waypoint IGARI, the transponder went dark.",
+      "anomalyIndex": 1,
+      "statusBanner": "TRANSPONDER OFF • HEADING WEST",
+      "waypoints": [
+        { "id": "kul", "label": "KUALA LUMPUR", "x": 38, "y": 80, "timeLabel": "00:41" },
+        { "id": "igari", "label": "IGARI", "x": 74, "y": 32, "timeLabel": "01:21", "alert": true },
+        { "id": "penang", "label": "PENANG", "x": 36, "y": 46, "timeLabel": "01:52", "alert": true },
+        { "id": "malacca", "label": "STRAIT OF MALACCA", "x": 16, "y": 24, "timeLabel": "02:22", "alert": true }
+      ],
+      "telemetry": [
+        { "label": "FLIGHT", "value": "MH370" },
+        { "label": "ALTITUDE", "value": "35,000 FT" },
+        { "label": "TRANSPONDER", "value": "OFFLINE", "alert": true },
+        { "label": "LAST RADAR", "value": "02:22 MYT", "alert": true }
+      ],
+      "narration": "Two minutes later, the transponder stopped. Military radar tracked an unscheduled turn back across the peninsula."
+    },
+    {
+      "id": "indian-ocean-outro",
+      "type": "illustrated-scene",
+      "badge": "SOUTHERN INDIAN OCEAN • UNRESOLVED",
+      "imageSrc": "assets/mh370-indian-ocean.jpg",
+      "motion": "zoom-out",
+      "sublabel": "THE DEEPEST AVIATION MYSTERY",
+      "headline": "Hours later, the final satellite ping faded.",
+      "stats": [
+        { "label": "SOULS ON BOARD", "value": 239, "accent": "amber" },
+        { "label": "SQ KM SEARCHED", "value": 120000, "suffix": "+", "accent": "cyan" }
+      ],
+      "outroTagline": "FOLLOW STORYTOLD FOR THE FULL STORY",
+      "narration": "Satellite data pointed south into the remote Indian Ocean, leaving aviation's greatest unanswered mystery."
+    }
+  ]
+}
