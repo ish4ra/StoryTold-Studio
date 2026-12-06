@@ -893,6 +893,8 @@ def build_episode(
 
 
 if __name__ == "__main__":
+    from music_library import MUSIC_PRESETS
+
     parser = argparse.ArgumentParser(description="Build StoryTold Studio episode audio & timeline.")
     parser.add_argument("episode", help="Path to episode JSON (e.g., episodes/juliane-koepcke-shorts.json)")
     parser.add_argument(
@@ -903,9 +905,9 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--music-style",
-        choices=["snowfall", "aura-dark-synth", "mystery-pulse", "survival-tension"],
+        choices=list(MUSIC_PRESETS),
         default=None,
-        help="Override built-in copyright-free procedural music preset",
+        help="Override built-in copyright-free procedural music preset (20 presets available)",
     )
     parser.add_argument(
         "--music-src",

@@ -43,10 +43,26 @@ export interface SfxCue {
 export type VoiceProvider = 'elevenlabs' | 'gemini' | 'kokoro' | 'edge-tts' | 'external';
 
 export type MusicStyle =
-  | 'snowfall'
   | 'aura-dark-synth'
+  | 'aura-phonk-drift'
+  | 'aura-ethereal-void'
+  | 'aura-cyber-noir'
   | 'mystery-pulse'
+  | 'cold-case-box'
+  | 'radar-midnight'
+  | 'unsolved-archive'
   | 'survival-tension'
+  | 'storm-catastrophe'
+  | 'jungle-labyrinth'
+  | 'abyssal-dive'
+  | 'snowfall'
+  | 'valor-elegy'
+  | 'aftermath-rain'
+  | 'dawn-rescue'
+  | 'apollo-orbit'
+  | 'cosmic-horizon'
+  | 'ticking-doomsday'
+  | 'shadow-stalker'
   | 'drone'
   | 'custom';
 

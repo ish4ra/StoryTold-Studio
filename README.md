@@ -137,7 +137,7 @@ GEMINI_API_KEY=your_google_ai_studio_key
 # Generate narration, exact word timestamps & copyright-free score
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json
 
-# Audition all 4 built-in copyright-free music presets (20s stereo WAVs -> out/music-previews/)
+# Audition all 20 built-in copyright-free music presets (15s stereo WAVs -> out/music-previews/)
 npm run gen:music-previews
 
 # Swap soundtrack without spending TTS credits (procedural preset OR custom MP3 in public/audio/music/)
@@ -166,7 +166,7 @@ storytold-studio/
 ├── public/audio/music/          # Drop external copyright-free MP3/WAV tracks here (gitignored)
 ├── scripts/
 │   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & music swap
-│   ├── music_library.py         # 4 original copyright-free scores (snowfall, aura-dark-synth, mystery-pulse, survival-tension)
+│   ├── music_library.py         # 20 original copyright-free scores across 5 mood categories
 │   ├── sfx_generator.py         # 9 procedural stereo SFX cues
 │   └── backup_snapshot.py       # Timestamped core-engine backup snapshots
 ├── src/
