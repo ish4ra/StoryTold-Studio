@@ -264,8 +264,10 @@ export const JulianeFallAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames
           <text x="-18" y="546" textAnchor="end" fill="#34D399" fontFamily="SF Mono, Menlo, monospace" fontSize="18">CANOPY</text>
         </g>
 
-        {/* Juliane Strapped Into 3-Seat Airplane Row Spiraling Downward */}
+        {/* Autorotation spin rings showing helicopter-blade physics slowing her fall */}
         <g transform={`translate(470, ${interpolate(p, [0, 0.92], [410, 690], { extrapolateRight: 'clamp' })}) rotate(${seatSpin})`}>
+          <circle cx="0" cy="0" r="148" fill="none" stroke="#34D399" strokeWidth="2.5" strokeDasharray="36 28" opacity="0.45" />
+          <circle cx="0" cy="0" r="172" fill="none" stroke="#F97316" strokeWidth="2" strokeDasharray="24 44" opacity="0.35" />
           {/* 3-seat aluminum airplane bench frame */}
           <rect x="-115" y="-22" width="230" height="58" rx="10" fill="#475569" stroke="#CBD5E1" strokeWidth="3.5" />
           <rect x="-105" y="-64" width="64" height="52" rx="8" fill="#334155" stroke="#94A3B8" strokeWidth="2.5" />
@@ -306,7 +308,7 @@ export const JulianeFallAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames
             FREE-FALL ALTITUDE
           </div>
           <div style={{ fontFamily: theme.fontMono, fontSize: 18, color: '#CBD5E1', marginTop: 2 }}>
-            {altMeters.toLocaleString('en-US')} METERS • CANOPY IMPACT
+            {altMeters.toLocaleString('en-US')} METERS • AUTOROTATION SPIN
           </div>
         </div>
         <div style={{ fontFamily: theme.fontMono, fontSize: 44, fontWeight: 900, color: '#FEF08A' }}>
@@ -411,8 +413,8 @@ export const JulianeJungleAnim: React.FC<{ sceneFrames: number }> = ({ sceneFram
         }}
       >
         <div style={{ padding: '14px 18px', borderRadius: 12, background: theme.bgCard, border: '1px solid #EF444488' }}>
-          <div style={{ fontFamily: theme.fontMono, fontSize: 15, color: theme.textMuted }}>ON BOARD</div>
-          <div style={{ fontFamily: theme.fontMono, fontSize: 32, fontWeight: 900, color: '#FCA5A5', marginTop: 2 }}>92 → 1 ALIVE</div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 15, color: theme.textMuted }}>CRASH SURVIVORS</div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 22, fontWeight: 900, color: '#FCA5A5', marginTop: 6 }}>14 WAITED • 1 WALKED</div>
         </div>
         <div style={{ padding: '14px 18px', borderRadius: 12, background: theme.bgCard, border: '1px solid #34D39988' }}>
           <div style={{ fontFamily: theme.fontMono, fontSize: 15, color: theme.textMuted }}>SURVIVAL RULE</div>
@@ -609,6 +611,268 @@ export const JulianeRescueAnim: React.FC<{ sceneFrames: number }> = ({ sceneFram
         </div>
         <div style={{ fontFamily: theme.fontDisplay, fontSize: layout.isVertical ? 54 : 50, fontWeight: 900, color: '#F8FAFC', marginTop: 10, textShadow: '0 8px 26px rgba(0,0,0,0.85)' }}>
           10,000 FT FALL. SOLE SURVIVOR.
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Scene 3 (NEW): Waking Up in the Wreckage — Broken Collarbone, Lost Glasses, One Shoe & 1 Bag of Christmas Candy
+ */
+export const JulianeWreckageAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+
+  const p = interpolate(frame, [0, Math.max(sceneFrames, 1)], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const item1 = spring({ frame: Math.max(0, frame - 10), fps, config: { damping: 14, stiffness: 200 } });
+  const item2 = spring({ frame: Math.max(0, frame - 42), fps, config: { damping: 14, stiffness: 200 } });
+  const item3 = spring({ frame: Math.max(0, frame - 78), fps, config: { damping: 13, stiffness: 210 } });
+  const candyPulse = 1 + 0.06 * Math.sin(frame * 0.16);
+
+  return (
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 52%, #132B23 0%, #050D0A 78%)' }}>
+      <svg viewBox="0 0 1000 1000" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+        {/* Jungle floor silhouettes & rising mist */}
+        <path d="M 0 740 Q 250 700 500 735 T 1000 725 L 1000 1000 L 0 1000 Z" fill="#071E17" />
+        {/* Smoking overturned seat wreckage */}
+        <g transform="translate(220, 725) rotate(-14)">
+          <rect x="-85" y="-22" width="170" height="44" rx="8" fill="#334155" stroke="#94A3B8" strokeWidth="3" />
+          <rect x="-72" y="-56" width="44" height="36" rx="6" fill="#1E293B" stroke="#64748B" strokeWidth="2" />
+          <rect x="-20" y="-56" width="44" height="36" rx="6" fill="#1E293B" stroke="#64748B" strokeWidth="2" />
+          <rect x="32" y="-56" width="44" height="36" rx="6" fill="#1E293B" stroke="#64748B" strokeWidth="2" />
+        </g>
+
+        {/* Rising smoke wisps from wreckage */}
+        {[0, 1, 2].map((s) => {
+          const sy = 670 - ((frame * 2.2 + s * 65) % 210);
+          const sx = 210 + Math.sin(frame * 0.06 + s * 2) * 28;
+          const alpha = interpolate(sy, [460, 670], [0, 0.35], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          return <circle key={s} cx={sx} cy={sy} r={22 + (670 - sy) * 0.18} fill="#64748B" opacity={alpha} />;
+        })}
+
+        {/* Forensic Evidence Ring 1: Cracked Glasses (Top Left) */}
+        <g transform={`translate(275, 420) scale(${item1})`} opacity={item1}>
+          <circle cx="0" cy="0" r="92" fill="#0B1F1A" stroke="#38BDF8" strokeWidth="3" opacity="0.92" />
+          {/* Broken eyeglasses icon */}
+          <circle cx="-30" cy="-6" r="22" fill="none" stroke="#E2E8F0" strokeWidth="4.5" />
+          <circle cx="30" cy="-6" r="22" fill="none" stroke="#E2E8F0" strokeWidth="4.5" />
+          <line x1="-8" y1="-6" x2="8" y2="-6" stroke="#E2E8F0" strokeWidth="4.5" />
+          {/* Crack line across lens */}
+          <polyline points="18,-22 30,-8 24,2 40,12" fill="none" stroke="#EF4444" strokeWidth="3" />
+          <text x="0" y="54" textAnchor="middle" fill="#94A3B8" fontFamily="SF Mono, Menlo, monospace" fontSize="16" fontWeight="700">
+            GLASSES LOST
+          </text>
+        </g>
+
+        {/* Forensic Evidence Ring 2: Single Sandal (Top Right) */}
+        <g transform={`translate(725, 420) scale(${item2})`} opacity={item2}>
+          <circle cx="0" cy="0" r="92" fill="#0B1F1A" stroke="#F97316" strokeWidth="3" opacity="0.92" />
+          {/* Single sandal silhouette */}
+          <ellipse cx="0" cy="-6" rx="44" ry="18" fill="#E2E8F0" stroke="#475569" strokeWidth="3" transform="rotate(-15)" />
+          <path d="M -18 -14 Q 2 -28 24 -8" fill="none" stroke="#F97316" strokeWidth="5" strokeLinecap="round" />
+          <text x="0" y="54" textAnchor="middle" fill="#FDBA74" fontFamily="SF Mono, Menlo, monospace" fontSize="16" fontWeight="700">
+            1 SHOE ONLY
+          </text>
+        </g>
+
+        {/* Hero Artifact Center: Single Bag of Christmas Candy (Bottom Center Spotlight) */}
+        <g transform={`translate(540, 625) scale(${item3 * candyPulse})`} opacity={item3}>
+          <circle cx="0" cy="0" r="138" fill="#F59E0B" opacity="0.12" />
+          <circle cx="0" cy="0" r="108" fill="#17140D" stroke="#F59E0B" strokeWidth="4" />
+          {/* Candy bag shape */}
+          <polygon points="-32,-54 32,-54 18,-36 -18,-36" fill="#DC2626" />
+          <rect x="-40" y="-36" width="80" height="72" rx="12" fill="#B91C1C" stroke="#FDE68A" strokeWidth="3" />
+          {/* Wrapped sweets inside */}
+          <circle cx="-16" cy="-6" r="11" fill="#FDE047" />
+          <circle cx="15" cy="-10" r="11" fill="#34D399" />
+          <circle cx="0" cy="14" r="11" fill="#F97316" />
+          <text x="0" y="68" textAnchor="middle" fill="#FEF08A" fontFamily="SF Mono, Menlo, monospace" fontSize="17" fontWeight="800">
+            1 CANDY BAG
+          </text>
+        </g>
+
+        {/* Subtle scanning grid */}
+        <line x1="120" y1={interpolate(p, [0, 1], [290, 760])} x2="880" y2={interpolate(p, [0, 1], [290, 760])} stroke="#34D399" strokeWidth="2" opacity="0.22" />
+      </svg>
+
+      {/* Top Survival Inventory HUD */}
+      <div
+        style={{
+          position: 'absolute',
+          left: layout.padX,
+          right: layout.padX,
+          top: layout.isVertical ? 150 : 102,
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: 14,
+        }}
+      >
+        <div style={{ padding: '14px 18px', borderRadius: 12, background: 'rgba(127, 29, 29, 0.55)', border: '1px solid #EF4444' }}>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 15, color: '#FECACA' }}>INJURIES</div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 22, fontWeight: 900, color: '#FFFFFF', marginTop: 4 }}>
+            BROKEN COLLARBONE
+          </div>
+        </div>
+        <div style={{ padding: '14px 18px', borderRadius: 12, background: theme.bgCard, border: '1px solid #F59E0B' }}>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 15, color: '#FDE68A' }}>11-DAY RATIONS</div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 22, fontWeight: 900, color: '#FEF08A', marginTop: 4 }}>
+            1 BAG OF CANDY
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Scene 6 (NEW): Day 10 Wooden Shelter — Pouring Gasoline Into Her Infected Wound to Flush Out 35 Maggots
+ */
+export const JulianeGasolineAnim: React.FC<{ sceneFrames: number }> = ({ sceneFrames }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+
+  const p = interpolate(frame, [0, Math.max(sceneFrames, 1)], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const pourStart = 0.25;
+  const pourProgress = interpolate(p, [pourStart, 0.92], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const canTilt = interpolate(p, [0.1, 0.3], [0, 48], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const larvaeRemaining = Math.max(0, Math.round(35 * (1 - pourProgress)));
+  const isCleared = larvaeRemaining === 0;
+
+  return (
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, #2B170A 0%, #090C0A 78%)' }}>
+      <svg viewBox="0 0 1000 1000" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+        {/* Wooden shelter plank texture background */}
+        {[180, 310, 440, 570, 700, 830].map((y, i) => (
+          <line key={i} x1="0" y1={y} x2="1000" y2={y} stroke="#451A03" strokeWidth="3" opacity="0.35" />
+        ))}
+
+        {/* Red Metal Gasoline Jerrycan Tilting to Pour */}
+        <g transform={`translate(350, 370) rotate(${canTilt})`}>
+          {/* Jerrycan handle */}
+          <path d="M -55 -88 L 30 -88 L 30 -64 L -55 -64 Z" fill="none" stroke="#991B1B" strokeWidth="10" strokeLinejoin="round" />
+          {/* Spout */}
+          <polygon points="48,-76 92,-94 102,-74 56,-54" fill="#CBD5E1" stroke="#475569" strokeWidth="3" />
+          {/* Jerrycan body */}
+          <rect x="-72" y="-64" width="144" height="168" rx="14" fill="#DC2626" stroke="#FCA5A5" strokeWidth="4" />
+          {/* Embossed X on jerrycan */}
+          <line x1="-42" y1="-26" x2="42" y2="66" stroke="#991B1B" strokeWidth="10" strokeLinecap="round" />
+          <line x1="42" y1="-26" x2="-42" y2="66" stroke="#991B1B" strokeWidth="10" strokeLinecap="round" />
+          <text x="0" y="26" textAnchor="middle" fill="#FEF2F2" fontFamily="SF Mono, Menlo, monospace" fontSize="22" fontWeight="900">
+            GASOLINE
+          </text>
+        </g>
+
+        {/* Animated Amber Gasoline Droplets Pouring Down Into Wound Zone */}
+        {p > pourStart
+          ? [0, 1, 2, 3, 4, 5].map((d) => {
+              const t = ((frame * 0.065 + d * 0.17) % 1);
+              const dx = interpolate(t, [0, 1], [472, 540]);
+              const dy = interpolate(t, [0, 1], [375, 650]);
+              return (
+                <ellipse
+                  key={d}
+                  cx={dx}
+                  cy={dy}
+                  rx="7"
+                  ry="14"
+                  fill="#F59E0B"
+                  opacity={1 - Math.abs(t - 0.5) * 0.4}
+                />
+              );
+            })
+          : null}
+
+        {/* Medical Bio-Alert Target Ring Below */}
+        <g transform="translate(540, 680)">
+          <circle
+            cx="0"
+            cy="0"
+            r="142"
+            fill={isCleared ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.14)'}
+            stroke={isCleared ? '#34D399' : '#EF4444'}
+            strokeWidth="4"
+            strokeDasharray="16 10"
+          />
+          <circle cx="0" cy="0" r="96" fill="#130D0A" stroke={isCleared ? '#6EE7B7' : '#F97316'} strokeWidth="3" />
+
+          {/* Stylized amber bio-dots flushing outward as gasoline pours */}
+          {Array.from({ length: 14 }, (_, idx) => {
+            const angle = (idx / 14) * Math.PI * 2 + p * 0.8;
+            const threshold = idx / 14;
+            const flushed = pourProgress > threshold;
+            const dist = flushed ? interpolate(pourProgress - threshold, [0, 0.25], [42, 165], { extrapolateRight: 'clamp' }) : 28 + (idx % 3) * 18;
+            const dotAlpha = flushed ? interpolate(pourProgress - threshold, [0, 0.25], [0.95, 0], { extrapolateRight: 'clamp' }) : 0.9;
+            return (
+              <circle
+                key={idx}
+                cx={Math.cos(angle) * dist}
+                cy={Math.sin(angle) * dist}
+                r="7"
+                fill="#FDE047"
+                opacity={dotAlpha}
+              />
+            );
+          })}
+
+          <text x="0" y="-8" textAnchor="middle" fill={isCleared ? '#6EE7B7' : '#FCA5A5'} fontFamily="SF Mono, Menlo, monospace" fontSize="22" fontWeight="900">
+            {isCleared ? 'WOUND FLUSHED' : 'INFECTED WOUND'}
+          </text>
+          <text x="0" y="24" textAnchor="middle" fill="#E2E8F0" fontFamily="SF Mono, Menlo, monospace" fontSize="17">
+            {isCleared ? "FATHER'S FIELD TRICK" : 'POURING FUEL...'}
+          </text>
+        </g>
+      </svg>
+
+      {/* Top Day-10 Medical Telemetry HUD */}
+      <div
+        style={{
+          position: 'absolute',
+          left: layout.padX,
+          right: layout.padX,
+          top: layout.isVertical ? 150 : 102,
+          padding: '16px 22px',
+          borderRadius: 14,
+          background: isCleared ? 'rgba(6, 78, 59, 0.72)' : 'rgba(127, 29, 29, 0.62)',
+          border: `2px solid ${isCleared ? '#34D399' : '#EF4444'}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 16, color: isCleared ? '#A7F3D0' : '#FECACA', letterSpacing: '0.14em' }}>
+            DAY 10 • WOODEN SHELTER
+          </div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 18, color: '#F8FAFC', marginTop: 2 }}>
+            GASOLINE FIELD REMEDY
+          </div>
+        </div>
+        <div style={{ textAlign: 'right' }}>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 40, fontWeight: 900, color: isCleared ? '#6EE7B7' : '#FEF08A', lineHeight: 1 }}>
+            {larvaeRemaining}
+          </div>
+          <div style={{ fontFamily: theme.fontMono, fontSize: 13, color: '#CBD5E1', marginTop: 2 }}>
+            {isCleared ? 'CLEARED' : 'MAGGOTS'}
+          </div>
         </div>
       </div>
     </AbsoluteFill>

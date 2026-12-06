@@ -25,44 +25,67 @@
       "animationId": "juliane-lightning",
       "badge": "DEC 24, 1971 • PERU • 10,000 FT",
       "sfx": [
-        { "type": "impact-boom", "atSceneSec": 0.02, "volume": 0.58 },
-        { "type": "alarm-beep", "atSceneSec": 2.2, "volume": 0.30 }
+        { "type": "impact-boom", "atSceneSec": 0.02, "volume": 0.56 },
+        { "type": "alarm-beep", "atSceneSec": 2.4, "volume": 0.28 }
       ],
-      "narration": "A bolt of lightning ripped her plane apart in mid-air—and sent a seventeen-year-old girl plunging ten thousand feet straight into the Amazon rainforest."
+      "narration": "On Christmas Eve nineteen seventy-one, lightning tore LANSA Flight five-oh-eight apart in mid-air. Her mother whispered, 'Now it's all over'—before seventeen-year-old Juliane Koepcke plunged ten thousand feet into the Amazon."
     },
     {
       "id": "ten-thousand-ft-fall",
       "type": "animated-scene",
       "animationId": "juliane-fall",
-      "badge": "LANSA FLIGHT 508 • FREE FALL",
+      "badge": "LANSA FLIGHT 508 • AUTOROTATION",
       "sfx": [
-        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.35 },
-        { "type": "riser", "atSceneSec": 5.6, "volume": 0.38 },
-        { "type": "impact-boom", "atSceneSec": 7.3, "volume": 0.55 }
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.34 },
+        { "type": "riser", "atSceneSec": 5.2, "volume": 0.36 },
+        { "type": "impact-boom", "atSceneSec": 7.1, "volume": 0.54 }
       ],
-      "narration": "Still strapped into her row of three seats, Juliane Koepcke spiraled two miles down through thunderclouds until the thick jungle canopy broke her fall."
+      "narration": "Strapped to her three-seat row, the bench spun like a helicopter blade—slowing her fall until thick jungle vines cushioned the impact."
     },
     {
-      "id": "alone-in-amazon",
+      "id": "wreckage-candy",
+      "type": "animated-scene",
+      "animationId": "juliane-wreckage",
+      "badge": "CRASH SITE • 1 BAG OF CANDY",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "heartbeat", "atSceneSec": 1.1, "volume": 0.40 }
+      ],
+      "narration": "Waking up hours later with a broken collarbone, lost glasses, and one shoe, her only food in the wreckage was a single bag of Christmas candy."
+    },
+    {
+      "id": "fourteen-survivors-rule",
       "type": "animated-scene",
       "animationId": "juliane-jungle",
-      "badge": "92 ON BOARD • 1 SURVIVOR",
+      "badge": "14 STAYED • 1 WALKED OUT",
       "sfx": [
         { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
-        { "type": "heartbeat", "atSceneSec": 1.2, "volume": 0.42 }
+        { "type": "tick-tock", "atSceneSec": 2.0, "volume": 0.32 }
       ],
-      "narration": "Out of ninety-two people on board, she was the only survivor. She woke up with a broken collarbone, one missing shoe, and zero food—remembering her father's single rule: follow water downstream."
+      "narration": "Fourteen others survived the crash but waited for help. Remembering her biologist father's rule, Juliane walked away alone to follow water downstream."
     },
     {
-      "id": "eleven-days-river",
+      "id": "ten-days-river",
       "type": "animated-scene",
       "animationId": "juliane-river",
-      "badge": "11 DAYS ALONE • SHEBONYA RIVER",
+      "badge": "10 DAYS ALONE • SHEBONYA RIVER",
       "sfx": [
         { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
-        { "type": "water-splash", "atSceneSec": 2.0, "volume": 0.36 }
+        { "type": "water-splash", "atSceneSec": 1.8, "volume": 0.35 }
       ],
-      "narration": "For eleven brutal days she waded past caimans and piranhas while rescue planes flew right over her head, blinded by the dense jungle canopy."
+      "narration": "For ten brutal days she waded past caimans and piranhas while rescue planes roared overhead, blinded by the dense rainforest canopy."
+    },
+    {
+      "id": "gasoline-wound",
+      "type": "animated-scene",
+      "animationId": "juliane-gasoline",
+      "badge": "DAY 10 • GASOLINE REMEDY",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "heartbeat", "atSceneSec": 1.0, "volume": 0.42 },
+        { "type": "static-burst", "atSceneSec": 5.2, "volume": 0.24 }
+      ],
+      "narration": "On day ten she found a wooden shelter with a jug of gasoline—pouring fuel straight into her own infected shoulder wound to flush out thirty-five maggots."
     },
     {
       "id": "wooden-hut-loop",
@@ -71,9 +94,9 @@
       "badge": "DAY 11 • RESCUED ALIVE",
       "sfx": [
         { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
-        { "type": "impact-boom", "atSceneSec": 4.2, "volume": 0.42 }
+        { "type": "impact-boom", "atSceneSec": 4.2, "volume": 0.40 }
       ],
-      "narration": "On day eleven, she discovered a wooden river hut where local lumberjacks found her and carried her to safety—completing the most impossible survival story since..."
+      "narration": "The next morning, local lumberjacks found her and carried her downriver to safety—completing history's most impossible survival story, which all began..."
     }
   ]
 }
