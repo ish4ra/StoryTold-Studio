@@ -13,6 +13,13 @@ import {
   ApolloReentryAnim,
   ApolloSplashdownAnim,
 } from '../animations/apollo13/ApolloActTwo';
+import {
+  JulianeFallAnim,
+  JulianeJungleAnim,
+  JulianeLightningAnim,
+  JulianeRescueAnim,
+  JulianeRiverAnim,
+} from '../animations/juliane/JulianeScenes';
 import { useStoryTheme } from '../../theme';
 
 export interface AnimatedSceneProps {
@@ -28,6 +35,11 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'apollo13-moon-slingshot': ApolloMoonSlingshotAnim,
   'apollo13-reentry': ApolloReentryAnim,
   'apollo13-splashdown': ApolloSplashdownAnim,
+  'juliane-lightning': JulianeLightningAnim,
+  'juliane-fall': JulianeFallAnim,
+  'juliane-jungle': JulianeJungleAnim,
+  'juliane-river': JulianeRiverAnim,
+  'juliane-rescue': JulianeRescueAnim,
 };
 
 export const AnimatedStoryScene: React.FC<{

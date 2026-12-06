@@ -1,0 +1,79 @@
+{
+  "id": "juliane-koepcke-shorts",
+  "channelName": "STORYTOLD",
+  "title": "Juliane Koepcke — The Girl Who Fell 10,000 Feet Into the Amazon",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "pacing": "shorts",
+  "seamlessLoop": true,
+  "autoSfx": true,
+  "viralMotion": true,
+  "hookBanner": "FELL 10,000 FT — WALKED OUT ALIVE",
+  "musicStyle": "snowfall",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.30,
+    "duckedVolume": 0.13
+  },
+  "themePreset": "misty-mountain",
+  "captionStyle": "viral-pop",
+  "scenes": [
+    {
+      "id": "lightning-hook",
+      "type": "animated-scene",
+      "animationId": "juliane-lightning",
+      "badge": "DEC 24, 1971 • PERU • 10,000 FT",
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.02, "volume": 0.58 },
+        { "type": "alarm-beep", "atSceneSec": 2.2, "volume": 0.30 }
+      ],
+      "narration": "A bolt of lightning ripped her plane apart in mid-air—and sent a seventeen-year-old girl plunging ten thousand feet straight into the Amazon rainforest."
+    },
+    {
+      "id": "ten-thousand-ft-fall",
+      "type": "animated-scene",
+      "animationId": "juliane-fall",
+      "badge": "LANSA FLIGHT 508 • FREE FALL",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.35 },
+        { "type": "riser", "atSceneSec": 5.6, "volume": 0.38 },
+        { "type": "impact-boom", "atSceneSec": 7.3, "volume": 0.55 }
+      ],
+      "narration": "Still strapped into her row of three seats, Juliane Koepcke spiraled two miles down through thunderclouds until the thick jungle canopy broke her fall."
+    },
+    {
+      "id": "alone-in-amazon",
+      "type": "animated-scene",
+      "animationId": "juliane-jungle",
+      "badge": "92 ON BOARD • 1 SURVIVOR",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "heartbeat", "atSceneSec": 1.2, "volume": 0.42 }
+      ],
+      "narration": "Out of ninety-two people on board, she was the only survivor. She woke up with a broken collarbone, one missing shoe, and zero food—remembering her father's single rule: follow water downstream."
+    },
+    {
+      "id": "eleven-days-river",
+      "type": "animated-scene",
+      "animationId": "juliane-river",
+      "badge": "11 DAYS ALONE • SHEBONYA RIVER",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "water-splash", "atSceneSec": 2.0, "volume": 0.36 }
+      ],
+      "narration": "For eleven brutal days she waded past caimans and piranhas while rescue planes flew right over her head, blinded by the dense jungle canopy."
+    },
+    {
+      "id": "wooden-hut-loop",
+      "type": "animated-scene",
+      "animationId": "juliane-rescue",
+      "badge": "DAY 11 • RESCUED ALIVE",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "impact-boom", "atSceneSec": 4.2, "volume": 0.42 }
+      ],
+      "narration": "On day eleven, she discovered a wooden river hut where local lumberjacks found her and carried her to safety—completing the most impossible survival story since..."
+    }
+  ]
+}

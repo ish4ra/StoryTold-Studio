@@ -145,7 +145,7 @@ const HookBannerOverlay: React.FC<{ text: string }> = ({ text }) => {
     <div
       style={{
         position: 'absolute',
-        top: layout.isVertical ? 235 : 140,
+        top: layout.isVertical ? 264 : 184,
         left: layout.padX,
         right: layout.padX,
         display: 'flex',

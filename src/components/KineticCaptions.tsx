@@ -92,7 +92,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'baseline',
-          gap: '10px 18px',
+          gap: styleMode === 'viral-pop' ? '14px 28px' : '10px 18px',
           padding: '10px 20px',
           maxWidth: layout.isVertical ? '94%' : '76%',
         }
@@ -159,9 +159,9 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
               const wordPop = spring({
                 frame: Math.max(0, frame - Math.floor(w.startSec * fps)),
                 fps,
-                config: { damping: 11, stiffness: 360, mass: 0.4 },
+                config: { damping: 16, stiffness: 320, mass: 0.45 },
               });
-              wordScale = interpolate(wordPop, [0, 1], [1.0, 1.13]);
+              wordScale = interpolate(wordPop, [0, 1], [1.0, 1.09]);
             } else {
               wordScale = styleMode === 'bold-impact' ? 1.1 : 1.04;
             }
@@ -206,7 +206,11 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
                     : isActive
                       ? `0 0 22px ${accentHex}66, 0 4px 16px rgba(0,0,0,0.95)`
                       : '0 4px 16px rgba(0,0,0,0.96), 0 1px 4px rgba(0,0,0,0.95)',
-                transform: `scale(${wordScale})`,
+                transform:
+                  styleMode === 'viral-pop' && isActive
+                    ? `translateY(-4px) scale(${wordScale})`
+                    : `scale(${wordScale})`,
+                padding: styleMode === 'viral-pop' ? '0 3px' : undefined,
                 display: 'inline-block',
               }}
             >
