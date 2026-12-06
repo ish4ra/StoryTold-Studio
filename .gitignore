@@ -11,5 +11,9 @@ public/audio/music/*.wav
 public/audio/music/*.mp3
 public/audio/music/*.m4a
 public/audio/music/*.ogg
+public/archival/**/*.mp4
+public/archival/**/*.mov
+public/archival/**/*.webm
+public/archival/**/*.mkv
 __pycache__/
 *.pyc

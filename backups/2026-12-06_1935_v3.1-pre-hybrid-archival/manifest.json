@@ -1,0 +1,14 @@
+{
+  "label": "v3.1-pre-hybrid-archival",
+  "createdAt": "2026-12-06T19:35:56.876347",
+  "files": [
+    "src/StoryToldVideo.tsx",
+    "src/Root.tsx",
+    "src/theme.tsx",
+    "src/types/episode.ts",
+    "src/components/KineticCaptions.tsx",
+    "src/components/CinematicOverlay.tsx",
+    "scripts/build_episode.py",
+    "package.json"
+  ]
+}

@@ -163,6 +163,7 @@ storytold-studio/
 │   ├── apollo-13-animated.json  # Full 2m 38s custom 2D animated episode
 │   ├── flight-19-full.json      # Full vintage-archive historical episode
 │   └── mh370-teaser.json        # Modern-radar hybrid showcase
+├── public/archival/             # Hybrid real archival photos & public-domain clips (videos gitignored)
 ├── public/audio/music/          # Drop external copyright-free MP3/WAV tracks here (gitignored)
 ├── scripts/
 │   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & music swap
@@ -171,8 +172,9 @@ storytold-studio/
 │   └── backup_snapshot.py       # Timestamped core-engine backup snapshots
 ├── src/
 │   ├── components/
-│   │   ├── animations/          # Custom 2D SVG animation modules (e.g. apollo13/)
-│   │   ├── scenes/              # 9 responsive scene templates
+│   │   ├── animations/          # Custom 2D SVG animation modules (apollo13/, juliane/)
+│   │   ├── scenes/              # 10 responsive scene templates (incl. archival-clip & animated-scene)
+│   │   ├── ArchivalProofOverlay.tsx  # Picture-in-Picture real archival evidence card overlay
 │   │   ├── CinematicOverlay.tsx
 │   │   └── KineticCaptions.tsx
 │   ├── theme.tsx                # 7 theme presets & responsive layout system

@@ -123,7 +123,44 @@ export type SceneType =
   | 'chapter-beat'
   | 'evidence-card'
   | 'split-reveal'
-  | 'animated-scene';
+  | 'animated-scene'
+  | 'archival-clip';
+
+export type ArchivalMediaType = 'photo' | 'video';
+
+export interface ArchivalCallout {
+  /** Normalized 0..100 horizontal focus coordinate for pulsing red tactical target ring */
+  x?: number;
+  /** Normalized 0..100 vertical focus coordinate */
+  y?: number;
+  /** Circle radius in px (default 76) */
+  radius?: number;
+  /** Short callout tag next to focus circle (e.g. "ACTUAL WRECKAGE • 1971") */
+  label?: string;
+  /** Optional Johnny-Harris-style animated yellow highlighter headline bar */
+  highlightHeadline?: string;
+}
+
+export interface ProofOverlay {
+  /** Relative path under public/, e.g. "archival/juliane/real-survivor.jpg" or ".mp4" */
+  src: string;
+  /** 'photo' (default) or 'video' */
+  mediaType?: ArchivalMediaType;
+  /** Short bold evidence caption strip on the PiP card (e.g. "REAL PHOTO • DEC 1971") */
+  caption: string;
+  /** Clean small attribution (e.g. "Wikimedia Commons" or "NASA Public Domain") */
+  sourceCredit?: string;
+  /** Seconds from scene start when the evidence card springs in (default 1.0) */
+  startSec?: number;
+  /** How many seconds the evidence card stays visible (default 3.0) */
+  durationSec?: number;
+  /** Placement in safe frame area (default 'top-right') */
+  position?: 'top-right' | 'top-left' | 'bottom-right' | 'center-pop';
+  /** Subtle polaroid/dossier tilt angle in degrees (default -2.4) */
+  tiltDeg?: number;
+  /** Optional start offset for video PiP in seconds */
+  trimStartSec?: number;
+}
 
 export interface BaseScene {
   id: string;
@@ -132,6 +169,8 @@ export interface BaseScene {
   narration: string;
   /** Optional authentic archival audio clip played inside this scene (narrator pauses & music ducks) */
   audioClip?: ArchivalAudioClip;
+  /** Optional Picture-in-Picture real archival photo/clip popping onto ANY scene (ideal over 2D animations!) */
+  proofOverlay?: ProofOverlay;
   /** Optional sound effect cues synced to moments inside this scene */
   sfx?: SfxCue[];
   /** Optional explicit minimum duration in seconds */
@@ -236,6 +275,38 @@ export interface AnimatedStoryScene extends BaseScene {
   captionNote?: string;
 }
 
+export interface ArchivalClipScene extends BaseScene {
+  type: 'archival-clip';
+  /** Relative path under public/, e.g. "archival/nasa/apollo13-launch.mp4" or "archival/juliane.jpg" */
+  src: string;
+  /** 'photo' | 'video' */
+  mediaType: ArchivalMediaType;
+  /** Optional motion for photos (default 'zoom-in') */
+  motion?: 'zoom-in' | 'zoom-out' | 'pan-right' | 'pan-left';
+  /** Archival stamp pill (e.g. "REAL FOOTAGE • NASA 1970" or "ARCHIVAL PHOTO • 1971") */
+  eraLabel?: string;
+  /** Optional bold headline shown in top dossier bar */
+  title?: string;
+  /** Optional concise context line under title */
+  subtitle?: string;
+  /** Clean source credit pill (e.g. "SOURCE: NASA / PUBLIC DOMAIN" or "SOURCE: WIKIMEDIA COMMONS") */
+  sourceCredit?: string;
+  /** Color grade look: 'authentic' | 'vintage-bw' | 'film-warm' | 'tactical-dark' */
+  filterMode?: 'authentic' | 'vintage-bw' | 'film-warm' | 'tactical-dark';
+  /** Video trim start in seconds (for mediaType: 'video') */
+  trimStartSec?: number;
+  /** Video playback speed (default 1.0) */
+  playbackRate?: number;
+  /** Mute real clip audio so narration stays clean (default true) */
+  muted?: boolean;
+  /** Volume if muted === false (default 0.35) */
+  volume?: number;
+  /** Optional animated tactical target ring & yellow highlighter headline sweep */
+  callout?: ArchivalCallout;
+  /** Crisp 6-frame archival camera-shutter flash on scene entry (default true for photos) */
+  cameraFlash?: boolean;
+}
+
 export type EpisodeScene =
   | TitleCardScene
   | IllustratedScene
@@ -245,7 +316,8 @@ export type EpisodeScene =
   | ChapterBeatScene
   | EvidenceCardScene
   | SplitRevealScene
-  | AnimatedStoryScene;
+  | AnimatedStoryScene
+  | ArchivalClipScene;
 
 export interface MusicDuckingConfig {
   enabled: boolean;

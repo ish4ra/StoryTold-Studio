@@ -800,13 +800,24 @@ def build_episode(
                         combined_pcm.extend(b"\x00\x00" * int(SR * clip_dur))
                         cursor_sec += clip_dur
 
-                # Auto-attach viral SFX (hook impact on scene 1, crisp whoosh on cuts)
+                # Auto-attach viral SFX (hook impact on scene 1, whoosh on cuts, camera-shutter on archival proof)
                 if auto_sfx:
                     existing_sfx = list(scene.get("sfx") or [])
                     if idx == 0 and not any(c.get("atSceneSec", 0) <= 0.1 for c in existing_sfx):
                         existing_sfx.insert(0, {"type": "impact-boom", "atSceneSec": 0.02, "volume": 0.45})
                     elif idx > 0 and not any(c.get("atSceneSec", 0) <= 0.1 for c in existing_sfx):
-                        existing_sfx.insert(0, {"type": "whoosh", "atSceneSec": 0.0, "volume": 0.28})
+                        if scene.get("type") == "archival-clip" and scene.get("mediaType") == "photo":
+                            existing_sfx.insert(0, {"type": "camera-shutter", "atSceneSec": 0.02, "volume": 0.42})
+                        else:
+                            existing_sfx.insert(0, {"type": "whoosh", "atSceneSec": 0.0, "volume": 0.28})
+
+                    # Auto-attach subtle camera shutter when a PiP archival proof card pops onto a 2D scene
+                    proof = scene.get("proofOverlay")
+                    if proof and proof.get("src"):
+                        pop_t = float(proof.get("startSec", 1.0))
+                        if not any(abs(float(c.get("atSceneSec", -99)) - pop_t) < 0.25 for c in existing_sfx):
+                            existing_sfx.append({"type": "camera-shutter", "atSceneSec": round(pop_t, 3), "volume": 0.36})
+
                     scene["sfx"] = existing_sfx
 
                 # Tight 0.12s cuts & 0.16s seamless loop tail for Shorts vs cinematic breathing

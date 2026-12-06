@@ -20,6 +20,8 @@ import { ChapterBeatScene } from './components/scenes/ChapterBeatScene';
 import { EvidenceCardScene } from './components/scenes/EvidenceCardScene';
 import { SplitRevealScene } from './components/scenes/SplitRevealScene';
 import { AnimatedStoryScene } from './components/scenes/AnimatedStoryScene';
+import { ArchivalClipScene } from './components/scenes/ArchivalClipScene';
+import { ArchivalProofOverlay } from './components/ArchivalProofOverlay';
 import { KineticCaptions } from './components/KineticCaptions';
 import { CinematicOverlay } from './components/CinematicOverlay';
 
@@ -107,6 +109,9 @@ const SceneWrapper: React.FC<{
     case 'animated-scene':
       content = <AnimatedStoryScene scene={scene} sceneFrames={sceneFrames} />;
       break;
+    case 'archival-clip':
+      content = <ArchivalClipScene scene={scene} sceneFrames={sceneFrames} />;
+      break;
   }
 
   return (
@@ -117,6 +122,7 @@ const SceneWrapper: React.FC<{
       }}
     >
       {content}
+      {scene.proofOverlay ? <ArchivalProofOverlay overlay={scene.proofOverlay} /> : null}
     </AbsoluteFill>
   );
 };
