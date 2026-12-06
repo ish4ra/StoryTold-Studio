@@ -6,13 +6,15 @@
   <img src="https://img.shields.io/badge/Remotion-4.x-38BDF8?style=flat-square&logo=react&logoColor=white" alt="Remotion 4" />
   <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Formats-9%3A16_%26_16%3A9-F97316?style=flat-square" alt="Dual Aspect Ratios" />
+  <img src="https://img.shields.io/badge/Scenes-10_Templates-A855F7?style=flat-square" alt="10 Scene Templates" />
   <img src="https://img.shields.io/badge/Themes-7_Presets-D9A441?style=flat-square" alt="7 Theme Presets" />
+  <img src="https://img.shields.io/badge/Music-20_Original_Scores-EC4899?style=flat-square" alt="20 Original Copyright-Free Scores" />
   <img src="https://img.shields.io/badge/Audio-ElevenLabs_%7C_Gemini_TTS_%7C_Kokoro-10B981?style=flat-square" alt="Multi-Provider TTS" />
   <img src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" alt="MIT License" />
 </p>
 
 <p align="center">
-  Turn structured JSON storyboards and custom 2D vector scenes into <strong>1–3 minute animated documentaries</strong> in both <strong>9:16 Vertical</strong> (TikTok / Reels / Shorts) and <strong>16:9 Landscape</strong> (YouTube) — rendered 100% locally with zero cloud-rendering fees.
+  Turn structured JSON storyboards, custom 2D vector animations, and verified archival media into <strong>high-retention Shorts (50–75s) and long-form documentaries</strong> in both <strong>9:16 Vertical</strong> (TikTok / Reels / Shorts) and <strong>16:9 Landscape</strong> (YouTube) — rendered 100% locally with zero cloud-rendering fees.
 </p>
 
 <p align="center">
@@ -26,11 +28,11 @@
 ## Visual Showcase
 
 ### Live 2D Animated Scenes & Multi-Theme Presets
-> One reusable Remotion engine — auto-playing real rendered scenes across **Apollo Space**, **Vintage 1945 Archive**, and **Modern Radar** aesthetics.
+> One reusable Remotion engine — auto-playing real rendered scenes across **Apollo Space**, **Misty Mountain (Viral Shorts)**, and **Vintage 1945 Archive** aesthetics.
 
-| Apollo 13 — 2D Cutaway Explosion (`apollo-space`) | Apollo 13 — 2,760°C Reentry Blackout (`apollo-space`) | Flight 19 — Naval Chart (`vintage-archive`) |
+| Apollo 13 — 2D Cutaway Explosion (`apollo-space`) | Juliane Koepcke — 10,000 FT Drop (`misty-mountain`) | Flight 19 — Naval Chart (`vintage-archive`) |
 | :---: | :---: | :---: |
-| ![Apollo 13 Cutaway Explosion](docs/previews/apollo-explosion.gif) | ![Apollo 13 Fiery Reentry](docs/previews/apollo-reentry.gif) | ![Flight 19 Vintage Chart](docs/previews/vintage-chart.gif) |
+| ![Apollo 13 Cutaway Explosion](docs/previews/apollo-explosion.gif) | ![Juliane Koepcke 10,000 FT Autorotation Drop](docs/previews/juliane-fall.gif) | ![Flight 19 Vintage Chart](docs/previews/vintage-chart.gif) |
 
 ### 16:9 Landscape Documentary Output
 
@@ -47,9 +49,10 @@ flowchart LR
     A["Episode Storyboard\n(episodes/*.json)"] --> B["Audio & Sync Builder\n(scripts/build_episode.py)"]
     B --> C["Voiceover Provider\nElevenLabs / Gemini 2.5 TTS\nKokoro Local / External MP3"]
     B --> D["Exact Word Sync\nNative Timestamps or\nLocal faster-whisper"]
-    B --> E["Snowfall Ambient Synth\nor Custom Music + Ducking"]
+    B --> E["20 Procedural Scores\nor Custom MP3 + 9 SFX"]
+    M["Hybrid Archival Media\n(public/archival/)"] --> G
     C & D & E --> F["Synced Manifest\n(src/data/active-episode.json)"]
-    F --> G["Remotion Studio\nLive Frame Scrubbing"]
+    F --> G["Remotion Studio\n2D SVG + Archival Hybrid"]
     G --> H["9:16 Vertical MP4\n(1080×1920)"]
     G --> I["16:9 Landscape MP4\n(1920×1080)"]
 ```
@@ -58,12 +61,13 @@ flowchart LR
 
 ## Core Capabilities
 
-### 9 Modular Scene Templates (`src/components/scenes/`)
-Every scene adapts cleanly to both **9:16** and **16:9** safe zones:
+### 10 Modular Scene Templates (`src/components/scenes/`)
+Every scene adapts cleanly to both **9:16** and **16:9** safe zones and supports optional Picture-in-Picture **`proofOverlay`** archival cards:
 
 | Scene Type | Use Case | Highlights |
 | :--- | :--- | :--- |
-| `animated-scene` | **Custom 2D animated storytelling** | Code-driven SVG vector worlds (spacecraft cutaways, orbital slingshots, explosions, reentry plasma, ocean waves — zero static slideshows) |
+| `animated-scene` | **Custom 2D animated storytelling** | Code-driven SVG vector worlds (spacecraft cutaways, lightning strikes, autorotation drops, explosions, jungle survival — zero static slideshows) |
+| `archival-clip` | **Real photos & public-domain footage** | `<OffthreadVideo>` & Ken Burns archival photos with shutter flash, blinking era stamp, tactical red focus ring (`callout`), yellow highlighter sweep & source credit pill |
 | `radar-map` | Flight, naval & search tracks | Animated SVG radar sweep, moving beacon, anomaly alerts, live telemetry HUD |
 | `radio-transcript` | ATC, NASA & distress calls | Real frequency spectrum (`@remotion/media-utils`) for archival clips, speaker cards, flatline signal-loss state |
 | `title-card` | Documentary hook opener | Animated radar rings / vintage compass rose, case-file stamp, glowing divider |
@@ -71,9 +75,15 @@ Every scene adapts cleanly to both **9:16** and **16:9** safe zones:
 | `evidence-card` | Investigative dossiers | Framed evidence visual, case badge, staggered verified facts & source citation |
 | `split-reveal` | Contrasts & turning points | Dual-panel comparison (stacked on 9:16, side-by-side on 16:9) |
 | `timeline-stat` | Scale, impact & chronology | Animated number counters + chronological milestone cards |
-| `illustrated-scene` | Narrative art & archival photos | 2.5D Ken Burns camera motion, atmospheric particles, stat cards & outro CTA |
+| `illustrated-scene` | Narrative art & atmospheric plates | 2.5D Ken Burns camera motion, atmospheric particles, stat cards & outro CTA |
 
-### 7 Built-In Story Theme Presets (`themePreset`) & 4 Caption Styles (`captionStyle`)
+### v3.2 Hybrid Archival Evidence Mode (`public/archival/`)
+Switch seamlessly between **pure 2D animation**, **full-frame real archival footage/photos**, or **hybrid 70/30 documentary storytelling**:
+- **Full-Frame `archival-clip` Scenes:** Layer Ken Burns motion, 4 documentary color grades (`authentic`, `vintage-bw`, `film-warm`, `tactical-dark`), pulsing red focus rings, animated yellow highlighter bars, and clean `SOURCE` pills over NASA, Wikimedia Commons, Internet Archive, or Pexels/Pixabay media.
+- **Picture-in-Picture `proofOverlay` Cards:** Pop a tilted real archival photo or looping video card onto **any** 2D `animated-scene` mid-narration (with automatic `camera-shutter` SFX) to trigger instant *"this actually happened"* viewer curiosity.
+- See [`public/archival/README.md`](public/archival/README.md) for copyright-safe sources and ready-to-copy JSON snippets.
+
+### 7 Built-In Story Theme Presets (`themePreset`) & 5 Caption Styles (`captionStyle`)
 
 | Theme Preset | Best For | Visual Identity |
 | :--- | :--- | :--- |
@@ -81,26 +91,37 @@ Every scene adapts cleanly to both **9:16** and **16:9** safe zones:
 | `modern-radar` | Modern aviation, cyber & tech mysteries | Obsidian `#060A12` + Radar Cyan `#38BDF8`, digital scanlines |
 | `vintage-archive` | 1940s / historical & naval mysteries | Warm Charcoal `#0D0A07` + Antique Brass `#D9A441`, editorial serif, compass rose & 16mm grain |
 | `abyssal-ocean` | Deep-sea survival, caves & submarines | Mariana Black-Teal `#030B0F` + Sonar Teal `#14B8A6` |
-| `misty-mountain` | Mountain crashes & alpine survival | Foggy Pine `#080D0B` + Mist Mint `#34D399` & Flare Orange `#F97316` |
+| `misty-mountain` | Rainforest, mountain crashes & alpine survival | Foggy Pine `#080D0B` + Mist Mint `#34D399` & Flare Orange `#F97316` |
 | `valor-memorial` | Historical heroes & memorials | Smoke Obsidian `#0B0809` + Honor Gold `#EAB308` & Crimson `#DC2626`, editorial serif |
 | `noir-coldcase` | True crime & unsolved cold cases | Pitch Noir `#08080A` + Cold Silver `#E2E8F0` & Case Red `#EF4444` |
 
-**Caption Styles:** `viral-pop` *(high-retention 3-word spring bounce)* · `cinema-subtitle` *(clean Netflix-style text)* · `glass-pill` · `bold-impact` · `archival-bar`
+**5 Caption Styles:** `viral-pop` *(rapid 3-word spring bounce)* · `cinema-subtitle` *(clean Netflix-style text)* · `glass-pill` · `bold-impact` · `archival-bar`
+
+### 20 Original Copyright-Free Procedural Music Presets (`scripts/music_library.py`)
+100% locally synthesized 44.1 kHz stereo documentary scores with **zero Content ID risk** across YouTube Shorts, Reels, and TikTok — plus external MP3/WAV support in [`public/audio/music/`](public/audio/music/README.md) and **zero-credit `--music-only` swapping**:
+
+| Category | Built-In Presets (`musicStyle`) |
+| :--- | :--- |
+| **Aura & Dark Synth** | `aura-dark-synth` · `aura-phonk-drift` · `aura-ethereal-void` · `aura-cyber-noir` |
+| **Mystery & Cold Case** | `mystery-pulse` · `cold-case-box` · `radar-midnight` · `unsolved-archive` |
+| **Survival & Disaster** | `survival-tension` · `storm-catastrophe` · `jungle-labyrinth` · `abyssal-dive` |
+| **Emotional & Heroic** | `snowfall` · `valor-elegy` · `aftermath-rain` · `dawn-rescue` |
+| **Space & Thriller** | `apollo-orbit` · `cosmic-horizon` · `ticking-doomsday` · `shadow-stalker` |
 
 ### v3 High-Retention Viral Shorts Engine (`"pacing": "shorts"`)
-- **Zero Dead Air Audio Trimming:** Automatically trims leading/trailing silence from every TTS clip (`trim_silence_wav`) and tightens scene cuts to `0.12s` so momentum never drops.
+- **Zero Dead Air Audio Trimming:** Strips leading/trailing silence from every TTS clip (`trim_silence_wav`) and tightens scene cuts to `0.12s` so momentum never drops.
 - **50–75s Retention Guardrail:** Warns automatically if a Shorts script exceeds the 75-second high-APV sweet spot.
 - **First-2-Second Pattern-Interrupt Hook:** Instant spring punch-in (`viralMotion`), optional bold `hookBanner`, and `0.02s` bass impact drop (`autoSfx`).
-- **Built-In Procedural SFX Library (`scripts/sfx_generator.py`):** 9 zero-copyright broadcast WAVs (`impact-boom`, `whoosh`, `alarm-beep`, `heartbeat`, `riser`, `static-burst`, `camera-shutter`, `tick-tock`, `water-splash`) synced per scene.
+- **9 Built-In Procedural Stereo SFX (`scripts/sfx_generator.py`):** `impact-boom`, `whoosh`, `alarm-beep`, `heartbeat`, `riser`, `static-burst`, `camera-shutter`, `tick-tock`, `water-splash`.
 - **Seamless Loop Mode (`seamlessLoop: true`):** Removes end fade-outs so the final phrase flows straight back into Frame 0 (boosting APV past 100%).
-- **Versioned Backups (`npm run backup`):** Automatically snapshots core engine files into `backups/<date>_<label>/` before major upgrades.
+- **Versioned Backups (`npm run backup`):** Snapshots core engine files into `backups/<date>_<label>/` before every major engine refactor.
 
 ### Multi-Provider Voiceover & Smart Audio Engine
 - **ElevenLabs (`--provider elevenlabs`)** — Real documentary voice actors (`brian`, `daniel`, `george`, `adam`, `callum`) with native `/with-timestamps` word sync.
 - **Gemini 2.5 Flash TTS (`--provider gemini`)** — Expressive human narration (`Charon`, `Fenrir`, `Orus`) with custom `voiceStylePrompt` acting direction.
 - **Kokoro-82M Local (`--provider kokoro`)** — Free offline neural TTS (`bm_george`, `am_onyx`) + local `faster-whisper` word alignment.
 - **External Human Audio (`--provider external`)** — Drop any `.mp3`/`.wav` recording and auto-sync every caption via local `faster-whisper`.
-- **Archival Audio Clips & Smart Ducking** — Attach real radio/ATC clips (`audioClip`) to pause narration, drive live frequency waveforms, and duck background music smoothly. If no custom `musicSrc` is provided, a copyright-free **Snowfall-style** dark ambient pad is synthesized automatically.
+- **Archival Audio Clips & Smart Ducking** — Attach real radio/ATC clips (`audioClip`) to pause narration, drive live frequency waveforms, and duck background music smoothly.
 
 ---
 
@@ -144,6 +165,9 @@ npm run gen:music-previews
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json --music-only --music-style aura-dark-synth
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json --music-only --music-src audio/music/track.mp3 --music-start 12.0
 
+# Create a backup snapshot before modifying core engine files
+npm run backup -- pre-feature-name
+
 # Launch interactive Remotion Studio in your browser
 npm run studio
 
@@ -158,6 +182,7 @@ npm run render:landscape   # 1920×1080 (YouTube)
 
 ```text
 storytold-studio/
+├── backups/                     # Timestamped core-engine backup snapshots
 ├── episodes/                    # Portable JSON storyboards
 │   ├── juliane-koepcke-shorts.json  # 65s high-retention 7-scene viral Short
 │   ├── apollo-13-animated.json  # Full 2m 38s custom 2D animated episode
@@ -166,7 +191,7 @@ storytold-studio/
 ├── public/archival/             # Hybrid real archival photos & public-domain clips (videos gitignored)
 ├── public/audio/music/          # Drop external copyright-free MP3/WAV tracks here (gitignored)
 ├── scripts/
-│   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & music swap
+│   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & --music-only swap
 │   ├── music_library.py         # 20 original copyright-free scores across 5 mood categories
 │   ├── sfx_generator.py         # 9 procedural stereo SFX cues
 │   └── backup_snapshot.py       # Timestamped core-engine backup snapshots
@@ -180,7 +205,7 @@ storytold-studio/
 │   ├── theme.tsx                # 7 theme presets & responsive layout system
 │   ├── StoryToldVideo.tsx       # Master composition, archival audio & ducking
 │   └── Root.tsx                 # 9:16 & 16:9 Remotion entry points
-└── docs/                        # Vector hero banner & rendered previews
+└── docs/                        # Animated SVG hero banner, social badges & live GIF previews
 ```
 
 ---
