@@ -1,0 +1,14 @@
+{
+  "label": "v3.0-pre-music-presets",
+  "createdAt": "2026-12-06T11:49:37.524500",
+  "files": [
+    "src/StoryToldVideo.tsx",
+    "src/Root.tsx",
+    "src/theme.tsx",
+    "src/types/episode.ts",
+    "src/components/KineticCaptions.tsx",
+    "src/components/CinematicOverlay.tsx",
+    "scripts/build_episode.py",
+    "package.json"
+  ]
+}

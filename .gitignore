@@ -7,5 +7,9 @@ out/
 public/audio/*.wav
 public/audio/*.mp3
 public/audio/sfx/*.wav
+public/audio/music/*.wav
+public/audio/music/*.mp3
+public/audio/music/*.m4a
+public/audio/music/*.ogg
 __pycache__/
 *.pyc

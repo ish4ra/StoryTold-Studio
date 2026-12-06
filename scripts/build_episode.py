@@ -645,9 +645,17 @@ def trim_silence_wav(
     return new_dur, shifted_words
 
 
-def build_episode(episode_path: Path, provider_override: str | None = None) -> None:
+def build_episode(
+    episode_path: Path,
+    provider_override: str | None = None,
+    music_style_override: str | None = None,
+    music_src_override: str | None = None,
+    music_start_override: float | None = None,
+    music_only: bool = False,
+) -> None:
     AUDIO_OUT_DIR.mkdir(parents=True, exist_ok=True)
     DATA_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    active_out = DATA_OUT_DIR / "active-episode.json"
 
     # Ensure built-in procedural SFX WAVs are always present
     try:
@@ -656,19 +664,27 @@ def build_episode(episode_path: Path, provider_override: str | None = None) -> N
     except Exception as exc:
         print(f"[StoryTold v3] SFX generator skipped: {exc}")
 
-    with open(episode_path, "r", encoding="utf-8") as f:
-        episode: Dict[str, Any] = json.load(f)
+    if music_only and active_out.exists():
+        with open(active_out, "r", encoding="utf-8") as f:
+            episode: Dict[str, Any] = json.load(f)
+        ep_id = episode["id"]
+        print(f"[StoryTold v3] Music-only swap for '{ep_id}' (0 TTS credits used)")
+    else:
+        with open(episode_path, "r", encoding="utf-8") as f:
+            episode = json.load(f)
 
-    ep_id = episode["id"]
-    pacing = episode.get("pacing", "cinematic")
-    is_shorts = pacing == "shorts"
-    seamless_loop = bool(episode.get("seamlessLoop", is_shorts))
-    auto_sfx = bool(episode.get("autoSfx", is_shorts))
-    ffmpeg_bin, ffmpeg_env = find_ffmpeg()
+        ep_id = episode["id"]
+        pacing = episode.get("pacing", "cinematic")
+        is_shorts = pacing == "shorts"
+        seamless_loop = bool(episode.get("seamlessLoop", is_shorts))
+        auto_sfx = bool(episode.get("autoSfx", is_shorts))
+        ffmpeg_bin, ffmpeg_env = find_ffmpeg()
 
-    # External pre-recorded voiceover mode (e.g., ElevenLabs Web / AI Studio / real mic MP3)
+    # External pre-recorded voiceover mode (skipped during --music-only swaps)
     ext_vo = episode.get("externalVoiceoverSrc")
-    if ext_vo or provider_override == "external":
+    if music_only and active_out.exists():
+        pass
+    elif ext_vo or provider_override == "external":
         if not ext_vo:
             raise ValueError("Set `externalVoiceoverSrc` (relative to public/) when using external provider.")
         src_audio = PUBLIC_DIR / ext_vo
@@ -836,32 +852,84 @@ def build_episode(episode_path: Path, provider_override: str | None = None) -> N
                 "Tighten script words (~145–175 words) to maximize 85%+ Average Percentage Viewed."
             )
 
-    # Background Music: use custom musicSrc if provided, otherwise synthesize Snowfall-style ambient
-    if not episode.get("musicSrc"):
-        music_rel = f"audio/{ep_id}-snowfall-ambient.wav"
+    # Background Music: custom external track OR 100% original procedural preset
+    if music_start_override is not None:
+        episode["musicStartSec"] = float(music_start_override)
+
+    if music_src_override:
+        src_path = PUBLIC_DIR / music_src_override
+        if not src_path.exists():
+            raise FileNotFoundError(
+                f"External music file not found under public/: {src_path} "
+                "(drop copyright-free MP3/WAV files in public/audio/music/)"
+            )
+        episode["musicSrc"] = music_src_override
+        episode["musicStyle"] = "custom"
+        episode.setdefault(
+            "musicDucking",
+            {"enabled": True, "normalVolume": 0.30, "duckedVolume": 0.13},
+        )
+        print(f"[StoryTold v3] Attached external copyright-free music: {music_src_override}")
+    elif music_style_override or not episode.get("musicSrc"):
+        from music_library import synthesize_music_preset
+
+        requested_style = music_style_override or episode.get("musicStyle", "snowfall")
+        music_rel = f"audio/{ep_id}-{requested_style}.wav"
         music_out = PUBLIC_DIR / music_rel
-        synthesize_snowfall_ambient_wav(music_out, float(episode["totalDurationSec"]) + 1.0)
+        used_style = synthesize_music_preset(
+            requested_style, music_out, float(episode["totalDurationSec"]) + 1.0
+        )
+        episode["musicStyle"] = used_style
         episode["musicSrc"] = music_rel
         episode.setdefault(
             "musicDucking",
-            {"enabled": True, "normalVolume": 0.34, "duckedVolume": 0.16},
+            {"enabled": True, "normalVolume": 0.32, "duckedVolume": 0.14},
         )
-        print(f"[StoryTold v2] Generated Snowfall-style dark ambient score: {music_out}")
+        print(f"[StoryTold v3] Synthesized copyright-free '{used_style}' score: {music_out}")
 
-    active_out = DATA_OUT_DIR / "active-episode.json"
     with open(active_out, "w", encoding="utf-8") as f:
         json.dump(episode, f, indent=2, ensure_ascii=False)
-    print(f"[StoryTold v2] Updated Remotion manifest: {active_out}")
+    print(f"[StoryTold v3] Updated Remotion manifest: {active_out}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build StoryTold Studio episode audio & timeline.")
-    parser.add_argument("episode", help="Path to episode JSON (e.g., episodes/flight-19-full.json)")
+    parser.add_argument("episode", help="Path to episode JSON (e.g., episodes/juliane-koepcke-shorts.json)")
     parser.add_argument(
         "--provider",
         choices=["auto", "elevenlabs", "gemini", "kokoro", "edge-tts", "external"],
         default=None,
         help="Override voiceover provider",
     )
+    parser.add_argument(
+        "--music-style",
+        choices=["snowfall", "aura-dark-synth", "mystery-pulse", "survival-tension"],
+        default=None,
+        help="Override built-in copyright-free procedural music preset",
+    )
+    parser.add_argument(
+        "--music-src",
+        type=str,
+        default=None,
+        help="Use external copyright-free MP3/WAV relative to public/ (e.g. audio/music/track.mp3)",
+    )
+    parser.add_argument(
+        "--music-start",
+        type=float,
+        default=None,
+        help="Start offset in seconds for background music track",
+    )
+    parser.add_argument(
+        "--music-only",
+        action="store_true",
+        help="Swap background music on active-episode.json without regenerating TTS (0 credits)",
+    )
     args = parser.parse_args()
-    build_episode(Path(args.episode).resolve(), provider_override=args.provider)
+    build_episode(
+        Path(args.episode).resolve(),
+        provider_override=args.provider,
+        music_style_override=args.music_style,
+        music_src_override=args.music_src,
+        music_start_override=args.music_start,
+        music_only=args.music_only,
+    )

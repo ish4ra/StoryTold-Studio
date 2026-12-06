@@ -134,8 +134,15 @@ GEMINI_API_KEY=your_google_ai_studio_key
 
 ### 4. Build Audio, Preview Live & Render MP4
 ```bash
-# Generate narration, exact word timestamps & Snowfall ambient score
-.venv/bin/python scripts/build_episode.py episodes/apollo-13-animated.json
+# Generate narration, exact word timestamps & copyright-free score
+.venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json
+
+# Audition all 4 built-in copyright-free music presets (20s stereo WAVs -> out/music-previews/)
+npm run gen:music-previews
+
+# Swap soundtrack without spending TTS credits (procedural preset OR custom MP3 in public/audio/music/)
+.venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json --music-only --music-style aura-dark-synth
+.venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json --music-only --music-src audio/music/track.mp3 --music-start 12.0
 
 # Launch interactive Remotion Studio in your browser
 npm run studio
@@ -152,11 +159,16 @@ npm run render:landscape   # 1920×1080 (YouTube)
 ```text
 storytold-studio/
 ├── episodes/                    # Portable JSON storyboards
+│   ├── juliane-koepcke-shorts.json  # 65s high-retention 7-scene viral Short
 │   ├── apollo-13-animated.json  # Full 2m 38s custom 2D animated episode
 │   ├── flight-19-full.json      # Full vintage-archive historical episode
 │   └── mh370-teaser.json        # Modern-radar hybrid showcase
+├── public/audio/music/          # Drop external copyright-free MP3/WAV tracks here (gitignored)
 ├── scripts/
-│   └── build_episode.py         # Multi-provider TTS, Whisper sync & Snowfall ambient synth
+│   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & music swap
+│   ├── music_library.py         # 4 original copyright-free scores (snowfall, aura-dark-synth, mystery-pulse, survival-tension)
+│   ├── sfx_generator.py         # 9 procedural stereo SFX cues
+│   └── backup_snapshot.py       # Timestamped core-engine backup snapshots
 ├── src/
 │   ├── components/
 │   │   ├── animations/          # Custom 2D SVG animation modules (e.g. apollo13/)

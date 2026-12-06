@@ -42,7 +42,13 @@ export interface SfxCue {
 
 export type VoiceProvider = 'elevenlabs' | 'gemini' | 'kokoro' | 'edge-tts' | 'external';
 
-export type MusicStyle = 'snowfall' | 'drone' | 'custom';
+export type MusicStyle =
+  | 'snowfall'
+  | 'aura-dark-synth'
+  | 'mystery-pulse'
+  | 'survival-tension'
+  | 'drone'
+  | 'custom';
 
 export interface WordTimestamp {
   word: string;
