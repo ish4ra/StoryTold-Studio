@@ -4,12 +4,13 @@ import {
   Audio,
   interpolate,
   Sequence,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import { EpisodeConfig, EpisodeScene } from './types/episode';
-import { StoryThemeProvider, useStoryTheme } from './theme';
+import { getSafeLayout, StoryThemeProvider, useStoryTheme } from './theme';
 import { TitleCardScene } from './components/scenes/TitleCardScene';
 import { IllustratedScene } from './components/scenes/IllustratedScene';
 import { RadarMapScene } from './components/scenes/RadarMapScene';
@@ -22,39 +23,60 @@ import { AnimatedStoryScene } from './components/scenes/AnimatedStoryScene';
 import { KineticCaptions } from './components/KineticCaptions';
 import { CinematicOverlay } from './components/CinematicOverlay';
 
-const TRANSITION_FRAMES = 12;
-
 const SceneWrapper: React.FC<{
   scene: EpisodeScene;
   sceneFrames: number;
   isFirst: boolean;
   isLast: boolean;
-}> = ({ scene, sceneFrames, isFirst, isLast }) => {
+  isShortsPacing: boolean;
+  seamlessLoop: boolean;
+  viralMotion: boolean;
+}> = ({ scene, sceneFrames, isFirst, isLast, isShortsPacing, seamlessLoop, viralMotion }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Snappier 5-frame crossfade for viral Shorts vs 12-frame cinematic dissolve for long-form
+  const transFrames = isShortsPacing ? 5 : 12;
 
   const fadeIn = isFirst
     ? 1
-    : interpolate(frame, [0, TRANSITION_FRAMES], [0, 1], {
+    : interpolate(frame, [0, transFrames], [0, 1], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       });
 
-  const fadeOut = isLast
-    ? interpolate(frame, [Math.max(0, sceneFrames - 24), sceneFrames], [1, 0], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-      })
-    : interpolate(
-        frame,
-        [Math.max(0, sceneFrames - TRANSITION_FRAMES), sceneFrames],
-        [1, 0],
-        {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        }
-      );
+  const fadeOut =
+    isLast && seamlessLoop
+      ? 1
+      : isLast
+        ? interpolate(frame, [Math.max(0, sceneFrames - 24), sceneFrames], [1, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          })
+        : interpolate(
+            frame,
+            [Math.max(0, sceneFrames - transFrames), sceneFrames],
+            [1, 0],
+            {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            }
+          );
 
   const opacity = Math.min(fadeIn, fadeOut);
+
+  // Viral micro-motion: snappy hook punch-in on scene entry + subtle 2.5s rhythm breath
+  let motionScale = 1;
+  if (viralMotion) {
+    const entrySpring = spring({
+      frame,
+      fps,
+      config: { damping: 18, stiffness: 220, mass: 0.6 },
+    });
+    const punchScale = interpolate(entrySpring, [0, 1], [isFirst ? 1.07 : 1.035, 1.0]);
+    const rhythmPulse = 1 + 0.008 * Math.sin((frame / (fps * 2.5)) * Math.PI * 2);
+    motionScale = punchScale * rhythmPulse;
+  }
 
   let content: React.ReactNode = null;
   switch (scene.type) {
@@ -87,7 +109,72 @@ const SceneWrapper: React.FC<{
       break;
   }
 
-  return <AbsoluteFill style={{ opacity }}>{content}</AbsoluteFill>;
+  return (
+    <AbsoluteFill
+      style={{
+        opacity,
+        transform: viralMotion ? `scale(${motionScale.toFixed(4)})` : undefined,
+      }}
+    >
+      {content}
+    </AbsoluteFill>
+  );
+};
+
+const HookBannerOverlay: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+
+  // Pattern-interrupt banner stays visible for first 2.4s then snaps away cleanly
+  const maxFrames = Math.round(fps * 2.4);
+  if (frame > maxFrames) return null;
+
+  const enter = spring({
+    frame,
+    fps,
+    config: { damping: 14, stiffness: 240, mass: 0.55 },
+  });
+  const exit = interpolate(frame, [maxFrames - 8, maxFrames], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: layout.isVertical ? 235 : 140,
+        left: layout.padX,
+        right: layout.padX,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        opacity: Math.min(enter, exit),
+        transform: `scale(${interpolate(enter, [0, 1], [0.88, 1])}) translateY(${interpolate(enter, [0, 1], [-18, 0])}px)`,
+      }}
+    >
+      <div
+        style={{
+          padding: '14px 26px',
+          borderRadius: 12,
+          background: `${theme.accentAlert}E6`,
+          border: `2px solid #FFFFFFCC`,
+          boxShadow: `0 12px 36px ${theme.accentAlert}88, 0 4px 18px rgba(0,0,0,0.75)`,
+          fontFamily: theme.fontDisplay,
+          fontSize: layout.isVertical ? 34 : 30,
+          fontWeight: 900,
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: '#FFFFFF',
+          textAlign: 'center',
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
 };
 
 function computeMusicVolumeAtFrame(
@@ -104,18 +191,25 @@ function computeMusicVolumeAtFrame(
     ? episode.musicDucking.duckedVolume
     : baseVol;
 
-  const edgeFade =
-    interpolate(f, [0, fps], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(f, [Math.max(0, totalFrames - fps * 2.2), totalFrames], [1, 0], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
+  // Seamless loops skip fade-out so music bridges cleanly back into frame 0
+  const fadeInSec = episode.seamlessLoop ? 0.35 : 1.0;
+  const fadeIn = interpolate(f, [0, fps * fadeInSec], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const fadeOut = episode.seamlessLoop
+    ? 1
+    : interpolate(f, [Math.max(0, totalFrames - fps * 2.2), totalFrames], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
+  const edgeFade = fadeIn * fadeOut;
 
   if (!episode.musicDucking?.enabled || !episode.speechIntervals?.length) {
     return baseVol * edgeFade;
   }
 
-  const ramp = 0.35;
+  const ramp = episode.pacing === 'shorts' ? 0.2 : 0.35;
   let duckFactor = 0;
   for (const [start, end] of episode.speechIntervals) {
     if (t >= start - ramp && t <= end + ramp) {
@@ -141,6 +235,10 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
   const theme = useStoryTheme();
   const currentSec = frame / fps;
 
+  const isShortsPacing = episode.pacing === 'shorts';
+  const seamlessLoop = Boolean(episode.seamlessLoop);
+  const viralMotion = Boolean(episode.viralMotion ?? isShortsPacing);
+
   const activeScene =
     episode.scenes.find(
       (s) =>
@@ -152,10 +250,12 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
 
   return (
     <AbsoluteFill style={{ backgroundColor: theme.bg }}>
+      {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />
       ) : null}
 
+      {/* Background Music / Snowfall Ambient Track with Smart Auto-Ducking */}
       {episode.musicSrc ? (
         <Audio
           src={staticFile(episode.musicSrc)}
@@ -164,6 +264,7 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
         />
       ) : null}
 
+      {/* Per-Scene Authentic Archival Audio Clips */}
       {episode.scenes.map((scene) => {
         if (!scene.audioClip?.src) return null;
         const clipStartFrame = Math.round(
@@ -191,6 +292,30 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
         );
       })}
 
+      {/* Per-Scene Viral SFX Layer (Impacts, Whooshes, Alarms, Risers, Splashes) */}
+      {episode.scenes.map((scene) => {
+        if (!scene.sfx || scene.sfx.length === 0) return null;
+        return scene.sfx.map((cue, cIdx) => {
+          const resolvedSrc = cue.src || (cue.type ? `audio/sfx/${cue.type}.wav` : '');
+          if (!resolvedSrc) return null;
+          const sfxStartFrame = Math.max(
+            0,
+            Math.round(((scene.startSec ?? 0) + (cue.atSceneSec ?? 0)) * fps)
+          );
+          return (
+            <Sequence
+              key={`sfx-${scene.id}-${cIdx}`}
+              from={sfxStartFrame}
+              durationInFrames={Math.round(fps * 2.5)}
+              name={`SFX ${cue.type || 'custom'} (${scene.id})`}
+            >
+              <Audio src={staticFile(resolvedSrc)} volume={cue.volume ?? 0.45} />
+            </Sequence>
+          );
+        });
+      })}
+
+      {/* Visual Scene Timeline */}
       {episode.scenes.map((scene, idx) => {
         const startFrame = Math.round((scene.startSec ?? 0) * fps);
         const endFrame = Math.round(
@@ -210,13 +335,21 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
               sceneFrames={sceneDurFrames}
               isFirst={idx === 0}
               isLast={idx === episode.scenes.length - 1}
+              isShortsPacing={isShortsPacing}
+              seamlessLoop={seamlessLoop}
+              viralMotion={viralMotion}
             />
           </Sequence>
         );
       })}
 
+      {/* Persistent Documentary HUD & Vignette */}
       <CinematicOverlay channelName={episode.channelName} badge={activeScene?.badge} />
 
+      {/* Optional First-2-Second Pattern-Interrupt Hook Banner */}
+      {episode.hookBanner ? <HookBannerOverlay text={episode.hookBanner} /> : null}
+
+      {/* Auto-Synced Word-by-Word Kinetic Captions */}
       {episode.words && episode.words.length > 0 ? (
         <KineticCaptions words={episode.words} />
       ) : null}

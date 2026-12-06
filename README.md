@@ -85,7 +85,15 @@ Every scene adapts cleanly to both **9:16** and **16:9** safe zones:
 | `valor-memorial` | Historical heroes & memorials | Smoke Obsidian `#0B0809` + Honor Gold `#EAB308` & Crimson `#DC2626`, editorial serif |
 | `noir-coldcase` | True crime & unsolved cold cases | Pitch Noir `#08080A` + Cold Silver `#E2E8F0` & Case Red `#EF4444` |
 
-**Caption Styles:** `cinema-subtitle` *(clean Netflix-style text)* · `glass-pill` · `bold-impact` · `archival-bar`
+**Caption Styles:** `viral-pop` *(high-retention 3-word spring bounce)* · `cinema-subtitle` *(clean Netflix-style text)* · `glass-pill` · `bold-impact` · `archival-bar`
+
+### v3 High-Retention Viral Shorts Engine (`"pacing": "shorts"`)
+- **Zero Dead Air Audio Trimming:** Automatically trims leading/trailing silence from every TTS clip (`trim_silence_wav`) and tightens scene cuts to `0.12s` so momentum never drops.
+- **50–75s Retention Guardrail:** Warns automatically if a Shorts script exceeds the 75-second high-APV sweet spot.
+- **First-2-Second Pattern-Interrupt Hook:** Instant spring punch-in (`viralMotion`), optional bold `hookBanner`, and `0.02s` bass impact drop (`autoSfx`).
+- **Built-In Procedural SFX Library (`scripts/sfx_generator.py`):** 9 zero-copyright broadcast WAVs (`impact-boom`, `whoosh`, `alarm-beep`, `heartbeat`, `riser`, `static-burst`, `camera-shutter`, `tick-tock`, `water-splash`) synced per scene.
+- **Seamless Loop Mode (`seamlessLoop: true`):** Removes end fade-outs so the final phrase flows straight back into Frame 0 (boosting APV past 100%).
+- **Versioned Backups (`npm run backup`):** Automatically snapshots core engine files into `backups/<date>_<label>/` before major upgrades.
 
 ### Multi-Provider Voiceover & Smart Audio Engine
 - **ElevenLabs (`--provider elevenlabs`)** — Real documentary voice actors (`brian`, `daniel`, `george`, `adam`, `callum`) with native `/with-timestamps` word sync.

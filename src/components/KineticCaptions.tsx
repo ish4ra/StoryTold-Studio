@@ -13,10 +13,9 @@ interface CaptionPhrase {
   endSec: number;
 }
 
-const MAX_WORDS_PER_PHRASE = 4;
 const MAX_GAP_SEC = 0.55;
 
-function groupIntoPhrases(words: WordTimestamp[]): CaptionPhrase[] {
+function groupIntoPhrases(words: WordTimestamp[], maxWords: number): CaptionPhrase[] {
   const phrases: CaptionPhrase[] = [];
   let current: WordTimestamp[] = [];
 
@@ -28,10 +27,7 @@ function groupIntoPhrases(words: WordTimestamp[]): CaptionPhrase[] {
 
     if (
       current.length > 0 &&
-      (current.length >= MAX_WORDS_PER_PHRASE ||
-        gap > MAX_GAP_SEC ||
-        prevHardStop ||
-        prevSoftPause)
+      (current.length >= maxWords || gap > MAX_GAP_SEC || prevHardStop || prevSoftPause)
     ) {
       phrases.push({
         words: current,
@@ -63,9 +59,11 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
   const styleMode = theme.captionStyle;
   const currentSec = frame / fps;
 
-  const phrases = useMemo(() => groupIntoPhrases(words), [words]);
+  // Tighter 3-word chunks in viral-pop mode so captions change rapidly every ~0.8-1.2s
+  const maxWords = styleMode === 'viral-pop' ? 3 : 4;
+  const phrases = useMemo(() => groupIntoPhrases(words, maxWords), [words, maxWords]);
   const activePhrase = phrases.find(
-    (p) => currentSec >= p.startSec - 0.06 && currentSec <= p.endSec + 0.22
+    (p) => currentSec >= p.startSec - 0.06 && currentSec <= p.endSec + 0.18
   );
 
   if (!activePhrase) {
@@ -76,14 +74,19 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
   const enterProgress = spring({
     frame: Math.max(0, frame - phraseStartFrame),
     fps,
-    config: { damping: 18, stiffness: 260, mass: 0.55 },
+    config:
+      styleMode === 'viral-pop'
+        ? { damping: 12, stiffness: 320, mass: 0.45 }
+        : { damping: 18, stiffness: 260, mass: 0.55 },
   });
 
-  const translateY = interpolate(enterProgress, [0, 1], [14, 0]);
+  const translateY = interpolate(enterProgress, [0, 1], [styleMode === 'viral-pop' ? 20 : 14, 0]);
+  const enterScale =
+    styleMode === 'viral-pop' ? interpolate(enterProgress, [0, 1], [0.88, 1]) : 1;
   const opacity = interpolate(enterProgress, [0, 1], [0, 1]);
 
   const containerStyle: React.CSSProperties =
-    styleMode === 'cinema-subtitle'
+    styleMode === 'cinema-subtitle' || styleMode === 'viral-pop'
       ? {
           display: 'inline-flex',
           flexWrap: 'wrap',
@@ -113,7 +116,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
               flexWrap: 'wrap',
               justifyContent: 'center',
               alignItems: 'baseline',
-              gap: '10px 14px',
+              gap: '10px 16px',
               padding: '12px 22px',
               maxWidth: layout.isVertical ? '94%' : '78%',
             }
@@ -122,7 +125,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
               flexWrap: 'wrap',
               justifyContent: 'center',
               alignItems: 'baseline',
-              gap: '10px 14px',
+              gap: '10px 16px',
               padding: layout.isVertical ? '18px 28px' : '14px 28px',
               borderRadius: 16,
               background: theme.bgCard,
@@ -141,7 +144,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
-        transform: `translateY(${translateY}px)`,
+        transform: `translateY(${translateY}px) scale(${enterScale})`,
         opacity,
       }}
     >
@@ -149,7 +152,20 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
         {activePhrase.words.map((w, i) => {
           const isActive = currentSec >= w.startSec - 0.03 && currentSec <= w.endSec + 0.08;
           const isSpoken = currentSec > w.endSec + 0.08;
-          const wordScale = isActive ? (styleMode === 'bold-impact' ? 1.1 : 1.04) : 1.0;
+
+          let wordScale = 1.0;
+          if (isActive) {
+            if (styleMode === 'viral-pop') {
+              const wordPop = spring({
+                frame: Math.max(0, frame - Math.floor(w.startSec * fps)),
+                fps,
+                config: { damping: 11, stiffness: 360, mass: 0.4 },
+              });
+              wordScale = interpolate(wordPop, [0, 1], [1.0, 1.13]);
+            } else {
+              wordScale = styleMode === 'bold-impact' ? 1.1 : 1.04;
+            }
+          }
 
           return (
             <span
@@ -160,27 +176,36 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
                     ? theme.fontMono
                     : styleMode === 'cinema-subtitle'
                       ? theme.fontDisplay
-                      : theme.fontBody,
+                      : theme.fontDisplay,
                 fontSize:
-                  styleMode === 'bold-impact'
-                    ? layout.captionSize + 6
-                    : styleMode === 'archival-bar'
-                      ? layout.captionSize - 6
-                      : layout.captionSize,
-                fontWeight: styleMode === 'cinema-subtitle' ? 700 : 800,
-                textTransform: styleMode === 'bold-impact' ? 'uppercase' : 'none',
-                lineHeight: 1.18,
-                letterSpacing: styleMode === 'bold-impact' ? '0.02em' : '-0.01em',
+                  styleMode === 'viral-pop'
+                    ? layout.captionSize + 8
+                    : styleMode === 'bold-impact'
+                      ? layout.captionSize + 6
+                      : styleMode === 'archival-bar'
+                        ? layout.captionSize - 6
+                        : layout.captionSize,
+                fontWeight: styleMode === 'viral-pop' ? 900 : styleMode === 'cinema-subtitle' ? 700 : 800,
+                textTransform:
+                  styleMode === 'bold-impact' || styleMode === 'viral-pop' ? 'uppercase' : 'none',
+                lineHeight: 1.16,
+                letterSpacing:
+                  styleMode === 'viral-pop' || styleMode === 'bold-impact' ? '0.02em' : '-0.01em',
                 color: isActive
                   ? accentHex
                   : isSpoken
                     ? theme.textPrimary
-                    : styleMode === 'cinema-subtitle'
-                      ? 'rgba(250, 243, 230, 0.72)'
+                    : styleMode === 'cinema-subtitle' || styleMode === 'viral-pop'
+                      ? 'rgba(250, 248, 245, 0.85)'
                       : 'rgba(248, 250, 252, 0.58)',
-                textShadow: isActive
-                  ? `0 0 22px ${accentHex}66, 0 4px 16px rgba(0,0,0,0.95)`
-                  : '0 4px 16px rgba(0,0,0,0.96), 0 1px 4px rgba(0,0,0,0.95)',
+                textShadow:
+                  styleMode === 'viral-pop'
+                    ? isActive
+                      ? `0 0 26px ${accentHex}AA, 0 4px 0 rgba(0,0,0,0.95), 0 8px 20px rgba(0,0,0,0.95)`
+                      : '0 4px 0 rgba(0,0,0,0.95), 0 8px 18px rgba(0,0,0,0.92)'
+                    : isActive
+                      ? `0 0 22px ${accentHex}66, 0 4px 16px rgba(0,0,0,0.95)`
+                      : '0 4px 16px rgba(0,0,0,0.96), 0 1px 4px rgba(0,0,0,0.95)',
                 transform: `scale(${wordScale})`,
                 display: 'inline-block',
               }}

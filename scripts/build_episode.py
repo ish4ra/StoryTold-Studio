@@ -594,14 +594,76 @@ def resolve_provider(requested: str | None) -> str:
         return "edge-tts"
 
 
+def trim_silence_wav(
+    wav_path: Path,
+    word_events: List[Dict[str, Any]],
+    threshold_db: float = -38.0,
+    pad_sec: float = 0.04,
+) -> Tuple[float, List[Dict[str, Any]]]:
+    """
+    Trim leading and trailing dead air from a mono 16-bit PCM WAV (critical for
+    high-retention Shorts!) and shift word timestamps cleanly by the trimmed lead-in.
+    """
+    with wave.open(str(wav_path), "rb") as wf:
+        raw = wf.readframes(wf.getnframes())
+        sr = wf.getframerate()
+
+    pcm = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+    if len(pcm) < sr // 10:
+        return len(pcm) / float(sr), word_events
+
+    thresh = 10.0 ** (threshold_db / 20.0)
+    win = max(1, int(sr * 0.015))
+    # Compute 15ms sliding RMS energy
+    sq = np.convolve(pcm * pcm, np.ones(win, dtype=np.float32) / win, mode="same")
+    rms = np.sqrt(np.maximum(sq, 0.0))
+    active = np.where(rms > thresh)[0]
+    if len(active) == 0:
+        return len(pcm) / float(sr), word_events
+
+    pad = int(sr * pad_sec)
+    start_idx = max(0, int(active[0]) - pad)
+    end_idx = min(len(pcm), int(active[-1]) + pad)
+    trimmed = pcm[start_idx:end_idx]
+
+    out_i16 = np.clip(trimmed * 32767.0, -32768, 32767).astype("<i2")
+    with wave.open(str(wav_path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(out_i16.tobytes())
+
+    lead_shift = start_idx / float(sr)
+    new_dur = len(out_i16) / float(sr)
+    shifted_words = []
+    for ev in word_events:
+        st = max(0.0, float(ev["startSec"]) - lead_shift)
+        en = min(new_dur, max(st + 0.06, float(ev["endSec"]) - lead_shift))
+        shifted_words.append(
+            {"word": ev["word"], "startSec": round(st, 3), "endSec": round(en, 3)}
+        )
+    return new_dur, shifted_words
+
+
 def build_episode(episode_path: Path, provider_override: str | None = None) -> None:
     AUDIO_OUT_DIR.mkdir(parents=True, exist_ok=True)
     DATA_OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Ensure built-in procedural SFX WAVs are always present
+    try:
+        from sfx_generator import generate_all_sfx
+        generate_all_sfx(force=False)
+    except Exception as exc:
+        print(f"[StoryTold v3] SFX generator skipped: {exc}")
 
     with open(episode_path, "r", encoding="utf-8") as f:
         episode: Dict[str, Any] = json.load(f)
 
     ep_id = episode["id"]
+    pacing = episode.get("pacing", "cinematic")
+    is_shorts = pacing == "shorts"
+    seamless_loop = bool(episode.get("seamlessLoop", is_shorts))
+    auto_sfx = bool(episode.get("autoSfx", is_shorts))
     ffmpeg_bin, ffmpeg_env = find_ffmpeg()
 
     # External pre-recorded voiceover mode (e.g., ElevenLabs Web / AI Studio / real mic MP3)
@@ -646,15 +708,16 @@ def build_episode(episode_path: Path, provider_override: str | None = None) -> N
         )
 
         print(
-            f"[StoryTold v2] Building '{ep_id}' | provider={provider} | voice={voice} "
-            f"| ffmpeg={ffmpeg_bin or 'afconvert'}"
+            f"[StoryTold v3] Building '{ep_id}' | pacing={pacing} | provider={provider} "
+            f"| voice={voice} | ffmpeg={ffmpeg_bin or 'afconvert'}"
         )
 
         combined_pcm = bytearray()
         all_words: List[Dict[str, Any]] = []
         speech_intervals: List[List[float]] = []
 
-        lead_in_sec = 0.55
+        # Zero dead-air lead-in for Shorts (0.06s) vs spacious cinematic lead-in (0.55s)
+        lead_in_sec = 0.06 if is_shorts else 0.55
         combined_pcm.extend(b"\x00\x00" * int(SR * lead_in_sec))
         cursor_sec = lead_in_sec
 
@@ -682,6 +745,10 @@ def build_episode(episode_path: Path, provider_override: str | None = None) -> N
                         audio_dur, word_events = synth_scene_edge(
                             narration, voice, rate, pitch, wav_path, tmp, ffmpeg_bin, ffmpeg_env
                         )
+
+                    # In Shorts pacing mode, strip dead air from every clip for maximum APV!
+                    if is_shorts:
+                        audio_dur, word_events = trim_silence_wav(wav_path, word_events)
 
                     for ev in word_events:
                         all_words.append(
@@ -717,11 +784,23 @@ def build_episode(episode_path: Path, provider_override: str | None = None) -> N
                         combined_pcm.extend(b"\x00\x00" * int(SR * clip_dur))
                         cursor_sec += clip_dur
 
-                # Breathing pause between scenes (lets Snowfall ambient gently swell!)
-                pause_sec = 0.85 if idx < len(episode["scenes"]) - 1 else 2.2
+                # Auto-attach viral SFX (hook impact on scene 1, crisp whoosh on cuts)
+                if auto_sfx:
+                    existing_sfx = list(scene.get("sfx") or [])
+                    if idx == 0 and not any(c.get("atSceneSec", 0) <= 0.1 for c in existing_sfx):
+                        existing_sfx.insert(0, {"type": "impact-boom", "atSceneSec": 0.02, "volume": 0.45})
+                    elif idx > 0 and not any(c.get("atSceneSec", 0) <= 0.1 for c in existing_sfx):
+                        existing_sfx.insert(0, {"type": "whoosh", "atSceneSec": 0.0, "volume": 0.28})
+                    scene["sfx"] = existing_sfx
+
+                # Tight 0.12s cuts & 0.16s seamless loop tail for Shorts vs cinematic breathing
+                if is_shorts:
+                    pause_sec = 0.12 if idx < len(episode["scenes"]) - 1 else (0.16 if seamless_loop else 0.75)
+                else:
+                    pause_sec = 0.85 if idx < len(episode["scenes"]) - 1 else 2.2
                 min_dur = float(scene.get("durationSec") or 0.0)
                 elapsed = cursor_sec - scene_start
-                extra = max(pause_sec, min_dur - elapsed)
+                extra = pause_sec if is_shorts else max(pause_sec, min_dur - elapsed)
                 combined_pcm.extend(b"\x00\x00" * int(SR * extra))
                 cursor_sec += extra
 
@@ -750,7 +829,12 @@ def build_episode(episode_path: Path, provider_override: str | None = None) -> N
             wf.setframerate(SR)
             wf.writeframes(combined_pcm)
         episode["voiceoverSrc"] = vo_rel
-        print(f"[StoryTold v2] Voiceover ready: {vo_out} ({total_dur:.2f}s, {len(all_words)} words)")
+        print(f"[StoryTold v3] Voiceover ready: {vo_out} ({total_dur:.2f}s, {len(all_words)} words)")
+        if is_shorts and total_dur > 75.0:
+            print(
+                f"  [!] SHORTS RETENTION WARNING: {total_dur:.1f}s exceeds the 50–75s high-APV sweet spot! "
+                "Tighten script words (~145–175 words) to maximize 85%+ Average Percentage Viewed."
+            )
 
     # Background Music: use custom musicSrc if provided, otherwise synthesize Snowfall-style ambient
     if not episode.get("musicSrc"):

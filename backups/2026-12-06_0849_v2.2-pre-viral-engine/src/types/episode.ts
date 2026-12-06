@@ -1,0 +1,238 @@
+export type AspectMode = 'vertical' | 'landscape';
+
+export type ThemePresetId =
+  | 'modern-radar'
+  | 'vintage-archive'
+  | 'abyssal-ocean'
+  | 'misty-mountain'
+  | 'valor-memorial'
+  | 'noir-coldcase'
+  | 'apollo-space';
+
+export type CaptionStyle = 'glass-pill' | 'cinema-subtitle' | 'bold-impact' | 'archival-bar';
+
+export type VoiceProvider = 'elevenlabs' | 'gemini' | 'kokoro' | 'edge-tts' | 'external';
+
+export type MusicStyle = 'snowfall' | 'drone' | 'custom';
+
+export interface WordTimestamp {
+  word: string;
+  startSec: number;
+  endSec: number;
+}
+
+export interface ArchivalAudioClip {
+  /** Relative path under public/, e.g. "audio/clips/atc-final.mp3" */
+  src: string;
+  /** Optional display badge for the archival clip */
+  label?: string;
+  /** Playback volume (0.0 - 1.0, default 1.0) */
+  volume?: number;
+  /** Trim start in source file (seconds) */
+  trimStartSec?: number;
+  /** Clip playback duration in seconds (auto-measured by build_episode.py if omitted) */
+  durationSec?: number;
+  /** Offset from scene start in seconds when this archival clip plays (computed by build_episode.py) */
+  playAtSceneSec?: number;
+}
+
+export interface RadarWaypoint {
+  id: string;
+  label: string;
+  /** Normalized 0..100 coordinates on the SVG radar canvas */
+  x: number;
+  y: number;
+  timeLabel?: string;
+  alert?: boolean;
+}
+
+export interface RadioLine {
+  timestamp: string;
+  speaker: string;
+  role: 'atc' | 'cockpit' | 'system';
+  text: string;
+  /** Delay in seconds from scene start when this line appears */
+  atSec: number;
+}
+
+export interface StatMetric {
+  label: string;
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  accent?: 'cyan' | 'amber' | 'crimson';
+}
+
+export type SceneType =
+  | 'title-card'
+  | 'illustrated-scene'
+  | 'radar-map'
+  | 'radio-transcript'
+  | 'timeline-stat'
+  | 'chapter-beat'
+  | 'evidence-card'
+  | 'split-reveal'
+  | 'animated-scene';
+
+export interface BaseScene {
+  id: string;
+  type: SceneType;
+  /** Narration spoken during this scene */
+  narration: string;
+  /** Optional authentic archival audio clip played inside this scene (narrator pauses & music ducks) */
+  audioClip?: ArchivalAudioClip;
+  /** Optional explicit minimum duration in seconds */
+  durationSec?: number;
+  /** Actual computed start/end times filled by build_episode.py */
+  startSec?: number;
+  endSec?: number;
+  /** Optional small top badge (e.g., "01:21 MYT • SOUTH CHINA SEA") */
+  badge?: string;
+}
+
+export interface TitleCardScene extends BaseScene {
+  type: 'title-card';
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  accent?: 'cyan' | 'amber' | 'crimson';
+}
+
+export interface IllustratedScene extends BaseScene {
+  type: 'illustrated-scene';
+  /** Relative path under public/, e.g. "assets/flight19-formation.jpg" */
+  imageSrc: string;
+  motion?: 'zoom-in' | 'zoom-out' | 'pan-right' | 'pan-left';
+  headline?: string;
+  sublabel?: string;
+  citation?: string;
+  stats?: StatMetric[];
+  outroTagline?: string;
+}
+
+export interface RadarMapScene extends BaseScene {
+  type: 'radar-map';
+  title: string;
+  subtitle?: string;
+  waypoints: RadarWaypoint[];
+  anomalyIndex?: number;
+  telemetry: {
+    label: string;
+    value: string;
+    alert?: boolean;
+  }[];
+  statusBanner?: string;
+}
+
+export interface RadioTranscriptScene extends BaseScene {
+  type: 'radio-transcript';
+  channelLabel: string;
+  frequency: string;
+  lines: RadioLine[];
+  signalLostAtSec?: number;
+  signalLostLabel?: string;
+}
+
+export interface TimelineStatScene extends BaseScene {
+  type: 'timeline-stat';
+  headline: string;
+  subtitle?: string;
+  metrics: StatMetric[];
+  milestones?: { time: string; label: string; highlight?: boolean }[];
+}
+
+export interface ChapterBeatScene extends BaseScene {
+  type: 'chapter-beat';
+  chapterNumber: string;
+  title: string;
+  statement: string;
+  accent?: 'cyan' | 'amber' | 'crimson';
+}
+
+export interface EvidenceCardScene extends BaseScene {
+  type: 'evidence-card';
+  caseCode: string;
+  headline: string;
+  imageSrc: string;
+  facts: { label: string; value: string; highlight?: boolean }[];
+  sourceNote?: string;
+}
+
+export interface SplitRevealScene extends BaseScene {
+  type: 'split-reveal';
+  headline: string;
+  leftTitle: string;
+  leftTag: string;
+  leftPoints: string[];
+  leftAccent?: 'cyan' | 'amber' | 'crimson';
+  rightTitle: string;
+  rightTag: string;
+  rightPoints: string[];
+  rightAccent?: 'cyan' | 'amber' | 'crimson';
+}
+
+export interface AnimatedStoryScene extends BaseScene {
+  type: 'animated-scene';
+  /** Registered custom 2D vector animation ID */
+  animationId: string;
+  /** Optional top eyebrow label */
+  eyebrow?: string;
+  /** Optional scene headline */
+  headline?: string;
+  /** Optional subtitle / stat footer */
+  captionNote?: string;
+}
+
+export type EpisodeScene =
+  | TitleCardScene
+  | IllustratedScene
+  | RadarMapScene
+  | RadioTranscriptScene
+  | TimelineStatScene
+  | ChapterBeatScene
+  | EvidenceCardScene
+  | SplitRevealScene
+  | AnimatedStoryScene;
+
+export interface MusicDuckingConfig {
+  enabled: boolean;
+  normalVolume: number;
+  duckedVolume: number;
+}
+
+export interface EpisodeConfig {
+  id: string;
+  channelName: string;
+  title: string;
+  fps: number;
+  /** TTS provider: elevenlabs | gemini | kokoro | edge-tts | external */
+  voiceProvider?: VoiceProvider;
+  /** Provider-specific voice name or ElevenLabs Voice ID */
+  voice: string;
+  /** Acting direction prompt for Gemini 2.5 Flash TTS */
+  voiceStylePrompt?: string;
+  voiceRate?: string;
+  voicePitch?: string;
+  /** Optional external pre-recorded voiceover file (relative to public/) */
+  externalVoiceoverSrc?: string;
+  /** Generated or resolved voiceover path under public/ */
+  voiceoverSrc?: string;
+  /** Built-in ambient style when musicSrc is not supplied: snowfall | drone | custom */
+  musicStyle?: MusicStyle;
+  /** Relative path under public/ for background music / ambient score */
+  musicSrc?: string;
+  /** Start offset inside background music track (seconds) */
+  musicStartSec?: number;
+  musicVolume?: number;
+  musicDucking?: MusicDuckingConfig;
+  /** Visual theme preset tailored to the story genre */
+  themePreset?: ThemePresetId;
+  /** Caption visual style override */
+  captionStyle?: CaptionStyle;
+  accentColor?: string;
+  totalDurationSec?: number;
+  words?: WordTimestamp[];
+  /** Speech activity intervals [startSec, endSec] used for smooth music auto-ducking */
+  speechIntervals?: [number, number][];
+  scenes: EpisodeScene[];
+}

@@ -1,13 +1,15 @@
 {
   "name": "storytold-studio",
-  "version": "2.0.0",
-  "description": "Reusable Remotion Studio video engine for StoryTold animated documentary videos (9:16 & 16:9)",
+  "version": "3.0.0",
+  "description": "Reusable Remotion Studio video engine for high-retention StoryTold animated documentaries (9:16 & 16:9)",
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render:vertical": "remotion render src/index.ts StoryTold-Vertical out/episode-9x16.mp4",
     "render:landscape": "remotion render src/index.ts StoryTold-Landscape out/episode-16x9.mp4",
     "render:both": "npm run render:vertical && npm run render:landscape",
+    "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
+    "backup": "python3 scripts/backup_snapshot.py",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

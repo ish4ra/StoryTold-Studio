@@ -9,7 +9,36 @@ export type ThemePresetId =
   | 'noir-coldcase'
   | 'apollo-space';
 
-export type CaptionStyle = 'glass-pill' | 'cinema-subtitle' | 'bold-impact' | 'archival-bar';
+export type CaptionStyle =
+  | 'glass-pill'
+  | 'cinema-subtitle'
+  | 'bold-impact'
+  | 'archival-bar'
+  | 'viral-pop';
+
+export type PacingMode = 'shorts' | 'cinematic';
+
+export type BuiltinSfxType =
+  | 'impact-boom'
+  | 'whoosh'
+  | 'alarm-beep'
+  | 'heartbeat'
+  | 'riser'
+  | 'static-burst'
+  | 'camera-shutter'
+  | 'tick-tock'
+  | 'water-splash';
+
+export interface SfxCue {
+  /** Built-in procedural SFX name (auto-generated into public/audio/sfx/) */
+  type?: BuiltinSfxType;
+  /** Or custom audio file relative to public/ */
+  src?: string;
+  /** Offset in seconds from scene start */
+  atSceneSec?: number;
+  /** Playback volume (0.0 - 1.0, default 0.48) */
+  volume?: number;
+}
 
 export type VoiceProvider = 'elevenlabs' | 'gemini' | 'kokoro' | 'edge-tts' | 'external';
 
@@ -81,6 +110,8 @@ export interface BaseScene {
   narration: string;
   /** Optional authentic archival audio clip played inside this scene (narrator pauses & music ducks) */
   audioClip?: ArchivalAudioClip;
+  /** Optional sound effect cues synced to moments inside this scene */
+  sfx?: SfxCue[];
   /** Optional explicit minimum duration in seconds */
   durationSec?: number;
   /** Actual computed start/end times filled by build_episode.py */
@@ -229,6 +260,16 @@ export interface EpisodeConfig {
   themePreset?: ThemePresetId;
   /** Caption visual style override */
   captionStyle?: CaptionStyle;
+  /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention) or 'cinematic' (long-form) */
+  pacing?: PacingMode;
+  /** Disable end fade-out so last frame & narration loop seamlessly back to frame 0 */
+  seamlessLoop?: boolean;
+  /** Auto-attach hook impact at 0.05s and subtle transition whooshes on scene cuts */
+  autoSfx?: boolean;
+  /** Enable punchy 0s hook zoom-in and subtle 2.5s visual rhythm micro-pulses */
+  viralMotion?: boolean;
+  /** Optional bold first-2-second pattern-interrupt hook banner at top of frame */
+  hookBanner?: string;
   accentColor?: string;
   totalDurationSec?: number;
   words?: WordTimestamp[];

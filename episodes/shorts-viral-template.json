@@ -1,0 +1,68 @@
+{
+  "id": "shorts-viral-template",
+  "channelName": "STORYTOLD",
+  "title": "60-Second High-Retention Viral Shorts Blueprint",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "pacing": "shorts",
+  "seamlessLoop": true,
+  "autoSfx": true,
+  "viralMotion": true,
+  "hookBanner": "FELL 10,000 FT — SURVIVED",
+  "musicStyle": "snowfall",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.32,
+    "duckedVolume": 0.14
+  },
+  "themePreset": "misty-mountain",
+  "captionStyle": "viral-pop",
+  "scenes": [
+    {
+      "id": "hook-0-3s",
+      "type": "title-card",
+      "badge": "BEAT 1 • 0–3s PATTERN INTERRUPT",
+      "eyebrow": "SURVIVAL CASE FILE",
+      "title": "3,000 METERS DOWN",
+      "subtitle": "STILL STRAPPED TO HER SEAT",
+      "accent": "crimson",
+      "sfx": [{ "type": "impact-boom", "atSceneSec": 0.02, "volume": 0.6 }],
+      "narration": "A lightning bolt tore her plane apart at ten thousand feet—and she fell two miles straight into the Amazon rainforest still strapped to her chair."
+    },
+    {
+      "id": "setup-3-18s",
+      "type": "chapter-beat",
+      "badge": "BEAT 2 • FAST CONTEXT",
+      "chapterNumber": "01",
+      "title": "CHRISTMAS EVE, 1971",
+      "statement": "Ninety-two people boarded LANSA Flight 508. Only seventeen-year-old Juliane Koepcke walked out.",
+      "accent": "amber",
+      "sfx": [{ "type": "heartbeat", "atSceneSec": 0.4, "volume": 0.4 }],
+      "narration": "Ninety-one people died instantly. Seventeen-year-old Juliane woke up three hours later with a broken collarbone, one shoe missing, and miles of dense jungle in every direction."
+    },
+    {
+      "id": "crisis-18-42s",
+      "type": "timeline-stat",
+      "badge": "BEAT 3 • ESCALATION",
+      "headline": "Eleven Days Alone in the Amazon",
+      "metrics": [
+        { "label": "FALL ALTITUDE", "value": 3000, "suffix": "M", "accent": "crimson" },
+        { "label": "DAYS SURVIVED", "value": 11, "accent": "amber" }
+      ],
+      "sfx": [{ "type": "riser", "atSceneSec": 4.0, "volume": 0.38 }],
+      "narration": "Remembering her father's survival rule, she found a tiny stream and waded downstream for eleven brutal days—past caimans, piranhas, and relentless tropical rain—until she stumbled on a wooden boat."
+    },
+    {
+      "id": "loop-payoff-42-60s",
+      "type": "chapter-beat",
+      "badge": "BEAT 4 • SEAMLESS LOOP PAYOFF",
+      "chapterNumber": "02",
+      "title": "THE SOLE SURVIVOR",
+      "statement": "Lumberjacks found her the next morning—and that is how a teenager survived after...",
+      "accent": "cyan",
+      "sfx": [{ "type": "impact-boom", "atSceneSec": 0.1, "volume": 0.5 }],
+      "narration": "Lumberjacks found her the next morning and carried her to safety—completing the most impossible survival story in aviation history, all starting when..."
+    }
+  ]
+}

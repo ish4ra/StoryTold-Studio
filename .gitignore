@@ -6,5 +6,6 @@ out/
 .DS_Store
 public/audio/*.wav
 public/audio/*.mp3
+public/audio/sfx/*.wav
 __pycache__/
 *.pyc

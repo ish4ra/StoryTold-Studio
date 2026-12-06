@@ -1,0 +1,14 @@
+{
+  "label": "v2.2-pre-viral-engine",
+  "createdAt": "2026-12-06T08:49:24.730559",
+  "files": [
+    "src/StoryToldVideo.tsx",
+    "src/Root.tsx",
+    "src/theme.tsx",
+    "src/types/episode.ts",
+    "src/components/KineticCaptions.tsx",
+    "src/components/CinematicOverlay.tsx",
+    "scripts/build_episode.py",
+    "package.json"
+  ]
+}
