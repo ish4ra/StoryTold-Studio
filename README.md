@@ -30,9 +30,22 @@
 ### Live 2D Animated Scenes & Multi-Theme Presets
 > One reusable Remotion engine — auto-playing real rendered scenes across **Apollo Space**, **Misty Mountain (Viral Shorts)**, and **Vintage 1945 Archive** aesthetics.
 
-| Apollo 13 — 2D Cutaway Explosion (`apollo-space`) | Juliane Koepcke — 10,000 FT Drop (`misty-mountain`) | Flight 19 — Naval Chart (`vintage-archive`) |
-| :---: | :---: | :---: |
-| ![Apollo 13 Cutaway Explosion](docs/previews/apollo-explosion.gif) | ![Juliane Koepcke 10,000 FT Autorotation Drop](docs/previews/juliane-fall.gif) | ![Flight 19 Vintage Chart](docs/previews/vintage-chart.gif) |
+<table>
+  <thead>
+    <tr>
+      <th width="33%" align="center">Apollo 13 — 2D Cutaway Explosion<br />(<code>apollo-space</code>)</th>
+      <th width="33%" align="center">Juliane Koepcke — 10,000 FT Drop<br />(<code>misty-mountain</code>)</th>
+      <th width="33%" align="center">Flight 19 — Naval Chart<br />(<code>vintage-archive</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="33%" align="center"><img src="docs/previews/apollo-explosion.gif" alt="Apollo 13 Cutaway Explosion" width="260" /></td>
+      <td width="33%" align="center"><img src="docs/previews/juliane-fall.gif" alt="Juliane Koepcke 10,000 FT Autorotation Drop" width="260" /></td>
+      <td width="33%" align="center"><img src="docs/previews/vintage-chart.gif" alt="Flight 19 Vintage Chart" width="260" /></td>
+    </tr>
+  </tbody>
+</table>
 
 ### 16:9 Landscape Documentary Output
 
